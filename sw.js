@@ -1,5 +1,5 @@
 // Keeps the game on the phone so it opens with no connection. A new build carries a new stamp, which replaces the stored copy.
-const STORE = 'cairnwild-b7637c0c7b', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const STORE = 'cairnwild-2f1cbe762c', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(STORE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => { const old = ks.filter(k => k !== STORE && k.indexOf('cairnwild-') === 0); return Promise.all(old.map(k => caches.delete(k))).then(() => self.clients.claim()).then(() => old.length ? told() : null); })); });
 // A new version has just replaced an older one. If the game is not on screen and notices are allowed, the phone says so.

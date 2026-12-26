@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<script>window.CW_APP = 1; window.CW_STAMP = "b7637c0c7b";</script>
+<script>window.CW_APP = 1; window.CW_STAMP = "2f1cbe762c";</script>
 
 <meta name="claude:search" content="Cairnwild is an original 3D open-world creature-collecting adventure game played in the browser, built for phones. You roam a wild frontier, sneak through tall grass, throw sigil stones to bind creatures called kin, fight turn-based battles, craft gear, fill a field almanac and wake seven cairns. Stylised 3D look with soft lighting and glow, day and night, weather, mounts, over 200 creatures and replay modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5007,7 +5007,7 @@ function hallShow(k) { const p = hallOf(k); if (!p) return; const T = HALL_TRIAL
 // ---------- people and things at each Hall, and the stone at each cairn ----------
 function spawnHalls() {
   for (const m of HALLFX.splice(0)) { scene.remove(m); m.geometry.dispose(); }
-  if (W.region !== 'reach') return; hallMigrate();
+  hallMigrate(); if (W.region !== 'reach') return;
   for (const p of W.pois) { if (p.type !== 'hall') continue; const k = p.keeper, H = p.hall, T = HALL_TRIALS[H.trial], face = Math.atan2(p.fx, p.fz), ac = ASPECTS[k.asp].c;
     hallFace(p); const [kx, kz] = hallAt(p, 0, 0.6); addNpc({ id: k.id, name: k.n, keeper: k, hall: p, poi: cairnOf(k) || p, x: kx, z: kz, face, look: [k.look[0], '#e0c0a0', k.look[2], k.look[1]], opts: { cloak: k.look[0], hood: k.look[2] }, verb: 'Speak' });
     const [sx, sz] = hallAt(p, -4.6, 1.2); addNpc({ id: 'hn_' + k.id + '_plaque', name: cap(H.tn), thing: 'stone', x: sx, z: sz, face, verb: 'Read', saga: 'hall', hallK: k, hallP: p, node: 'plaque' });
