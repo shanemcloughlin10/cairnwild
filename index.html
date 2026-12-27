@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<script>window.CW_APP = 1; window.CW_STAMP = "9524f1877d";</script>
+<script>window.CW_APP = 1; window.CW_STAMP = "a3c1e5b17f";</script>
 
 <meta name="claude:search" content="Cairnwild is an original 3D open-world creature-collecting adventure game played in the browser, built for phones. You roam a wild frontier, sneak through tall grass, throw sigil stones to bind creatures called kin, fight turn-based battles, craft gear, fill a field almanac and wake seven cairns. Stylised 3D look with soft lighting and glow, day and night, weather, mounts, over 200 creatures and replay modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1000,6 +1000,72 @@ RK('crystarch', 'Crystarch', ['Stone', 'Frost'], [115, 105, 125, 90, 95, 45], 57
 RK('umbrelline', 'Umbrelline', ['Bloom', 'Gloom'], [105, 60, 95, 120, 115, 75], 570, { plan: 'floater', sz: 2.2, c: ['#b86aa8', '#ffe0f4', '#6ad8c8', '#ffd0f0'], pat: 'none', back: 'lotus', hover: 1.9, tent: 8, glowBody: 1, orbit: 6, extras: ['ring', 'motes', 'aura', 'shards'] }, { haunt: 'lumencathedral', rar: 4, cr: 5, beh: 'docile', tr: ['regrow', 'wardskin'], d: 'The mother of the groves. It drifts under the great caps shedding light like pollen, and wherever that light settles something begins to grow.' });
 K('noctilux', 'Noctilux', ['Dawn', 'Stone'], [125, 110, 115, 120, 105, 90], { plan: 'serpent', sz: 2.8, c: ['#1a1c30', '#c8d0ff', '#5a6ad8', '#d8e0ff'], pat: 'stars', seg: 15, head: 1.05, fins: 1, horns: 'great', glowHorns: 1, back: 'crystals', glowBelly: 1, glowEyes: 1, extras: ['tendrils', 'motes', 'aura', 'aura2', 'shards', 'flow'] }, { cr: 2, beh: 'wary', legend: 1, tr: ['dawnblessed', 'stalwart'], d: 'The Underlight. It carried the first glow down into the rock so that the deep places would not be forgotten, and it has been keeping count of them since.' });
 KIN.wadeling.hab = ['mire']; KIN.wadeling.odds = 0.28; KIN.bramblet.hab = ['wood']; KIN.bramblet.odds = 0.28;
+// ===== More of the Underglow: kin of the deep that live nowhere else =====
+// The chambers and the groves have animals of their own: blind, pale or lit from inside, and each on a body shaped by the dark.
+FAM({ plan: 'lizard', sz: 0.42, c: ['#f0c8cc', '#fff4f2', '#e0607a', '#ff9ab0'], pat: 'none', legs: 1.2, eyes: 0.45, extras: ['tendrils'] }, [70, 45, 55, 75, 70, 45], [{ lv: 34 }, { lv: 44 }], { deep: 1, hab: ['cavern'], beh: 'docile', tr: ['tidecloak', 'wardskin'], cr: 60 }, [
+  ['olmlet', 'Olmlet', ['Tide'], null, 'Pale as a root and blind from the egg. It tastes the water to learn who has passed.'],
+  ['paleolm', 'Paleolm', ['Tide', 'Gloom'], { sz: 0.85, back: 'sail' }, 'It can go seven years between meals, and it holds a grudge for longer.'],
+  ['abyssolm', 'Abyssolm', ['Tide', 'Gloom'], { sz: 1.5, horns: 'curve', glowEyes: 1, extras: ['tendrils', 'motes'] }, 'The meres have no bottom that anyone has found. This is what lives at the depth where the looking stopped.', { ride: 'swim' }],
+]);
+FAM({ plan: 'crab', sz: 0.42, c: ['#5a6a8a', '#c8d0e0', '#7ad8ff', '#c8f4ff'], pat: 'belly', back: 'crystals', glowBack: 1 }, [60, 70, 90, 45, 55, 40], [{ lv: 37 }], { deep: 1, hab: ['cavern'], beh: 'wary', tr: ['thickhide', 'stalwart'], cr: 55 }, [
+  ['shardclaw', 'Shardclaw', ['Stone', 'Tide'], null, 'It grows its own armour a facet at a time and polishes it on the cave wall.'],
+  ['geodeclaw', 'Geodeclaw', ['Stone', 'Tide'], { sz: 1.1, horns: 'crystal', glowHorns: 1 }, 'Its larger claw rings like a bell when it closes. Miners count the echoes to judge how far off it is.'],
+]);
+FAM({ plan: 'spider', sz: 0.4, c: ['#2a2438', '#5a4f78', '#3a3350', '#9fffd8'], pat: 'spots', glowEyes: 1 }, [50, 75, 55, 65, 50, 80], [{ lv: 38 }], { deep: 1, hab: ['cavern', 'fungal'], beh: 'aggro', tr: ['nightstalker', 'dreadaura'], cr: 50, rar: 2 }, [
+  ['pitspinner', 'Pitspinner', ['Gloom', 'Stone'], null, 'It strings one thread across a tunnel at ankle height and waits at the far end, listening.'],
+  ['chasmweaver', 'Chasmweaver', ['Gloom', 'Stone'], { sz: 1.15, legs: 1.25, extras: ['motes'] }, 'Its webs bridge gaps no builder would try. Glimmerdeep runs a toll road over one.'],
+]);
+FAM({ plan: 'fish', sz: 0.4, c: ['#2a3040', '#55607a', '#3a4258', '#fff27a'], pat: 'belly', tail: 'fan', fins: 2, horns: 'uni', glowHorns: 1, eyes: 0.7 }, [65, 80, 60, 70, 50, 50], [{ lv: 38 }], { deep: 1, hab: ['cavern'], water: 1, beh: 'aggro', tr: ['nightstalker', 'staticcoat'], cr: 50, rar: 2 }, [
+  ['lurelet', 'Lurelet', ['Tide', 'Storm'], null, 'A small light bobbing under black water. It is not for your benefit.'],
+  ['abyssangler', 'Abyssangler', ['Tide', 'Storm'], { sz: 1.1, body: [1, 1.5, 1.5], glowEyes: 1 }, 'The lamp is the only part of it most things ever see, and they see it once.', { ride: 'swim' }],
+]);
+FAM({ plan: 'golem', sz: 0.5, c: ['#8a7fb0', '#d8d0f0', '#5a4f88', '#ffb8f0'], pat: 'none', back: 'crystals', glowBack: 1, glowEyes: 1 }, [70, 65, 85, 70, 65, 30], [{ lv: 39 }], { deep: 1, hab: ['cavern'], beh: 'wary', tr: ['stalwart', 'dawnblessed'], cr: 50, rar: 2 }, [
+  ['quartzling', 'Quartzling', ['Stone', 'Dawn'], null, 'A geode that cracked itself open to see out. It is still getting used to having an outside.'],
+  ['geodeguard', 'Geodeguard', ['Stone', 'Dawn'], { sz: 1.6, heavy: 1, horns: 'crystal', glowHorns: 1, extras: ['shards'] }, 'It stands in doorways the old miners cut and lets through whoever it remembers.'],
+]);
+FAM({ plan: 'raptor', sz: 0.6, c: ['#d8d4dc', '#f4f0f4', '#7a6a9a', '#b8ffe8'], pat: 'stripes', eyes: 0.6, sickle: 1 }, [55, 85, 50, 45, 50, 90], [{ lv: 39 }], { deep: 1, hab: ['cavern'], beh: 'aggro', tr: ['nightstalker', 'momentum'], cr: 45, rar: 2 }, [
+  ['palefang', 'Palefang', ['Fang', 'Gloom'], null, 'Its kind went under the ground when the sky changed, and never saw a reason to come back up.'],
+  ['gloomreaver', 'Gloomreaver', ['Fang', 'Gloom'], { sz: 1.5, head: 1.15, glowEyes: 1, tailTip: 'blade', extras: ['brow'] }, 'It hunts by the sound of a heartbeat. Holding your breath does not help.', { ride: 'gallop' }],
+]);
+FAM({ plan: 'squid', sz: 0.4, c: ['#3a2a5a', '#8a70c0', '#c9a0ff', '#fff0b8'], pat: 'spots', hover: 0.4, tent: 6, glowTips: 1 }, [55, 50, 50, 85, 75, 65], [{ lv: 38 }], { deep: 1, hab: ['cavern'], water: 1, beh: 'skittish', tr: ['wardskin', 'tidecloak'], cr: 50, rar: 2 }, [
+  ['meresquid', 'Meresquid', ['Tide', 'Dawn'], null, 'It signals to its own kind in flashes. On a still mere the talk goes on all night.'],
+  ['lanternkraken', 'Lanternkraken', ['Tide', 'Dawn'], { sz: 1.3, tent: 8, glowEyes: 1, extras: ['motes'] }, 'When it rises the whole chamber is lit from below, and for a breath you can see the roof.'],
+]);
+FAM({ plan: 'stego', sz: 0.6, c: ['#3a4a5a', '#9fb0c0', '#5fd8c8', '#b8fff0'], pat: 'belly', back: 'plates', glowBack: 1, tailTip: 'spikes' }, [80, 65, 85, 55, 60, 30], [{ lv: 40 }], { deep: 1, hab: ['cavern'], beh: 'docile', tr: ['thickhide', 'wardskin'], cr: 45, rar: 2 }, [
+  ['glowplate', 'Glowplate', ['Stone', 'Dawn'], null, 'The plates along its back hold light the way a stone holds heat. Herds of them graze the lichen in file.'],
+  ['lumenback', 'Lumenback', ['Stone', 'Dawn'], { sz: 1.9, heavy: 1, extras: ['motes'] }, 'Old maps of the Long Dark mark its paths as roads. They are the safest ones there are.', { ride: 'gallop' }],
+]);
+FAM({ plan: 'hoof', sz: 0.55, c: ['#e8d8c8', '#fff8ee', '#b05a8a', '#ffb8e0'], pat: 'spots', back: 'shrooms', ears: 'leaf', tail: 'bob', legs: 0.95 }, [60, 50, 55, 70, 70, 75], [{ lv: 41 }], { deep: 1, hab: ['fungal'], beh: 'skittish', tr: ['regrow', 'lightfoot'], cr: 55 }, [
+  ['capfawn', 'Capfawn', ['Bloom'], null, 'Small caps grow along its spine where another fawn would have spots. It sheds them in spring and a ring comes up.'],
+  ['sporestag', 'Sporestag', ['Bloom', 'Dawn'], { sz: 1.5, horns: 'antler', glowHorns: 1, glowBack: 1, extras: ['motes'] }, 'Its antlers fruit once a year. The groves are said to have been sown by one that walked the whole cavern.', { ride: 'gallop' }],
+]);
+FAM({ plan: 'ape', sz: 0.5, c: ['#5a6a4a', '#c8d8a8', '#3a4a30', '#b8ffb0'], pat: 'belly', back: 'moss', ears: 'round' }, [75, 80, 70, 40, 50, 50], [{ lv: 42 }], { deep: 1, hab: ['fungal'], beh: 'territorial', tr: ['regrow', 'thickhide'], cr: 50 }, [
+  ['mossfist', 'Mossfist', ['Bloom', 'Fang'], null, 'It thumps the trunks of the great caps to hear which are hollow, and sleeps in the ones that are.'],
+  ['mycape', 'Mycape', ['Bloom', 'Fang'], { sz: 1.6, heavy: 1, back: 'shrooms', glowBack: 1, face: 'fangs', extras: ['mane'] }, 'A troop will strip a fallen cap to the stalk in an hour and plant three more before leaving.'],
+]);
+FAM({ plan: 'floater', sz: 0.36, c: ['#f4ecd8', '#fffaf0', '#c8b888', '#fff0b0'], pat: 'none', back: 'puff', hover: 0.9, tent: 0, glowBody: 1 }, [55, 35, 50, 80, 75, 55], [{ lv: 40 }], { deep: 1, hab: ['fungal'], beh: 'skittish', tr: ['wardskin', 'lightfoot'], cr: 60 }, [
+  ['puffspore', 'Puffspore', ['Bloom', 'Gale'], null, 'Touch one and it is suddenly a great many, all smaller, all going somewhere else.'],
+  ['sporecloud', 'Sporecloud', ['Bloom', 'Gale'], { sz: 1.0, back: 'cloud', orbit: 5, extras: ['motes'] }, 'A weather of the groves. Where it rains, the ground is furred with new caps by morning.'],
+]);
+FAM({ plan: 'bug', sz: 0.36, c: ['#6a3a2a', '#c89a7a', '#e8dcc8', '#b8ffb0'], pat: 'belly', legs: 0.9, back: 'shrooms', glowBack: 1, extras: ['antennae', 'pincers'] }, [50, 70, 60, 50, 50, 75], [{ lv: 41 }], { deep: 1, hab: ['fungal'], beh: 'aggro', tr: ['swiftstart', 'regrow'], cr: 60 }, [
+  ['cordyant', 'Cordyant', ['Bloom', 'Gloom'], null, 'The caps on its back are not riding it. Nobody is certain which of the two is doing the walking.'],
+  ['cordyqueen', 'Cordyqueen', ['Bloom', 'Gloom'], { sz: 1.0, body: [1.3, 1.2, 1.2], horns: 'crown', glowHorns: 1, glowEyes: 1 }, 'The nest and the grove above it are one thing with two names, and she is where it does its thinking.'],
+]);
+FAM({ plan: 'mantis', sz: 0.5, c: ['#b8a8d8', '#f0e8ff', '#7a5ab0', '#e0b8ff'], pat: 'belly', wings: 'leaf', glowWings: 1, extras: ['antennae'], eyes: 1.2 }, [50, 85, 50, 60, 50, 85], [{ lv: 42 }], { deep: 1, hab: ['fungal'], beh: 'wary', tr: ['swiftstart', 'keeneye'], cr: 45, rar: 2 }, [
+  ['hyphalet', 'Hyphalet', ['Bloom', 'Gloom'], null, 'It stands among the pale stalks with its arms folded and is, for all practical purposes, a pale stalk.'],
+  ['mycomantis', 'Mycomantis', ['Bloom', 'Gloom'], { sz: 1.2, horns: 'spike', glowEyes: 1 }, 'It strikes faster than a spore falls. The groves keep their balance of moths by its appetite.'],
+]);
+FAM({ plan: 'bear', sz: 0.45, c: ['#4a3a34', '#8a7060', '#2a2020', '#ffd98a'], pat: 'belly', body: [0.9, 0.9, 0.9], legs: 0.8, snout: 1.5, ears: 'drop', tail: 'curl', face: 'tusks' }, [80, 70, 75, 40, 55, 40], [{ lv: 41 }], { deep: 1, hab: ['fungal', 'cavern'], beh: 'docile', tr: ['thickhide', 'keeneye'], cr: 55 }, [
+  ['trufflet', 'Trufflet', ['Stone', 'Bloom'], null, 'It can smell a truffle through a pace of rock, and will dig for it through a pace of rock.'],
+  ['trufflusk', 'Trufflusk', ['Stone', 'Bloom'], { sz: 1.3, heavy: 1, tusks: 1.2, back: 'rocks', extras: ['mane'] }, 'Glimmerdeep cooks follow it at a respectful distance and split what it leaves.'],
+]);
+RK('lumislug', 'Lumislug', ['Bloom', 'Dawn'], [85, 40, 70, 80, 85, 30], 480, { plan: 'blob', sz: 0.8, c: ['#3a5a6a', '#b8f0e8', '#5fd8c8', '#b8fff0'], pat: 'belly', back: 'slug', glowBack: 1, extras: ['motes'] }, { deep: 1, hab: ['fungal'], beh: 'docile', cr: 30, rar: 2, tr: ['regrow', 'wardskin'], d: 'It leaves a road of light that lasts a night. Travellers in the groves walk where the slugs have been.' });
+RK('starnose', 'Starnose', ['Stone', 'Dawn'], [70, 75, 70, 80, 70, 70], 520, { plan: 'weasel', sz: 0.9, c: ['#2a2630', '#5a5068', '#ff9ab0', '#ffd0e0'], pat: 'belly', body: [0.7, 1.7, 1.5], snout: 1.3, eyes: 0.4, ears: 'none', tail: 'stub', extras: ['star', 'whiskers', 'cheeks'] }, { deep: 1, hab: ['cavern'], beh: 'skittish', cr: 12, rar: 3, odds: 0.05, tr: ['keeneye', 'dawnblessed'], d: 'It finds its way by a star it carries on the end of its nose. Deepfolk say one will lead you out if you are polite to it.' });
+// Fabled kin of the Underglow's own haunts
+RK('deepmaw', 'Deepmaw', ['Tide', 'Gloom'], [115, 115, 90, 95, 85, 70], 575, { plan: 'fish', sz: 2.6, c: ['#1a1e2c', '#3a4460', '#2a3048', '#fff27a'], pat: 'belly', body: [1, 1.7, 1.7], tail: 'fan', fins: 2, horns: 'uni', glowHorns: 1, glowEyes: 1, eyes: 0.8, extras: ['aura', 'motes'] }, { deep: 1, haunt: 'blackmere', water: 1, rar: 4, cr: 5, beh: 'aggro', ride: 'swim', tr: ['nightstalker', 'looming'], d: 'A lamp moves under the Black Mere. Everything that has ever swum toward it is still down there, in a sense.' });
+RK('gloamtusk', 'Gloamtusk', ['Stone', 'Gloom'], [125, 110, 115, 70, 90, 50], 580, { plan: 'tusker', sz: 2.8, c: ['#2a2838', '#5a5670', '#3a3650', '#c9a0ff'], pat: 'belly', tail: 'tuft', back: 'crystals', glowBack: 1, glowEyes: 1, extras: ['aura2', 'motes', 'brow'] }, { deep: 1, haunt: 'tuskhall', rar: 4, cr: 5, beh: 'territorial', ride: 'gallop', tr: ['stalwart', 'looming'], d: 'A mammoth that walked down out of the cold and kept going. Its tusks have grown crystal, and it lights its own way.' });
+RK('silkmother', 'Silkmother', ['Gloom', 'Bloom'], [100, 105, 85, 110, 95, 85], 575, { plan: 'spider', sz: 2.4, c: ['#e8e0f0', '#ffffff', '#b8a0d8', '#ffb8f0'], pat: 'spots', legs: 1.3, glowEyes: 1, horns: 'crown', glowHorns: 1, extras: ['aura', 'motes', 'halo'] }, { deep: 1, haunt: 'webvault', rar: 4, cr: 5, beh: 'wary', tr: ['dreadaura', 'regrow'], d: 'One grove is roofed with her silk from cap to cap. She has never harmed a traveller, and no traveller has ever tested it twice.' });
+
 // The Wrought: made by the Gleaners from ground echo stone. Standing stones in the shape of a walker, mended with light.
 K('wrought', 'The Wrought', ['Dawn', 'Stone'], [118, 120, 116, 124, 112, 96], { plan: 'biped', sz: 3.0, c: ['#8a8690', '#b8b4be', '#55525c', '#ffd98a'], pat: 'none', arms: 1.35, legs: 1.15, head: 0.7, snout: 0.1, ears: 'none', back: 'crystals', glowEyes: 1, heavy: 1, extras: ['shards', 'aura', 'aura2', 'flow', 'motes'] }, { cr: 3, beh: 'aggro', legend: 1, tr: ['stalwart', 'dawnblessed'], xl: [[1, 'oldfury']], d: 'It was built to follow orders and was never given one worth following. It is still deciding what it is for.' });
 
@@ -1068,9 +1134,9 @@ K('kirune', 'Kirune', ['Dawn', 'Storm'], [100, 96, 92, 128, 112, 126], { plan: '
 K('stormroc', 'Stormroc', ['Gale', 'Storm'], [120, 126, 96, 110, 92, 116], { plan: 'bird', sz: 3.2, c: ['#4a4038', '#d8cdb4', '#f2c12b', '#fff59a'], pat: 'belly', legs: 0.9, beak: 'hook', tail: 'fan', crest: 'plume', wings: 'bird', fly: 1, glowWings: 1, fierce: 1, extras: ['aura2', 'motes'] }, { haunt: 'rocsperch', rar: 4, cr: 5, beh: 'territorial', ride: 'glide', soar: 1, tr: ['stormcaller', 'keeneye'], d: 'Its shadow crosses the Tors a full breath before it does. Herders say it carried off a Tuskmoor once, and brought it back.' });
 K('aurorath', 'Aurorath', ['Wyrm', 'Dawn', 'Gale'], [132, 126, 116, 138, 120, 104], { plan: 'drake', sz: 3.7, c: ['#d8d2c0', '#fffaf0', '#c8a03a', '#ffe9a0'], pat: 'belly', neck: 1.5, head: 1.0, dh: 1.3, frill: 1, dw: 2, wingS: 1.25, spines: 1.3, glowSpines: 1, tailTip: 'blade', glowEyes: 1, extras: ['halo', 'aura', 'aura2', 'flow', 'motes'] }, { cr: 3, beh: 'docile', legend: 1, ride: 'glide', soar: 1, tr: ['dawnblessed', 'stalwart'], xl: [[1, 'oldfury']], sig: 'oldfury', d: 'The Elder Wyrm. It was here before the First Kin sang, and it has one question for everyone who climbs to it.' });
 KIN.kirune.hLv = 74; KIN.stormroc.hLv = 82;
-// Grown kin walk wild on the Farshore: every fully grown form has a place there, and the shard-grown ones turn up now and then.
+// Grown kin walk wild on the Farshore: every fully grown form has a place there, and the shard-grown ones turn up now and then. Kin marked deep live under the ground and nowhere else.
 { const evolved = new Set(Object.keys(KIN).filter(id => KIN[id].ev).map(id => KIN[id].ev.to)), has = (k, l) => k.a.some(x => l.includes(x));
-  for (const id of Object.keys(KIN)) { const k = KIN[id]; if (k.legend || k.haunt || k.unshaped || k.ev || k.evs || !(evolved.has(id) || k.formOf)) continue; const add = b => { if (!k.hab.includes(b)) k.hab.push(b); };
+  for (const id of Object.keys(KIN)) { const k = KIN[id]; if (k.legend || k.haunt || k.unshaped || k.ev || k.evs || k.deep || !(evolved.has(id) || k.formOf)) continue; const add = b => { if (!k.hab.includes(b)) k.hab.push(b); };
     if (k.formOf && !k.hab.length) k.odds = 0.25;
     if (k.water) { add('steppe'); continue; }
     if ((has(k, ['Gale', 'Fang', 'Storm', 'Dawn']) && ['quad', 'bird'].includes(k.m.plan)) || k.a[0] === 'Tide') add('steppe');
@@ -1123,7 +1189,109 @@ for (const id of KIN_LIST) { let s = 1, cur = id; for (;;) { const p = KIN_LIST.
 
 // Rarity: 1 common, 2 uncommon, 3 rare, 4 fabled (one haunt only), 5 legend. Older kin get theirs from how hard they are to bind.
 for (const id of KIN_LIST) { const k = KIN[id]; if (k.formOf) k.stage = Math.max(2, KIN[k.formOf].stage); }
-for (const id of KIN_LIST) { const k = KIN[id], m = k.m; if ((m.plan === 'quad' || m.plan === 'biped') && m.fierce === undefined && ((k.stage >= 2 && k.st[1] >= 74) || k.st[1] >= 92 || k.legend)) m.fierce = 1; } // the hard hitters look the part
+// ---------- body shapes ----------
+// Each family wears one of the bodies in 45-models.js and 46-shapes.js. The first nine are named in the roster entries; RESHAPE moves a family onto one
+// of the further bodies, so that a stag, a lynx, a bear and a stoat no longer share one four-legged frame. PLAN_BASE says which of the old bodies a
+// new one behaves like, for the rules that ask (what can burrow, what counts as a bird, how wings and backs are fitted).
+const PLAN_BASE = { hoof: 'quad', cat: 'quad', bear: 'quad', weasel: 'quad', lizard: 'quad', tusker: 'quad', saur: 'quad', cerat: 'quad', stego: 'quad', shell: 'quad', hopper: 'quad', ape: 'biped', raptor: 'biped', golem: 'biped', tree: 'biped', plant: 'blob', mantis: 'bug', stalker: 'bug', crab: 'bug', spider: 'bug', squid: 'floater', ray: 'fish', seal: 'fish', bat: 'bird', seahorse: 'fish' };
+const planBase = p => PLAN_BASE[p] || p;
+const RESHAPE = {
+  // grazers and runners: long legs, a neck, a long face, hooves
+  clovercolt: { plan: 'hoof' }, fawnlight: { plan: 'hoof', legs: 0.95 }, kirune: { plan: 'hoof' }, surfstrider: { plan: 'hoof' }, sylvarch: { plan: 'hoof', legs: 1.05, neck: 1.15 }, thundrum: { plan: 'hoof', body: [1, 1.25, 1.2], neck: 0.75 },
+  flocklet: { plan: 'hoof', body: [0.9, 1.4, 1.3], legs: 0.7, neck: 0.55, snout: 0.7 }, orecrown: { plan: 'hoof', body: [0.95, 1.35, 1.25], legs: 0.78, neck: 0.6, snout: 0.75 },
+  yaklet: { plan: 'hoof', body: [1, 1.7, 1.55], legs: 0.6, neck: 0.4, snout: 0.7, heavy: 1 }, wheatwain: { plan: 'hoof', body: [1.1, 1.7, 1.5], legs: 0.64, neck: 0.42, snout: 0.75, heavy: 1 }, dunelet: { plan: 'hoof', neck: 1.3, legs: 1.05, hump: 1.2, back: undefined },
+  // cats: low, long, a round head and a tail to balance with
+  glasscat: { plan: 'cat' }, mogget: { plan: 'cat' }, tawnkit: { plan: 'cat' }, veinstalker: { plan: 'cat', legs: 1.1 }, rimekit: { plan: 'cat', body: [0.92, 1.2, 1.15], legs: 1.2 }, sunmane: { plan: 'cat', body: [1, 1.25, 1.2], head: 1.15, legs: 1.1 }, gryphane: { plan: 'cat', body: [1, 1.25, 1.2], legs: 1.15 },
+  // bears, stoats and badgers
+  mosscub: { plan: 'bear' }, snowcub: { plan: 'bear' }, capybud: { plan: 'bear', body: [1, 0.85, 0.85], legs: 0.8, head: 0.85, snout: 0.75 },
+  ermlet: { plan: 'weasel' }, slipkit: { plan: 'weasel', body: [0.9, 1.15, 1.1] }, brocklet: { plan: 'weasel', body: [0.72, 1.7, 1.5], legs: 1.1 }, delvin: { plan: 'weasel', body: [0.7, 1.7, 1.5], snout: 1.4, eyes: 0.6 },
+  // hares and marmots
+  gildenhare: { plan: 'hopper' }, lunabun: { plan: 'hopper' }, leverine: { plan: 'hopper' }, whistlet: { plan: 'hopper', upright: 1 },
+  // lizards and crocodiles
+  joltail: { plan: 'lizard' }, sandskip: { plan: 'lizard', legs: 1.3 }, snaplog: { plan: 'lizard', snout: 1.5, body: [1.15, 1.25, 1.1] }, gemback: { plan: 'lizard', snout: 1.2, body: [1.05, 1.3, 1.2] }, scalekit: { plan: 'lizard', legs: 1.5 }, ignivar: { plan: 'lizard', body: [1.15, 1.4, 1.5], legs: 1.6, heavy: 1 },
+  // things in shells
+  driftle: { plan: 'shell', only: { driftle: { back: undefined } } }, clinkit: { plan: 'shell', body: [1.1, 0.85, 1.1], snout: 1.6, back: undefined }, prickit: { plan: 'shell', body: [0.9, 0.9, 1.2] }, knobbit: { plan: 'shell', body: [1.25, 1.05, 0.9], back: 'spikes', tail: 'club' }, terravast: { plan: 'shell', legs: 1.5 },
+  // the old ones: each kind of fossil has its own frame
+  tuskmoor: { plan: 'tusker', back: undefined }, loftneck: { plan: 'saur' }, thunderhorn: { plan: 'cerat' }, platelet: { plan: 'stego', back: 'plates', tailTip: 'spikes' },
+  sicklet: { plan: 'raptor', sickle: 1 }, gravemaw: { plan: 'raptor', head: 1.5, arms: 0.55, body: [1, 1.3, 1.3], legs: 1.1 }, sailfin: { plan: 'raptor', back: 'sail', snout: 1.35 }, domelet: { plan: 'raptor', dome: 1, neck: 0.7 }, pipadon: { plan: 'raptor', crestTube: 1, bill: 1, arms: 1.3 },
+  // walkers on two legs that are not people
+  tanglepaw: { plan: 'ape' }, hornwarden: { plan: 'ape', heavy: 1 }, kilnfather: { plan: 'golem', heavy: 1 }, crystarch: { plan: 'golem', heavy: 1 }, dripstone: { plan: 'golem', pillar: 1 }, runelet: { plan: 'golem' }, wrought: { plan: 'golem', heavy: 1, pillar: 1 },
+  twiglin: { plan: 'tree' }, oakfather: { plan: 'tree', body: [1, 1.25, 1.15] }, sunnip: { plan: 'plant', form: 'flower' }, prickpear: { plan: 'plant', form: 'cactus', back: undefined },
+  scythlet: { plan: 'mantis' }, sporeling: { plan: 'stalker', back: 'cap', only: { mycolossus: { back: 'shrooms' } } },
+  // many legs, or none
+  snaplet: { plan: 'crab' }, shellcap: { plan: 'crab', hermit: 1, back: undefined }, silkit: { plan: 'spider' }, stinglet: { plan: 'spider', scorp: 1 },
+  inklet: { plan: 'squid' }, mantlet: { plan: 'ray', tail: 'none' }, sealpip: { plan: 'seal' }, reedpony: { plan: 'seahorse', tail: 'none' }, duskbat: { plan: 'bat' }, echobat: { plan: 'bat' }, embat: { plan: 'bat' },
+};
+const _OLD_FRAME = ['legs', 'neck', 'snout', 'body', 'head', 'heavy', 'lizard', 'hoof', 'hop', 'arms', 'legN', 'eyeStalk', 'claws', 'upright', 'seg', 'rex', 'dh', 'dw', 'spines', 'glowSpines', 'frill', 'hornF', 'tailL', 'wingS', 'land', 'wide', 'noDorsal', 'fins', 'feet', 'eyeTop'];
+for (const id of KIN_LIST) { const k = KIN[id]; if (k.formOf) continue; const R = RESHAPE[k.root]; if (!R) continue; for (const key of _OLD_FRAME) delete k.m[key]; // proportions meant for the old frame do not carry over
+  for (const key in R) if (key !== 'only') { if (R[key] === undefined) delete k.m[key]; else k.m[key] = deep(R[key]); } const o = R.only && R.only[id]; if (o) for (const key in o) { if (o[key] === undefined) delete k.m[key]; else k.m[key] = o[key]; } }
+// A shard form is no longer its parent in another coat. Each aspect remakes the body it is given: what grows from the head and along the back,
+// how the tail ends, whether there are wings, how the coat is marked, and what hangs in the air around it.
+const _addEx = (m, ...e) => { m.extras = [...new Set([...(m.extras || []), ...e])]; };
+const _SELF_BACK = ['cap', 'stack', 'snowman', 'gourd', 'slug', 'spiral', 'star5', 'puff', 'dome', 'gem', 'star', 'lantern', 'shroud', 'cloud', 'smoke', 'bell', 'lotus', 'orb', 'mirror', 'squid'];
+// Grown forms look grown. Where a later stage differed from the one before it in little but size, it gains what its kind would gain with age:
+// horns or a crest, something along the back, a marked coat, a heavier brow. What an earlier stage gained, the later ones keep and add to.
+const _GROW_KEYS = ['plan', 'horns', 'crest', 'back', 'tail', 'tailTip', 'wings', 'ears', 'face', 'pat', 'glowEyes', 'glowHorns', 'glowWings', 'glowTail', 'glowBody', 'glowBack', 'heavy', 'fierce', 'beak', 'form', 'hermit', 'scorp', 'claws', 'dome', 'crestTube', 'sickle', 'pillar', 'hump', 'petals', 'fruit', 'legs', 'neck', 'snout', 'head', 'tent', 'legN', 'seg', 'rex', 'dh', 'dw', 'spines', 'wingS', 'frill', 'hornF', 'tailL', 'glowSpines', 'glowGills', 'glowTips'];
+const _gv = v => v === 'none' || v === 0 || v === false || v === null ? undefined : v;
+const _growDiff = (a, b) => { let n = 0; for (const key of _GROW_KEYS) if (JSON.stringify(_gv(a[key])) !== JSON.stringify(_gv(b[key]))) n++; for (const e of b.extras || []) if (!(a.extras || []).includes(e)) n++; return n; };
+const _GROW_BACK = { Ember: 'flame', Tide: 'fins', Bloom: 'leaves', Gale: 'ridge', Stone: 'rocks', Storm: 'spikes', Frost: 'ice', Gloom: 'quills', Dawn: 'crystals', Fang: 'spikes', Wyrm: 'plates' };
+const _GROW_HORN = { Ember: 'curve', Tide: 'crescent', Bloom: 'antler', Gale: 'spike', Stone: 'ram', Storm: 'tall', Frost: 'crystal', Gloom: 'curve', Dawn: 'crown', Fang: 'ram', Wyrm: 'great' };
+const _GROW_PAT = { Ember: 'grad', Tide: 'bands', Bloom: 'saddle', Gale: 'mask', Stone: 'spots', Storm: 'stripes', Frost: 'socks', Gloom: 'stars', Dawn: 'grad', Fang: 'stripes', Wyrm: 'bands' };
+{ const parent = {}, grown = {}, HEADED = ['quad', 'biped', 'bird', 'serpent', 'bug'];
+  for (const id of KIN_LIST) { const walk = o => { if (!o) return; if (typeof o === 'string') { if (KIN[o] && !parent[o] && o !== id) parent[o] = id; } else if (typeof o === 'object') for (const v of Object.values(o)) walk(v); }; walk(KIN[id].ev); }
+  for (const id of KIN_LIST.filter(id => parent[id] && !KIN[id].formOf).sort((a, b) => KIN[a].stage - KIN[b].stage)) {
+    const k = KIN[id], p = KIN[parent[id]], m = k.m, pm = p.m, plan = m.plan, base = planBase(plan), asp = k.a[0], last = !k.ev, add = grown[id] = {};
+    if (plan !== pm.plan || plan === 'drake' || plan === 'tree' || k.legend) continue;
+    for (const [key, v] of Object.entries(grown[parent[id]] || {})) { if (key === 'extras') _addEx(m, ...v); else if (_gv(m[key]) === undefined) m[key] = v; add[key] = key === 'extras' ? [...v] : m[key]; }
+    const fresh = plan in PLAN_BASE, headed = HEADED.includes(base) || fresh, set = (key, v) => { m[key] = v; add[key] = v; return true; }, ex = e => { if ((m.extras || []).includes(e)) return false; _addEx(m, e); add.extras = [...(add.extras || []), e]; return true; };
+    // the newer bodies have growth of their own: wider wings, longer legs, a horn, a sail, pincers, more arms
+    const KNOB = { bat: () => { set('wingS', +((pm.wingS || 1) * 1.3).toFixed(2)); if (last && !_gv(m.horns)) set('horns', 'spike'); },
+      stalker: () => { set('legs', +((pm.legs || 1) * 1.25).toFixed(2)); if (!m.glowGills) set('glowGills', 1); if (last && !_gv(m.horns)) set('horns', _GROW_HORN[asp]); },
+      seahorse: () => { if (!_gv(m.back)) set('back', 'sail'); if (last && !_gv(m.horns)) set('horns', 'crown'); },
+      seal: () => { if (last && !_gv(m.horns)) set('horns', 'uni'); if (!_gv(m.back)) set('back', 'ridge'); },
+      spider: () => { if (m.scorp && !m.claws) set('claws', 1); },
+      squid: () => { if (!m.glowTips) set('glowTips', 1); set('tent', (pm.tent || 6) + 2); },
+      crab: () => { set('legs', +((pm.legs || 1) * 1.15).toFixed(2)); } };
+    const steps = [
+      () => { if (base === 'bird' || plan === 'bat') { const cur = _gv(m.crest), nx = !cur ? (last ? 'plume' : 'tuft') : cur === 'tuft' ? 'plume' : cur === 'plume' ? 'comb' : null; return nx ? set('crest', nx) : false; }
+        if (base === 'fish' && !fresh) return false; const cur = _gv(m.horns), nx = !cur ? (last ? _GROW_HORN[asp] : 'nub') : cur === 'nub' ? _GROW_HORN[asp] : null; return nx ? set('horns', nx) : false; },
+      () => { if (base === 'serpent' || base === 'floater' || ['squid', 'stalker', 'plant', 'ray'].includes(plan) || _SELF_BACK.includes(m.back)) return false; const cur = _gv(m.back), nx = !cur ? (last ? _GROW_BACK[asp] : 'ridge') : cur === 'ridge' && _GROW_BACK[asp] !== 'ridge' ? _GROW_BACK[asp] : null; return nx ? set('back', nx) : false; },
+      () => { const cur = _gv(m.pat); return (!cur || cur === 'belly') && _GROW_PAT[asp] ? set('pat', _GROW_PAT[asp]) : false; },
+      () => headed ? ex(last ? 'brow' : 'cheeks') || (last && ex('beard')) : last && ex('motes'),
+      () => last && !m.glowEyes ? set('glowEyes', 1) : false,
+      () => last && ex('motes'),
+    ];
+    const r = hashStr(k.root) % 4, order = [...steps.slice(r, 4), ...steps.slice(0, r), steps[4], steps[5]];
+    const was = _growDiff(pm, m); if (KNOB[plan]) KNOB[plan]();
+    // and they stop looking like young ones: a smaller head for the body, longer legs and neck
+    if (fresh) { const FOUR = ['hoof', 'cat', 'bear', 'weasel', 'lizard', 'tusker', 'saur', 'cerat', 'stego', 'shell', 'raptor'];
+      if (m.head === pm.head && ['hopper', 'ape', 'golem', 'plant', 'mantis', 'seal', 'bat', 'seahorse', ...FOUR].includes(plan)) set('head', +((pm.head ?? 1) * 0.86).toFixed(2));
+      if (m.legs === pm.legs && FOUR.includes(plan)) set('legs', +((pm.legs ?? 1) * 1.1).toFixed(2)); if (m.neck === pm.neck && FOUR.includes(plan)) set('neck', +((pm.neck ?? 1) * 1.12).toFixed(2)); }
+    if (was >= 2) continue;
+    for (const st of order) { if (_growDiff(pm, m) >= 3) break; st(); }
+  } }
+const MORPH = {
+  Ember: { horns: 'flame', glowHorns: 1, back: 'flame', tail: 'flame', pat: 'grad', ex: ['crownfire'], drake: { dw: 2, tailTip: 'flame', glowSpines: 1, spines: 1.2 } },
+  Tide: { horns: 'curve', back: 'sail', tail: 'fluke', pat: 'bands', ex: ['tendrils'], drake: { dw: 0, neck: 1.7, legs: 0.62, spines: 1.5, tailTip: 'blade', tailL: 1.6 } },
+  Bloom: { horns: 'leaf', ears: 'leaf', back: 'flowers', tail: 'vine', pat: 'belly', ex: ['collar'], drake: { dw: 0, spines: 0.5, hornF: 1, body: [1.05, 1.2, 1.1] } },
+  Gale: { crest: 'plume', wings: 'bird', tail: 'plume', pat: 'socks', ex: ['ribbons'], slim: [1, 0.86, 0.9], drake: { dw: 2, wingS: 1.25, neck: 1.25, spines: 0.4, tailTip: 'blade', body: [1, 0.85, 0.9] } },
+  Stone: { horns: 'crystal', back: 'rocks', tail: 'club', pat: 'spots', heavy: 1, ex: ['brow'], slim: [1, 1.18, 1.12], drake: { dw: 0, heavy: 1, body: [1.1, 1.35, 1.2], tailTip: 'club', spines: 1.7, neck: 0.75 } },
+  Storm: { horns: 'spike', glowHorns: 1, back: 'ridge', tail: 'twin', pat: 'stripes', glowEyes: 1, ex: ['ring', 'motes'], drake: { dw: 2, spines: 0.7, glowSpines: 1, neck: 1.3, tailTip: 'blade', frill: 1 } },
+  Frost: { horns: 'crystal', glowHorns: 1, back: 'snow', tail: 'bob', pat: 'socks', ex: ['ruff', 'shards'], drake: { dw: 1, frill: 1, spines: 1.5, glowSpines: 1, hornF: 1 } },
+  Gloom: { horns: 'curve', wings: 'bat', tail: 'whip', pat: 'stars', glowEyes: 1, ex: ['tendrils', 'motes'], slim: [1.05, 0.9, 0.92], drake: { dw: 2, neck: 1.45, tailL: 1.6, spines: 0.4 } },
+  Dawn: { horns: 'crown', glowHorns: 1, tail: 'plume', pat: 'aurora', ex: ['halo', 'lightwings'], drake: { dw: 2, glowSpines: 1, spines: 0.9, frill: 1 } },
+  Fang: { face: 'fangs', fierce: 1, back: 'spikes', tail: 'tuft', pat: 'stripes', ex: ['mane', 'brow'], slim: [1.05, 1.08, 1.05], drake: { dw: 0, spines: 1.2, hornF: 1, heavy: 1 } },
+  Wyrm: { horns: 'curve', back: 'ridge', wings: 'bat', tail: 'spade', pat: 'belly', ex: ['brow', 'flow'], drake: { dw: 2, spines: 1.3, frill: 1, neck: 1.2 } },
+};
+for (const id of KIN_LIST) { const k = KIN[id]; if (!k.formOf) continue; const M = MORPH[k.shardOf], m = deep(KIN[k.formOf].m), b = planBase(m.plan); m.c = k.m.c; m.sz = k.m.sz;
+  if (m.plan === 'drake') { Object.assign(m, { dh: 1, head: 1 }, deep(M.drake)); m.horns = undefined; }
+  else { for (const key of ['horns', 'glowHorns', 'ears', 'crest', 'pat', 'face', 'fierce', 'glowEyes', 'heavy']) if (M[key] !== undefined) m[key] = M[key];
+    if (M.back && !_SELF_BACK.includes(m.back) && b !== 'serpent' && b !== 'floater') m.back = M.back; else if (M.back && b === 'serpent' && ['sail', 'flame', 'spikes', 'leaves'].includes(M.back)) m.back = M.back;
+    if (M.tail && b !== 'serpent' && b !== 'floater' && !['ray', 'seahorse', 'squid'].includes(m.plan)) { m.tail = M.tail; if (m.tailTip) m.tailTip = M.tail === 'club' ? 'club' : M.tail === 'flame' ? 'flame' : 'blade'; }
+    if (M.wings && (b === 'quad' || b === 'biped') && m.plan !== 'hopper') { m.wings = M.wings; if (M.wings === 'bat') m.glowWings = 1; }
+    if (M.slim) { const bb = m.body || [1, 1, 1]; m.body = [bb[0] * M.slim[0], (bb[1] || 1) * M.slim[1], (bb[2] || 1) * M.slim[2]]; } }
+  _addEx(m, ...M.ex); if (['Dawn', 'Gloom', 'Storm'].includes(k.shardOf)) _addEx(m, 'motes'); k.m = m; }
+for (const id of KIN_LIST) { const k = KIN[id], m = k.m; if ((planBase(m.plan) === 'quad' || planBase(m.plan) === 'biped') && m.fierce === undefined && ((k.stage >= 2 && k.st[1] >= 74) || k.st[1] >= 92 || k.legend)) m.fierce = 1; } // the hard hitters look the part
 const RARITY = ['', 'Common', 'Uncommon', 'Rare', 'Fabled', 'Legend'];
 for (const id of KIN_LIST) { const k = KIN[id]; if (k.legend) k.rar = 5; else if (!k.rar) k.rar = k.haunt ? 4 : k.rare ? 3 : (KIN[k.root].cr <= 45 ? 2 : 1); if (k.rar >= 3 && !k.legend) k.rare = 1; }
 for (const id of KIN_LIST) { const k = KIN[id]; if (k.rar > KIN[k.root].rar && !k.haunt && !k.legend) k.rar = Math.max(k.rar, KIN[k.root].rar); else if (KIN[k.root].rar > k.rar) k.rar = KIN[k.root].rar; }
@@ -1131,9 +1299,9 @@ for (const id of KIN_LIST) { const k = KIN[id]; if (k.rar > KIN[k.root].rar && !
 for (const id of KIN_LIST) { const k = KIN[id], h = k.hab; if (k.legend || k.haunt || !h.length || k.rar >= 3) continue;
   if (k.water && (h.includes('mire') || h.includes('meadow')) && !h.includes('strand')) h.push('strand', 'tidewood');
   if (k.water && h.includes('dusk') && !h.includes('fungal')) h.push('fungal', 'cavern');
-  if (!k.water && k.m.plan === 'bird' && h.includes('meadow') && k.stage === 1) h.push('strand');
+  if (!k.water && planBase(k.m.plan) === 'bird' && k.m.plan !== 'bat' && h.includes('meadow') && k.stage === 1) h.push('strand');
   if (!k.water && h.includes('crag') && k.a.includes('Stone') && k.stage === 1) h.push('cavern');
-  if (!k.water && h.includes('dusk') && (k.m.plan === 'floater' || k.m.plan === 'bug') && k.stage === 1) h.push('fungal'); }
+  if (!k.water && h.includes('dusk') && (planBase(k.m.plan) === 'floater' || planBase(k.m.plan) === 'bug') && k.stage === 1) h.push('fungal'); }
 
 // ---------- Biomes ----------
 const BIOMES = {
@@ -1175,6 +1343,9 @@ const HAUNTS = [
   { id: 'moonshoal', n: 'Moonbell Shoal', region: 'salt', biome: 'strand', sp: 'moonbell', time: 'night', look: 'pool', rumour: 'On clear nights a second moon rises off Moonbell Shoal, and it rings.' },
   { id: 'geodethrone', n: 'The Geode Throne', region: 'glow', biome: 'cavern', sp: 'crystarch', time: 'any', look: 'stones', rumour: 'Deep in the Long Dark something sits in a broken geode and has not stood up in living memory.' },
   { id: 'lumencathedral', n: 'Lumen Cathedral', region: 'glow', biome: 'fungal', sp: 'umbrelline', time: 'any', look: 'tree', rumour: 'Under the tallest caps of the Lumen Groves, light falls like pollen.' },
+  { id: 'blackmere', n: 'The Black Mere', region: 'glow', biome: 'cavern', sp: 'deepmaw', time: 'any', look: 'pool', rumour: 'Stonewake fishers will not row out on the Black Mere. They say a lamp moves under it, and the lamp has teeth.' },
+  { id: 'tuskhall', n: 'The Tusk Hall', region: 'glow', biome: 'cavern', sp: 'gloamtusk', time: 'any', look: 'stones', rumour: 'One gallery of the Long Dark is floored with tracks as wide as shields. Whatever makes them carries its own light.' },
+  { id: 'webvault', n: 'The Web Vault', region: 'glow', biome: 'fungal', sp: 'silkmother', time: 'night', look: 'tree', rumour: 'One grove in the Lumen country is roofed with silk from cap to cap. Glimmerdeep leaves it alone and is left alone.' },
   // the old great ones (see the kin of the same names)
   { id: 'moonglade', n: 'The Moonglade', region: 'far', biome: 'elder', sp: 'kirune', time: 'night', look: 'pool', rumour: 'In the Elderwood there is a glade that is only there at night. Something with a horn of light drinks at it.' },
   { id: 'rocsperch', n: 'The Rocsperch', region: 'far', biome: 'tors', sp: 'stormroc', time: 'day', look: 'stones', rumour: 'A bird the size of a barn roosts on a tor nobody can climb. You would need wings to reach it.' },
@@ -2152,7 +2323,7 @@ function sculptKin(spId, o = {}) {
   const sp = KIN[spId], S = sp.m, rng = makeRng(hashStr(spId)), root = new THREE.Group();
   let c = S.c.slice(); if (!c[3]) c[3] = c[2];
   if (o.gleam) c = [hueShift(c[0], 0.42, 0.15), c[1], hueShift(c[2], 0.3, 0.1), hueShift(c[3], 0.3)];
-  const sk = skin(S, c), plan = S.plan, eyeO = o.alpha ? { glow: '#ff4a3a' } : S.glowEyes ? { glow: c[3] } : { iris: S.iris || shade(c[2], 0.55) }, eyeS = S.eyes || 1, ex = S.extras || [];
+  const sk = skin(S, c), plan = S.plan, base = planBase(plan), eyeO = o.alpha ? { glow: '#ff4a3a' } : S.glowEyes ? { glow: c[3] } : { iris: S.iris || shade(c[2], 0.55) }, eyeS = S.eyes || 1, ex = S.extras || [];
   const A = { legs: [], wings: [], arms: [], segs: [], spin: [], flick: [], pulse: [], sway: [], fan: [], dwings: [], eyes: [], plan, fly: S.fly || 0, hop: S.hop || 0 };
   const body = mkNode(root); A.body = body; let head, tail, bodyTop = 0.6, bodyLen = 1, bodyWid = 0.3;
   const bb = S.body || [1, 1, 1];
@@ -2338,9 +2509,12 @@ function sculptKin(spId, o = {}) {
     if (ex.includes('ring')) { const rn = mkNode(root, 0, bodyTop + 0.2, 0); rn.glo.add('ring', TRS(0, 0, 0, r, r, r, Math.PI / 2), c[3]); A.spin.push([rn, 0.8]); }
     if (ex.includes('whiskers')) for (const s of [-1, 1]) for (let i = 0; i < 2; i++) body.geo.cone(s * r * 0.4, ey - r * 0.35 + i * 0.03, ez, 0.006, r * 0.8, '#f4f0e6', 0.2 - i * 0.3, 0, -s * 1.35);
     tail = mkNode(root, 0, r * 0.6, -r * 0.9); bodyLen = r * 1.6; bodyWid = r; A.hop = 1; A.blob = 1;
+  } else if (SHAPES[plan]) { // the further bodies (see 46-shapes.js)
+    const r = SHAPES[plan]({ S, c, sk, root, body, A, bb, rng, ex, eyeO, eyeS, muzzleHead, onHead, mane, mkHead: (x, y, z, par) => (head = mkNode(par || root, x, y, z)) });
+    tail = r.tail || null; bodyTop = r.top; bodyLen = r.len; bodyWid = r.wid; A.plan = r.anim || 'quad';
   }
   if (tail && S.tail && S.tail !== 'none' && plan !== 'serpent') { addTail(tail, S.tail, plan === 'bird' ? 0.55 * (S.tailS || 1) : plan === 'fish' ? 0.6 * Math.max(1, bb[2] * 0.8) : 0.62 * Math.sqrt(bb[0]) * (S.tailS || 1), c, S); A.tail = tail; if (tail.flicker) A.flick.push(tail); }
-  if (S.glowTail && plan === 'quad') tail.glo.add('ball', TRS(0, 0.06, -0.5, 0.09, 0.09, 0.09), c[3]);
+  if (S.glowTail && base === 'quad' && tail) tail.glo.add('ball', TRS(0, 0.06, -0.5, 0.09, 0.09, 0.09), c[3]);
   // trappings of the rarest kin: trailing ribbons of light, a ring of drifting motes, a glowing circle on the ground
   const span = Math.max(bodyLen * 0.75, bodyWid * 2.3, 0.3);
   if (ex.includes('ribbons')) { const rn = mkNode(root, 0, bodyTop * 0.9, -bodyLen * 0.4); for (let i = 0; i < 4; i++) { const sd = (i - 1.5) * 0.5, L = Math.max(bodyLen, 0.5) * (1.2 + (i % 2) * 0.55), w = Math.max(bodyWid, 0.12); rn.glo.tube([[sd * w, 0, 0, 0.05], [sd * w * 2.2, bodyTop * 0.3, -L * 0.4, 0.045], [sd * w * 2.9, bodyTop * 0.1, -L * 0.8, 0.032], [sd * w * 2.2, bodyTop * 0.42, -L * 1.25, 0.006]], { rad: 5, seg: 6, paint: i % 2 ? c[3] : c[2] }); } A.sway.push(rn); }
@@ -2352,12 +2526,12 @@ function sculptKin(spId, o = {}) {
   if (ex.includes('aura2')) { const an = mkNode(root, 0, 0.05, 0), R2 = span * 2.2; an.glo.add('ring', TRS(0, 0, 0, R2, R2, 0.22, Math.PI / 2), c[3]); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; an.glo.cone(Math.cos(a) * R2, 0, Math.sin(a) * R2, 0.03, span * (i % 3 ? 0.32 : 0.8), c[3], 0, 0, 0, 'cone4'); } A.spin.push([an, 0.22]); }
   const selfBack = ['cap', 'stack', 'snowman', 'gourd', 'slug', 'spiral', 'star5', 'puff', 'dome', 'gem', 'star', 'lantern', 'shroud', 'cloud', 'smoke', 'bell', 'lotus', 'orb', 'mirror', 'squid'];
   if (S.back && plan !== 'serpent' && !selfBack.includes(S.back) && !(S.back === 'flame' && plan === 'floater')) {
-    if (plan === 'biped') { const bn = mkNode(root, 0, 0, 0); addBack(bn, S.back, bodyLen, bodyWid * 1.3, 0, c, rng); bn.position.set(0, bodyTop - 0.12, -bodyWid * 0.72); bn.rotation.x = -1.15; if (bn.flickerAll) A.flick.push(bn); }
+    if (base === 'biped' && plan !== 'raptor') { const bn = mkNode(root, 0, 0, 0); addBack(bn, S.back, bodyLen, bodyWid * 1.3, 0, c, rng); bn.position.set(0, bodyTop - 0.12, -bodyWid * 0.72); bn.rotation.x = -1.15; if (bn.flickerAll) A.flick.push(bn); }
     else { addBack(body, S.back, bodyLen, bodyWid * (plan === 'blob' ? 0.9 : 1), bodyTop, c, rng); if (body.flickerAll) A.flick.push(body); }
   }
   if (S.glowBack && S.back !== 'slug') for (let i = 0; i < 4; i++) body.glo.box(0, bodyTop - 0.03, bodyLen * (0.25 - i * 0.17), bodyWid * 1.7, 0.03, 0.03, c[3]);
-  if (plan === 'biped' && S.wings) for (const s of [-1, 1]) { const w = mkNode(root, s * 0.2, bodyTop, -0.15); for (let i = 0; i < 4; i++) (S.wings === 'leaf' ? w.glo : w.geo).feather(0, 0, -i * 0.05, s * (0.9 - i * 0.13), 0.3, i % 2 ? c[3] : c[2], 0, -s * i * 0.3, s * 0.5); A.wings.push(w); }
-  if (plan === 'quad' && S.wings) for (const s of [-1, 1]) { const w = mkNode(root, s * bodyWid * 0.7, bodyTop - 0.05, 0.1); if (S.wings === 'bat') for (let i = 0; i < 4; i++) w.geo.feather(0, 0, 0.05 - i * 0.02, s * (1.15 - i * 0.14), 0.42, i % 2 ? c[1] : shade(c[0], 0.75), 0, -s * i * 0.34, 0); else for (let i = 0; i < 5; i++) w.geo.feather(0, 0, 0.06 - i * 0.1, s * (0.95 - i * 0.1), 0.26, i % 2 ? c[2] : c[1], 0, -s * i * 0.2, 0); A.wings.push(w); }
+  if (base === 'biped' && plan !== 'raptor' && S.wings) for (const s of [-1, 1]) { const w = mkNode(root, s * 0.2, bodyTop, -0.15); for (let i = 0; i < 4; i++) (S.wings === 'leaf' ? w.glo : w.geo).feather(0, 0, -i * 0.05, s * (0.9 - i * 0.13), 0.3, i % 2 ? c[3] : c[2], 0, -s * i * 0.3, s * 0.5); A.wings.push(w); }
+  if ((base === 'quad' || plan === 'raptor') && plan !== 'hopper' && S.wings) for (const s of [-1, 1]) { const w = mkNode(root, s * bodyWid * 0.7, bodyTop - 0.05, 0.1); if (S.wings === 'bat') for (let i = 0; i < 4; i++) w.geo.feather(0, 0, 0.05 - i * 0.02, s * (1.15 - i * 0.14), 0.42, i % 2 ? c[1] : shade(c[0], 0.75), 0, -s * i * 0.34, 0); else for (let i = 0; i < 5; i++) w.geo.feather(0, 0, 0.06 - i * 0.1, s * (0.95 - i * 0.1), 0.26, i % 2 ? c[2] : c[1], 0, -s * i * 0.2, 0); A.wings.push(w); }
   finishNodes(root);
   let scale = S.sz * (o.alpha ? 2.1 : 1); root.scale.setScalar(scale); A.blinkT = 2 + rng() * 3;
   let box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
@@ -2479,6 +2653,237 @@ function buildHuman(look, o = {}) {
   };
   return M;
 }
+
+// ===== CAIRNWILD : more body shapes =====
+// The first roster stood on nine bodies, so too many kin read as the same animal in another coat. These are further bodies, each with its own
+// skeleton, proportions and head. Which family wears which is set in the roster data (RESHAPE); a shape answers to the same feature words
+// (ears, horns, tail, back, pattern, extras) as the old ones, so a family keeps its markings when it changes body.
+// A shape is given X = { S, c, sk, root, body, A, bb, rng, ex, eyeO, eyeS, muzzleHead, onHead, mane, mkHead } and returns
+// { tail, top, len, wid, anim }: the node a tail hangs from, the height of the back, body length and half-width, and which gait animates it.
+const SHAPES = {};
+const BONE = '#efe6d2';
+
+// ---------- heads ----------
+const HEADS = {
+  long: (X, h, hr) => X.muzzleHead(hr, 1.75 * (X.S.snout ?? 1), { wide: 0.8 }),          // horse, deer, goat
+  round: (X, h, hr) => X.muzzleHead(hr, 0.2 * (X.S.snout ?? 1), { wide: 1.15 }),         // cat
+  broad: (X, h, hr) => X.muzzleHead(hr, 0.62 * (X.S.snout ?? 1), { wide: 1.22 }),        // bear
+  small: (X, h, hr) => X.muzzleHead(hr, 0.5 * (X.S.snout ?? 1), { wide: 0.95 }),         // weasel, hare
+  wedge: (X, h, hr, jaw = 1) => { const { c, S, A } = X, m1 = C3(c[0]), m2 = C3(c[1]), sn = (S.snout ?? 1) * jaw; // crocodile, lizard, hunting dinosaur: a flat skull, long jaws, teeth outside the lip
+    h.geo.tube([[0, hr * 0.05, -hr * 0.8, hr * 0.55, hr * 0.5], [0, hr * 0.12, -hr * 0.1, hr * 0.95, hr * 0.7], [0, hr * 0.02, hr * 0.6, hr * 0.8, hr * 0.5], [0, -hr * 0.08, hr * (1.1 + 0.6 * sn), hr * 0.56, hr * 0.32], [0, -hr * 0.1, hr * (1.5 + 1.2 * sn), hr * 0.36, hr * 0.2]], { rad: 12, seg: 4, paint: (u, sa) => lerp3(m2, m1, smooth(-0.4, 0, sa)) });
+    h.geo.tube([[0, -hr * 0.34, -hr * 0.2, hr * 0.5, hr * 0.18], [0, -hr * 0.46, hr * (0.7 + 0.4 * sn), hr * 0.42, hr * 0.12], [0, -hr * 0.44, hr * (1.4 + 1.1 * sn), hr * 0.24, hr * 0.08]], { rad: 8, seg: 3, paint: shade(c[1], 0.92) });
+    addEyes(h, hr * 0.6, hr * 0.45, hr * 0.3, hr * 0.23 * X.eyeS, { ...X.eyeO, slit: 1 }, A);
+    for (const s of [-1, 1]) { h.geo.ball(s * hr * 0.56, hr * 0.66, hr * 0.3, hr * 0.3, hr * 0.1, hr * 0.32, shade(c[0], 0.72), 0.2, 0, s * 0.3); h.geo.ball(s * hr * 0.14, hr * 0.06, hr * (1.5 + 1.2 * sn), hr * 0.06, hr * 0.045, hr * 0.07, '#1c1618');
+      for (let i = 0; i < 5; i++) h.geo.cone(s * hr * (0.44 - i * 0.05), -hr * 0.2, hr * (0.7 + i * (0.16 + 0.24 * sn)), hr * 0.045, hr * (i === 1 ? 0.26 : 0.17), '#fbfbf2', Math.PI); } },
+  trunk: (X, h, hr) => { const { c, S, A } = X; h.geo.add('ballHi', TRS(0, hr * 0.1, 0, hr * 1.0, hr * 1.12, hr * 0.95), under(c[0], c[1], -0.5)); // mammoth: a domed skull, a trunk, tusks, ears like sails
+    h.geo.tube([[0, -hr * 0.15, hr * 0.7, hr * 0.38], [0, -hr * 0.95, hr * 1.1, hr * 0.27], [0, -hr * 1.75, hr * 1.15, hr * 0.2], [0, -hr * 2.35, hr * 1.4, hr * 0.15], [0, -hr * 2.4, hr * 1.85, hr * 0.12]], { rad: 9, seg: 4, paint: (u, sa) => lerp3(C3(c[1]), C3(c[0]), smooth(-0.5, 0, sa)) });
+    addEyes(h, hr * 0.74, hr * 0.12, hr * 0.56, hr * 0.19 * X.eyeS, X.eyeO, A);
+    for (const s of [-1, 1]) { h.geo.tube([[s * hr * 0.42, -hr * 0.55, hr * 0.6, hr * 0.15], [s * hr * 0.62, -hr * 1.15, hr * 1.25, hr * 0.12], [s * hr * 0.66, -hr * 0.95, hr * 2.0, hr * 0.07], [s * hr * 0.52, -hr * 0.3, hr * 2.45, hr * 0.02]], { rad: 7, seg: 4, paint: BONE });
+      if (!S.ears || S.ears === 'none' || S.ears === 'big' || S.ears === 'round') h.geo.ball(s * hr * 1.2, hr * 0.12, -hr * 0.25, hr * 0.8, hr * 0.9, hr * 0.1, shade(c[0], 0.9), 0, s * 0.55, 0); } },
+  frill: (X, h, hr) => { const { c, S } = X, keep = S.beak; S.beak = 1; X.muzzleHead(hr, 0.85, { wide: 1.12 }); S.beak = keep; // three horns and a shield of bone
+    h.geo.ball(0, hr * 0.85, -hr * 0.85, hr * 1.6, hr * 1.3, hr * 0.17, (x, y) => lerp3(C3(c[0]), C3(c[2]), smooth(0.35, 0.8, Math.hypot(x, y))), -0.55);
+    for (let i = 0; i < 9; i++) { const a = (i / 8 - 0.5) * 2.6; h.geo.cone(Math.sin(a) * hr * 1.5, hr * 0.85 + Math.cos(a) * hr * 1.08, -hr * 0.85 - Math.cos(a) * hr * 0.66, hr * 0.1, hr * 0.3, BONE, -0.55, 0, -a); }
+    for (const s of [-1, 1]) h.geo.tube([[s * hr * 0.42, hr * 0.5, hr * 0.3, hr * 0.17], [s * hr * 0.55, hr * 1.15, hr * 0.95, hr * 0.11], [s * hr * 0.5, hr * 1.5, hr * 1.9, hr * 0.015]], { rad: 6, seg: 4, paint: BONE });
+    h.geo.cone(0, -hr * 0.02, hr * 1.25, hr * 0.14, hr * 0.5, BONE, 0.45); },
+};
+
+// ---------- four-legged bodies: one loft, many animals ----------
+// P: L W H (trunk length, half-width, half-height), leg, legR, prof [[along, lift, width, height]...] from rump to chest, neck [length, rise], neckR, hr, head,
+// and optionally splay (legs out to the side), hip (hips higher than shoulders), hoof, thigh, tailRings (a tail that is part of the body).
+function shapeFour(X, P) {
+  const { S, c, sk, root, body, A, bb } = X, L = P.L * bb[0], W = P.W * bb[1], H = P.H * bb[2], leg = P.leg * (S.legs ?? 1), by = leg + H * 0.72, legR = P.legR * Math.sqrt(bb[1]) * (S.heavy ? 1.3 : 1);
+  const rings = P.prof.map(([t, dy, w, h]) => [0, by + dy * H, t * L, w * W, h * H]), ch = rings[rings.length - 1], rump = rings[0];
+  const nk = P.neck[0] * (S.neck ?? 1), rise = P.neck[1], hr = P.hr * (S.head ?? 1) * Math.sqrt(bb[1]), hy = ch[1] + Math.sin(rise) * nk + hr * 0.15, hz = ch[2] + Math.cos(rise) * nk + hr * 0.35, nr = (P.neckR || 0.5) * W;
+  if (nk > 0.12) rings.push([0, lerp(ch[1], hy, 0.5), lerp(ch[2], hz, 0.5), nr, nr * 1.15]);
+  rings.push([0, hy - hr * 0.2, hz - hr * 0.5, hr * 0.62, hr * 0.62]);
+  let tipY = rump[1], tipZ = rump[2];
+  if (P.tailRings) { const tl = P.tailRings.map(([t, dy, w, h]) => [0, by + dy * H, t * L, w * W, h * H]); rings.unshift(...tl); tipY = tl[0][1]; tipZ = tl[0][2]; }
+  body.geo.tube(rings, { rad: 14, seg: 5, paint: sk });
+  const h = X.mkHead(0, hy, hz); HEADS[P.head](X, h, hr, P.jaw); X.onHead(hr); X.mane(0, ch[1] + H * 0.25, ch[2] - L * 0.03, W * 1.1);
+  const sock = S.pat === 'socks', sp = P.splay || 0, hipY = by + (P.hip || 0) * H, lz = P.legZ || [0.3, -0.3];
+  for (const [sx, front] of [[-1, 1], [1, 1], [-1, 0], [1, 0]]) { const top = (front ? by : hipY) - H * 0.25, len = Math.max(0.08, top - 0.015);
+    const Lg = addLeg(root, A, sx * W * (sp ? 0.9 : 0.62), top, lz[front ? 0 : 1] * L + (front ? 0.02 : -0.05), len, legR * (front ? 1 : P.rearR || 1), c, { kz: front ? leg * 0.05 : -leg * 0.14, rear: !front, thigh: (P.thigh || 1.5) * (front ? 1 : 1.3), sock, hoof: P.hoof, base: -sx * sp });
+    if (P.claws) for (let i = -1; i <= 1; i++) Lg.lo.geo.cone(i * legR * 0.75, -len * 0.48 + legR * 0.4, legR * 1.8, legR * 0.3, legR * 1.4, BONE, Math.PI / 2 + 0.3); }
+  const tail = mkNode(root, 0, tipY, tipZ); if (S.hop) A.hop = 1;
+  if (P.tailRings) { if (S.tailTip === 'club' || S.tail === 'club') { tail.geo.lump = [0.03, 5, 2]; tail.geo.add('ballLo', TRS(0, 0, -0.06, W * 0.55, W * 0.45, W * 0.6), shade(c[0], 0.8)); tail.geo.lump = null; for (let i = 0; i < 4; i++) tail.geo.cone(Math.cos(i * 1.57 + 0.78) * W * 0.4, Math.sin(i * 1.57 + 0.78) * W * 0.35, -0.06, W * 0.12, W * 0.5, BONE, 0, 0, i * 1.57 - 0.78, 'cone4'); }
+    else if (S.tailTip === 'blade' || S.tail === 'spade') tail.geo.add('gem', TRS(0, 0.02, -0.12, 0.05, 0.2, 0.26), c[2]);
+    else if (S.tailTip === 'spikes') for (const s of [-1, 1]) for (let i = 0; i < 2; i++) tail.geo.cone(s * W * 0.1, 0.02, 0.05 + i * 0.16, W * 0.09, W * 0.9, BONE, 0.2, 0, -s * 1.0, 'cone4');
+    else if (S.tailTip === 'flame' || S.tail === 'flame') { const fl = mkNode(tail, 0, 0, 0); for (let i = 0; i < 3; i++) fl.glo.tube([[0, 0, 0.03, 0.075], [(i - 1) * 0.07, 0.15 + (i % 2) * 0.05, -0.09, 0.06], [(i - 1) * 0.1, 0.36 - (i % 2) * 0.08, -0.15, 0.008]], { rad: 5, seg: 3, paint: i === 1 ? c[3] : c[2] }); A.flick.push(fl); } }
+  return { tail: P.tailRings ? null : tail, top: by + H * (1 + Math.max(...P.prof.map(p => p[1]))), len: L, wid: W, anim: 'quad', by, H, L, W };
+}
+const FOUR = {
+  hoof: { L: 1.0, W: 0.2, H: 0.25, leg: 0.7, legR: 0.046, prof: [[-0.52, 0.35, 0.3, 0.32], [-0.36, 0.12, 0.9, 0.95], [-0.05, 0.0, 0.86, 0.9], [0.24, -0.02, 1.0, 1.15], [0.4, 0.32, 0.7, 0.86]], neck: [0.5, 1.02], neckR: 0.5, hr: 0.17, head: 'long', hoof: 1, thigh: 1.9 },
+  cat: { L: 1.12, W: 0.2, H: 0.21, leg: 0.36, legR: 0.056, prof: [[-0.54, 0.2, 0.28, 0.3], [-0.36, 0.05, 0.9, 0.95], [-0.05, -0.06, 0.84, 0.86], [0.25, 0.12, 0.98, 1.02], [0.42, 0.3, 0.66, 0.74]], neck: [0.14, 0.5], hr: 0.21, head: 'round', thigh: 1.9 },
+  bear: { L: 0.95, W: 0.36, H: 0.36, leg: 0.3, legR: 0.088, prof: [[-0.5, 0.1, 0.42, 0.42], [-0.33, 0.0, 1.0, 1.0], [-0.02, 0.0, 1.05, 1.05], [0.24, 0.14, 1.08, 1.16], [0.42, 0.18, 0.8, 0.86]], neck: [0.08, 0.1], hr: 0.27, head: 'broad', claws: 1 },
+  weasel: { L: 1.35, W: 0.15, H: 0.15, leg: 0.17, legR: 0.04, prof: [[-0.54, 0.1, 0.36, 0.4], [-0.36, 0.05, 0.95, 1.0], [-0.05, 0.36, 0.95, 0.95], [0.25, 0.05, 1.0, 1.0], [0.42, 0.25, 0.75, 0.8]], neck: [0.17, 0.75], neckR: 0.8, hr: 0.15, head: 'small', legZ: [0.36, -0.38] },
+  lizard: { L: 1.1, W: 0.24, H: 0.16, leg: 0.15, legR: 0.05, splay: 0.9, prof: [[-0.5, 0.0, 0.7, 0.72], [-0.3, 0.0, 0.96, 1.0], [-0.02, -0.05, 1.05, 1.0], [0.26, 0.0, 0.95, 1.0], [0.42, 0.1, 0.6, 0.7]], neck: [0.08, 0.15], hr: 0.17, head: 'wedge', claws: 1,
+    tailRings: [[-1.5, 0.1, 0.06, 0.08], [-1.15, -0.2, 0.26, 0.3], [-0.8, -0.15, 0.48, 0.52]] },
+  tusker: { L: 1.0, W: 0.4, H: 0.42, leg: 0.5, legR: 0.11, prof: [[-0.5, 0.0, 0.5, 0.55], [-0.32, 0.05, 1.0, 1.0], [-0.02, 0.1, 1.05, 1.08], [0.24, 0.12, 1.05, 1.1], [0.4, 0.15, 0.8, 0.9]], neck: [0.05, 0.3], hr: 0.3, head: 'trunk', thigh: 1.25 },
+  saur: { L: 1.1, W: 0.36, H: 0.36, leg: 0.5, legR: 0.1, prof: [[-0.5, 0.05, 0.6, 0.62], [-0.3, 0.06, 1.0, 1.0], [-0.02, 0.08, 1.06, 1.08], [0.24, 0.1, 1.0, 1.05], [0.42, 0.25, 0.62, 0.7]], neck: [1.3, 0.78], neckR: 0.36, hr: 0.14, head: 'small', thigh: 1.25,
+    tailRings: [[-1.75, -0.5, 0.05, 0.06], [-1.3, -0.35, 0.2, 0.22], [-0.85, -0.1, 0.42, 0.44]] },
+  cerat: { L: 1.05, W: 0.36, H: 0.34, leg: 0.3, legR: 0.09, prof: [[-0.5, 0.0, 0.5, 0.5], [-0.33, 0.05, 1.0, 1.0], [-0.02, 0.1, 1.06, 1.06], [0.24, 0.06, 1.0, 1.05], [0.4, 0.0, 0.8, 0.85]], neck: [0.06, 0.0], hr: 0.3, head: 'frill', thigh: 1.3,
+    tailRings: [[-0.95, -0.6, 0.06, 0.08], [-0.72, -0.3, 0.34, 0.36]] },
+  stego: { L: 1.0, W: 0.32, H: 0.36, leg: 0.28, legR: 0.08, hip: 0.3, prof: [[-0.5, 0.25, 0.6, 0.62], [-0.3, 0.32, 1.0, 1.05], [-0.02, 0.22, 1.05, 1.1], [0.25, -0.08, 0.9, 0.9], [0.42, -0.3, 0.55, 0.6]], neck: [0.16, -0.3], neckR: 0.42, hr: 0.14, head: 'small', thigh: 1.3,
+    tailRings: [[-1.35, 0.0, 0.05, 0.06], [-1.0, 0.1, 0.26, 0.28], [-0.72, 0.2, 0.44, 0.46]] },
+  shell: { L: 0.8, W: 0.38, H: 0.2, leg: 0.15, legR: 0.075, splay: 0.45, prof: [[-0.5, 0.0, 0.5, 0.6], [-0.3, 0.0, 0.95, 1.0], [0.0, 0.0, 1.0, 1.0], [0.3, 0.0, 0.9, 1.0], [0.46, 0.05, 0.5, 0.6]], neck: [0.2, 0.42], neckR: 0.34, hr: 0.15, head: 'small', legZ: [0.34, -0.34], thigh: 1.2 },
+};
+for (const k in FOUR) SHAPES[k] = X => { const r = shapeFour(X, FOUR[k]), { S, c, body } = X;
+  if (k === 'shell') { const top = r.by + r.H * 0.2, hi = r.H * 2.3 + 0.12, c2 = C3(c[2]), c3 = C3(shade(c[2], 0.72)), rim = C3(shade(c[2], 0.55)); // the carapace: a dome of plates with a darker rim
+    body.geo.add('dome', TRS(0, top, -r.L * 0.02, r.W * 1.3, hi, r.L * 0.64), (x, y, z) => y < 0.14 ? rim : (Math.abs(Math.sin(x * 5.2) * Math.sin(z * 5.2 + y * 2)) < 0.16 ? c3 : c2));
+    body.geo.add('disc', TRS(0, top, -r.L * 0.02, r.W * 1.3, r.L * 0.64, 1, Math.PI / 2), shade(c[1], 0.9)); r.top = top + hi * 0.86; r.len = r.L * 0.9; r.wid = r.W * 0.9; }
+  if (k === 'hoof' && S.hump) body.geo.ball(0, r.by + r.H * 1.15, -r.L * 0.08, r.W * 0.75, r.H * 0.7 * S.hump, r.L * 0.2, X.c[0]);
+  return r; };
+
+// ---------- hopper: hare, jerboa, marmot. Sits back on great haunches, forepaws tucked, and travels in bounds ----------
+SHAPES.hopper = X => { const { S, c, sk, root, body, A, bb } = X, k = bb[1], hr = 0.2 * (S.head ?? 1), up = S.upright ? 1 : 0;
+  body.geo.tube([[0, 0.2, -0.3, 0.1 * k, 0.1], [0, 0.26, -0.16, 0.25 * k, 0.25], [0, 0.36 + up * 0.08, 0.02, 0.22 * k, 0.24], [0, 0.5 + up * 0.2, 0.16 - up * 0.06, 0.16 * k, 0.17], [0, 0.6 + up * 0.26, 0.24 - up * 0.1, hr * 0.62, hr * 0.62]], { rad: 14, seg: 5, paint: sk });
+  const h = X.mkHead(0, 0.7 + up * 0.28, 0.32 - up * 0.1); HEADS.small(X, h, hr); X.onHead(hr); X.mane(0, 0.5 + up * 0.2, 0.14, 0.2 * k);
+  for (const s of [-1, 1]) { addLeg(root, A, s * 0.11 * k, 0.4 + up * 0.14, 0.2 - up * 0.04, 0.39 + up * 0.14, 0.034, c, { kz: 0.03, thigh: 1.3, sock: S.pat === 'socks' }); }
+  for (const s of [-1, 1]) { const Lg = addLeg(root, A, s * 0.2 * k, 0.3, -0.16, 0.29, 0.075, c, { kz: -0.1, rear: true, thigh: 2.6, sock: S.pat === 'socks' }); Lg.lo.geo.ball(0, -0.13, 0.12, 0.06, 0.035, 0.2, shade(c[0], 0.78)); }
+  A.hop = 1; return { tail: mkNode(root, 0, 0.26, -0.33), top: 0.52 + up * 0.1, len: 0.6, wid: 0.22 * k, anim: 'quad' }; };
+
+// ---------- ape: walks on its knuckles. Shoulders like a doorway, arms to the ground, short bowed legs ----------
+SHAPES.ape = X => { const { S, c, sk, root, body, A, bb } = X, k = bb[1] * (S.heavy ? 1.2 : 1), hr = 0.17 * (S.head ?? 1);
+  body.geo.tube([[0, 0.4, -0.3, 0.16 * k, 0.15], [0, 0.48, -0.18, 0.26 * k, 0.24], [0, 0.66, 0.02, 0.34 * k, 0.27], [0, 0.84, 0.16, 0.38 * k, 0.24], [0, 0.9, 0.3, 0.2 * k, 0.16]], { rad: 14, seg: 5, paint: sk });
+  const h = X.mkHead(0, 0.92, 0.4); HEADS.broad(X, h, hr); X.onHead(hr); X.mane(0, 0.86, 0.2, 0.3 * k);
+  for (const s of [-1, 1]) { const Lg = addLeg(root, A, s * 0.38 * k, 0.86, 0.2, 0.85, 0.085 * (S.heavy ? 1.2 : 1), c, { kz: 0.06, thigh: 1.7 }); Lg.lo.geo.ball(0, -0.4, 0.04, 0.13, 0.1, 0.14, shade(c[0], 0.7)); }
+  for (const s of [-1, 1]) addLeg(root, A, s * 0.17 * k, 0.46, -0.22, 0.45, 0.075, c, { kz: -0.05, rear: true, thigh: 1.9 });
+  return { tail: mkNode(root, 0, 0.42, -0.34), top: 0.92, len: 0.7, wid: 0.3 * k, anim: 'quad' }; };
+
+// ---------- raptor: a hunting dinosaur. The body lies level over two great legs, balanced by a stiff tail; the arms are an afterthought ----------
+SHAPES.raptor = X => { const { S, c, sk, root, body, A, bb } = X, lg = 0.56 * (S.legs ?? 1), by = lg + 0.1, W = 0.2 * bb[1], H = 0.22 * bb[2], nk = S.neck ?? 1, hr = 0.2 * (S.head ?? 1), hy = by + 0.22 + 0.24 * nk, hz = 0.48 + 0.1 * nk;
+  body.geo.tube([[0, by + 0.16, -1.25, 0.03, 0.03], [0, by + 0.06, -0.85, W * 0.35, H * 0.36], [0, by + 0.02, -0.45, W * 0.7, H * 0.74], [0, by, -0.1, W * 1.0, H * 1.0], [0, by + 0.03, 0.2, W * 0.95, H * 1.02], [0, lerp(by, hy, 0.5), 0.4, W * 0.5, H * 0.56], [0, hy - hr * 0.3, hz - hr * 0.5, hr * 0.6, hr * 0.6]], { rad: 14, seg: 5, paint: sk });
+  const h = X.mkHead(0, hy, hz); HEADS.wedge(X, h, hr, S.bill ? 0.55 : 1); X.onHead(hr);
+  if (S.dome) { h.geo.lump = [hr * 0.06, 6, 3]; h.geo.add('ball', TRS(0, hr * 0.62, -hr * 0.05, hr * 0.8, hr * 0.62, hr * 0.85), shade(c[2], 0.95)); h.geo.lump = null; for (let i = 0; i < 7; i++) { const a = i / 6 * Math.PI; h.geo.cone(Math.cos(a) * hr * 0.8, hr * 0.42, -hr * 0.3 - Math.sin(a) * hr * 0.6, hr * 0.07, hr * 0.2, BONE, -0.6, 0, -Math.cos(a) * 0.9, 'cone4'); } } // a skull like a battering ram
+  if (S.crestTube) h.geo.tube([[0, hr * 0.5, hr * 0.5, hr * 0.2], [0, hr * 0.95, -hr * 0.3, hr * 0.2], [0, hr * 1.35, -hr * 1.4, hr * 0.17], [0, hr * 1.4, -hr * 2.2, hr * 0.1]], { rad: 8, seg: 4, paint: (u) => lerp3(C3(c[0]), C3(c[2]), smooth(0.2, 0.8, u)) }); // a hollow crest swept back over the neck
+  for (const s of [-1, 1]) { const Lg = addLeg(root, A, s * W * 0.8, by + 0.02, -0.08, by, 0.085 * Math.sqrt(bb[1]), c, { kz: -0.12, rear: true, thigh: 2.5 }); for (let i = -1; i <= 1; i++) Lg.lo.geo.cone(i * 0.06, -by * 0.48 + 0.03, 0.14, 0.028, 0.14, BONE, Math.PI / 2 + 0.3); if (S.sickle) Lg.lo.geo.tube([[-s * 0.05, -by * 0.44, 0.06, 0.03], [-s * 0.06, -by * 0.3, 0.16, 0.024], [-s * 0.06, -by * 0.36, 0.26, 0.005]], { rad: 5, seg: 3, paint: BONE }); }
+  for (const s of [-1, 1]) { const al = 0.26 * (S.arms ?? 1), arm = mkNode(root, s * W * 0.85, by - 0.02, 0.26), fore = mkNode(arm, 0, -al * 0.5, al * 0.2); arm.geo.tube([[0, 0.02, 0, 0.045], [0, -al * 0.5, al * 0.2, 0.036]], { rad: 6, seg: 2, paint: c[0] }); fore.geo.tube([[0, 0, 0, 0.034], [0, -al * 0.3, al * 0.4, 0.028]], { rad: 6, seg: 2, paint: c[0] }); for (let i = -1; i <= 1; i++) fore.geo.cone(i * 0.02, -al * 0.3, al * 0.42, 0.012, 0.09, BONE, Math.PI / 2 + 0.5); A.arms.push({ up: arm, lo: fore, s }); }
+  const tip = mkNode(root, 0, by + 0.16, -1.25); if (S.tailTip === 'club') { tip.geo.lump = [0.03, 5, 2]; tip.geo.add('ballLo', TRS(0, 0, 0, 0.13, 0.11, 0.15), shade(c[0], 0.8)); tip.geo.lump = null; } else if (S.tailTip === 'blade') tip.geo.add('gem', TRS(0, 0.02, -0.1, 0.04, 0.16, 0.22), c[2]);
+  A.rapt = 1; return { tail: null, top: by + H, len: 1.0, wid: W, anim: 'biped' }; };
+
+// ---------- golem: boulders that agreed to stand together. The fists float beside it ----------
+SHAPES.golem = X => { const { S, c, root, body, A, bb, rng } = X, k = bb[1] * (S.heavy ? 1.15 : 1), rock = (x, y, z) => lerp3(C3(c[1]), C3(c[0]), smooth(-0.7, 0.5, y + Math.sin(x * 7 + z * 5) * 0.25)), tall = S.pillar ? 1.5 : 1;
+  body.geo.lump = [0.05, 4.2, 1]; body.geo.add('ball', TRS(0, 0.42, 0, 0.24 * k, 0.2, 0.2 * k), rock); body.geo.lump = [0.07, 3.6, 2]; body.geo.add('ball', TRS(0, 0.42 + 0.36 * tall, 0.02, 0.36 * k, 0.3 * tall, 0.28 * k), rock); body.geo.lump = null;
+  const top = 0.42 + 0.36 * tall + 0.3 * tall;
+  if (S.core !== 0) body.glo.add('gem', TRS(0, 0.42 + 0.36 * tall, 0.27 * k, 0.07, 0.11, 0.05), c[3]);
+  const hr = 0.15 * (S.head ?? 1), h = X.mkHead(0, top + hr * 0.5, 0.06); h.geo.lump = [hr * 0.12, 6, 5]; h.geo.add('ball', TRS(0, 0, 0, hr * 1.05, hr * 0.9, hr), rock); h.geo.lump = null; h.geo.ball(0, hr * 0.02, hr * 0.8, hr * 0.8, hr * 0.26, hr * 0.3, '#1a1a22');
+  addEyes(h, hr * 0.4, hr * 0.02, hr * 0.84, hr * 0.2 * X.eyeS, { glow: c[3] }, A); X.onHead(hr);
+  for (const s of [-1, 1]) { const arm = mkNode(root, s * 0.52 * k, 0.5 + 0.2 * tall, 0.06), fist = mkNode(arm, 0, 0, 0); arm.geo.lump = [0.03, 6, 4]; arm.geo.add('ballLo', TRS(0, 0.22, -0.02, 0.1, 0.12, 0.1), rock); fist.geo.lump = [0.04, 5, 7]; fist.geo.add('ball', TRS(0, -0.06, 0.04, 0.16 * (S.heavy ? 1.25 : 1), 0.15, 0.17), rock); fist.geo.lump = null; arm.geo.lump = null; A.arms.push({ up: arm, lo: fist, s }); }
+  for (const s of [-1, 1]) { const up = mkNode(root, s * 0.15 * k, 0.3, 0), lo = mkNode(up, 0, -0.14, 0); up.geo.lump = [0.03, 6, 2]; up.geo.add('ballLo', TRS(0, -0.04, 0, 0.11, 0.13, 0.11), rock); lo.geo.lump = [0.03, 6, 3]; lo.geo.add('ballLo', TRS(0, -0.07, 0.02, 0.12, 0.1, 0.15), rock); up.geo.lump = lo.geo.lump = null; A.legs.push({ up, lo, rear: false, base: 0 }); }
+  return { tail: null, top: top - 0.08, len: 0.5, wid: 0.3 * k, anim: 'biped' }; };
+
+// ---------- tree: a trunk with a face in the bark, boughs for arms, roots for feet and a crown of leaves ----------
+SHAPES.tree = X => { const { S, c, root, body, A, bb, rng } = X, k = bb[1], th = 0.95 * bb[2], bark = (u, sa, ca) => lerp3(C3(shade(c[0], 0.72)), C3(c[0]), smooth(-0.2, 0.5, Math.sin(Math.atan2(sa, ca) * 7 + u * 3)));
+  body.geo.tube([[0, 0.12, 0, 0.26 * k], [0, 0.3, 0, 0.19 * k], [0, 0.3 + th * 0.5, 0.01, 0.17 * k], [0, 0.3 + th * 0.85, 0, 0.2 * k], [0, 0.3 + th, 0, 0.1 * k]], { rad: 12, seg: 4, paint: bark });
+  const hr = 0.16 * k, h = X.mkHead(0, 0.3 + th * 0.62, hr * 0.5); addEyes(h, hr * 0.5, 0, hr * 0.62, hr * 0.26 * X.eyeS, X.eyeO, A); for (const s of [-1, 1]) h.geo.ball(s * hr * 0.5, hr * 0.34, hr * 0.62, hr * 0.36, hr * 0.1, hr * 0.14, shade(c[0], 0.6), 0, 0, s * 0.35);
+  h.geo.ball(0, -hr * 0.55, hr * 0.62, hr * 0.3, hr * 0.12, hr * 0.1, shade(c[0], 0.45)); h.geo.cone(0, -hr * 0.1, hr * 0.66, hr * 0.1, hr * 0.42, shade(c[0], 0.8), Math.PI / 2 - 0.2);
+  const crown = mkNode(root, 0, 0.3 + th, 0), leaf = (x, y, z) => lerp3(C3(shade(c[2], 0.75)), C3(c[2]), smooth(-0.5, 0.6, y)); crown.geo.lump = [0.06, 5, 3];
+  for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, r = i ? 0.24 : 0; crown.geo.add('ball', TRS(Math.cos(a) * r * k, 0.16 + (i % 2) * 0.1, Math.sin(a) * r * k, 0.26 * k, 0.21, 0.26 * k), leaf); } crown.geo.add('ball', TRS(0, 0.36, 0, 0.3 * k, 0.24, 0.3 * k), leaf); crown.geo.lump = null; A.sway.push(crown);
+  if (S.fruit) for (let i = 0; i < 5; i++) { const a = i * 1.3; crown.glo.ball(Math.cos(a) * 0.3 * k, 0.1 + (i % 3) * 0.1, Math.sin(a) * 0.3 * k, 0.045, 0.045, 0.045, c[3]); }
+  for (const s of [-1, 1]) { const arm = mkNode(root, s * 0.17 * k, 0.3 + th * 0.55, 0), fore = mkNode(arm, s * 0.26, -0.02, 0.04); arm.geo.tube([[0, 0, 0, 0.07], [s * 0.26, -0.02, 0.04, 0.05]], { rad: 7, seg: 2, paint: bark }); fore.geo.tube([[0, 0, 0, 0.05], [s * 0.14, -0.2, 0.08, 0.035]], { rad: 7, seg: 2, paint: bark }); fore.geo.lump = [0.03, 6, 1]; fore.geo.add('ballLo', TRS(s * 0.16, -0.24, 0.1, 0.12, 0.1, 0.12), leaf); fore.geo.lump = null; A.arms.push({ up: arm, lo: fore, s }); }
+  for (const s of [-1, 1]) { const up = mkNode(root, s * 0.12 * k, 0.24, 0), lo = mkNode(up, s * 0.06, -0.1, 0.02); up.geo.tube([[0, 0.04, 0, 0.1], [s * 0.06, -0.1, 0.02, 0.08]], { rad: 7, seg: 2, paint: bark }); for (let i = -1; i <= 1; i++) lo.geo.tube([[0, 0, 0, 0.07], [s * 0.06 + i * 0.1, -0.1, 0.1 - Math.abs(i) * 0.14, 0.045], [s * 0.1 + i * 0.2, -0.13, 0.2 - Math.abs(i) * 0.26, 0.015]], { rad: 6, seg: 2, paint: bark }); A.legs.push({ up, lo, rear: false, base: 0 }); }
+  return { tail: null, top: 0.3 + th * 0.8, len: 0.4, wid: 0.2 * k, anim: 'biped' }; };
+
+// ---------- plant: a bulb on leaf feet, a stem, and a face in a flower (or a cactus, all column and arms) ----------
+SHAPES.plant = X => { const { S, c, root, body, A, bb } = X, k = bb[1], form = S.form || 'flower', green = S.stem || shade(c[2], 0.85);
+  if (form === 'cactus') { const rib = (u, sa, ca) => lerp3(C3(shade(c[0], 0.74)), C3(c[0]), smooth(-0.3, 0.6, Math.sin(Math.atan2(sa, ca) * 8)));
+    body.geo.tube([[0, 0.04, 0, 0.2 * k], [0, 0.4, 0, 0.23 * k], [0, 0.85, 0, 0.21 * k], [0, 1.08, 0, 0.12 * k]], { rad: 16, seg: 4, paint: rib });
+    for (let i = 0; i < 26; i++) { const a = i * 2.4, y = 0.15 + (i / 26) * 0.9; body.geo.cone(Math.cos(a) * 0.21 * k, y, Math.sin(a) * 0.21 * k, 0.008, 0.07, '#f6f1e2', Math.PI / 2, a - Math.PI / 2 + Math.PI, 0); }
+    const h = X.mkHead(0, 0.74, 0.2 * k); addEyes(h, 0.085, 0, 0.02, 0.05 * X.eyeS, X.eyeO, A); h.geo.ball(0, -0.09, 0.02, 0.05, 0.016, 0.02, shade(c[0], 0.5)); body.glo.ball(0, 1.14, 0, 0.07, 0.05, 0.07, c[3]); for (let i = 0; i < 6; i++) body.geo.leaf(0, 1.1, 0, 0.09, 0.14, c[2], -1.0, i * 1.05);
+    for (const s of [-1, 1]) { const arm = mkNode(root, s * 0.2 * k, 0.5 + (s > 0 ? 0.1 : 0), 0); arm.geo.tube([[0, 0, 0, 0.09], [s * 0.2, 0.0, 0, 0.09], [s * 0.26, 0.2, 0, 0.085], [s * 0.26, 0.4, 0, 0.06]], { rad: 10, seg: 3, paint: rib }); A.arms.push({ up: arm, lo: null, s }); }
+    for (const s of [-1, 1]) { const f = mkNode(root, s * 0.12, 0.05, 0.08); f.geo.ball(0, 0, 0, 0.1, 0.06, 0.14, shade(c[0], 0.7)); A.legs.push({ up: f, lo: null, foot: 1 }); }
+    A.hop = 1; A.blob = 1; return { tail: null, top: 1.0, len: 0.4, wid: 0.2 * k, anim: 'blob' }; }
+  body.geo.add('ballHi', TRS(0, 0.17, 0, 0.2 * k, 0.17, 0.2 * k), under(c[0], c[1], -0.2)); for (let i = 0; i < 5; i++) body.geo.leaf(0, 0.05, 0, 0.2, 0.36, green, -1.35, i * 1.257 + 0.3);
+  body.geo.tube([[0, 0.3, 0, 0.05], [0.02, 0.55, 0.02, 0.04], [0, 0.78, 0.06, 0.045]], { rad: 8, seg: 4, paint: green });
+  const hr = 0.17 * (S.head ?? 1), h = X.mkHead(0, 0.84, 0.1), pet = S.petals || 10; h.geo.add('ballHi', TRS(0, 0, 0, hr, hr, hr * 0.7), c[1]);
+  for (let i = 0; i < pet; i++) { const a = i / pet * TAU; h.geo.leaf(Math.cos(a) * hr * 0.7, Math.sin(a) * hr * 0.7, -hr * 0.1, hr * 0.85, hr * 1.25, i % 2 ? c[2] : shade(c[2], 1.14), -0.25, 0, a - Math.PI / 2); } if (S.glowPetals) h.glo.add('ring', TRS(0, 0, hr * 0.2, hr * 1.02, hr * 1.02, hr), c[3]);
+  addEyes(h, hr * 0.42, hr * 0.14, hr * 0.56, hr * 0.26 * X.eyeS, X.eyeO, A); h.geo.ball(0, -hr * 0.36, hr * 0.66, hr * 0.22, hr * 0.07, hr * 0.06, shade(c[1], 0.5)); X.onHead(hr);
+  for (const s of [-1, 1]) { const arm = mkNode(root, s * 0.04, 0.5, 0.02); arm.geo.leaf(0, 0, 0, 0.16, 0.42, green, 0.2, 0, -s * 1.15); A.arms.push({ up: arm, lo: null, s }); }
+  A.hop = 1; A.blob = 1; return { tail: null, top: 0.36, len: 0.36, wid: 0.2 * k, anim: 'blob' }; };
+
+// ---------- mantis: a stick of a body carried upright, a wedge of a head that turns to watch, and two folded scythes ----------
+SHAPES.mantis = X => { const { S, c, root, body, A, bb } = X, k = bb[1], g1 = C3(c[0]), g2 = C3(c[1]), pt = (u, sa) => lerp3(g2, g1, smooth(-0.5, 0, sa));
+  body.geo.tube([[0, 0.34, -0.62, 0.02, 0.02], [0, 0.4, -0.4, 0.1 * k, 0.09], [0, 0.44, -0.12, 0.08 * k, 0.08], [0, 0.56, 0.02, 0.05 * k, 0.05], [0, 0.84, 0.14, 0.045 * k, 0.045], [0, 0.98, 0.18, 0.03, 0.03]], { rad: 10, seg: 4, paint: pt });
+  const hr = 0.1 * (S.head ?? 1), h = X.mkHead(0, 1.04, 0.2); h.geo.tube([[0, hr * 0.5, -hr * 0.2, hr * 1.25, hr * 0.5], [0, 0, 0, hr * 0.8, hr * 0.6], [0, -hr * 0.7, hr * 0.3, hr * 0.2, hr * 0.2]], { rad: 8, seg: 3, paint: c[0] });
+  addEyes(h, hr * 1.05, hr * 0.42, hr * 0.1, hr * 0.42 * X.eyeS, X.eyeO, A); X.onHead(hr);
+  for (const s of [-1, 1]) { const arm = mkNode(root, s * 0.06, 0.8, 0.16), fore = mkNode(arm, s * 0.05, -0.2, 0.18); arm.geo.tube([[0, 0, 0, 0.03], [s * 0.05, -0.2, 0.18, 0.04]], { rad: 6, seg: 2, paint: c[0] }); fore.geo.tube([[0, 0, 0, 0.04, 0.05], [0, 0.16, 0.12, 0.03, 0.06], [0, 0.4, 0.14, 0.006, 0.02]], { rad: 6, seg: 4, paint: c[2] }); for (let i = 0; i < 4; i++) fore.geo.cone(0, 0.08 + i * 0.07, 0.11 + i * 0.012, 0.012, 0.06, BONE, Math.PI / 2); A.arms.push({ up: arm, lo: null, s }); }
+  for (const s of [-1, 1]) { const ln = mkNode(root, s * 0.06 * k, 0.42, 0); for (let i = 0; i < 2; i++) { const z = -0.08 - i * 0.26; ln.geo.tube([[0, 0, z, 0.024], [s * 0.3, 0.2, z - 0.04 - i * 0.05, 0.018], [s * 0.42, -0.41, z - 0.1 - i * 0.12, 0.01]], { rad: 5, seg: 2, paint: c[0] }); } A.legs.push({ up: ln, lo: null, bug: 1 }); }
+  if (S.wings) for (const s of [-1, 1]) { const w = mkNode(root, s * 0.04, 0.5, -0.1); w.geo.feather(0, 0, -0.04, s * 0.2, 0.62, c[2], 0, s * 1.35, 0); if (S.glowWings) w.glo.feather(0, 0.004, -0.04, s * 0.1, 0.4, c[3], 0, s * 1.35, 0); A.wings.push(w); }
+  A.bugH = 0.42; return { tail: mkNode(root, 0, 0.34, -0.62), top: 0.5, len: 0.6, wid: 0.1 * k, anim: 'bug' }; };
+
+// ---------- stalker: a great cap walking on three long legs, the face tucked under the brim ----------
+SHAPES.stalker = X => { const { S, c, root, body, A, bb } = X, k = bb[1], H = 0.62 * (S.legs ?? 1), R = 0.34 * k, c2 = C3(c[2]), c3 = C3(c[3]);
+  body.geo.tube([[0, H - 0.1, 0, 0.1], [0, H + 0.06, 0, 0.14], [0, H + 0.26, 0, 0.12]], { rad: 10, seg: 3, paint: (u) => lerp3(C3(c[1]), C3(c[0]), u) });
+  body.geo.add('dome', TRS(0, H + 0.2, 0, R, R * 0.8, R), (x, y, z) => Math.sin(x * 6.5 + 1) * Math.sin(z * 6.5 + 2) > 0.5 && y > 0.2 ? c3 : lerp3(C3(shade(c[2], 0.75)), c2, smooth(0, 0.7, y))); body.geo.add('disc', TRS(0, H + 0.2, 0, R, R, 1, Math.PI / 2), c[1]);
+  for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; body.geo.cone(Math.cos(a) * R * 0.86, H + 0.2, Math.sin(a) * R * 0.86, 0.02, 0.1 + (i % 3) * 0.05, c[1], Math.PI); } if (S.glowGills) body.glo.add('ring', TRS(0, H + 0.19, 0, R * 0.9, R * 0.9, 0.5, Math.PI / 2), c[3]);
+  const h = X.mkHead(0, H + 0.05, 0.12); addEyes(h, 0.07, 0, 0.02, 0.05 * X.eyeS, X.eyeO, A); X.onHead(0.1);
+  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + Math.PI / 2, ln = mkNode(root, 0, H - 0.06, 0), cx = Math.cos(a), sz = Math.sin(a); ln.geo.tube([[cx * 0.06, 0, sz * 0.06, 0.04], [cx * 0.3, 0.12, sz * 0.3, 0.03], [cx * 0.42, -H * 0.5, sz * 0.42, 0.024], [cx * 0.4, -H + 0.07, sz * 0.4, 0.02]], { rad: 6, seg: 3, paint: c[0] }); ln.geo.ball(cx * 0.4, -H + 0.08, sz * 0.4, 0.05, 0.03, 0.05, shade(c[0], 0.7)); A.legs.push({ up: ln, lo: null, bug: 1 }); }
+  A.bugH = H; return { tail: null, top: H + 0.2 + R * 0.75, len: 0.4, wid: R * 0.8, anim: 'bug' }; };
+
+// ---------- crab: a broad shell carried sideways, eyes on stalks, one claw for work and one for show ----------
+SHAPES.crab = X => { const { S, c, root, body, A, bb } = X, k = bb[1], h0 = 0.2 * (S.legs ?? 1) + 0.05, shellC = (x, y, z) => lerp3(C3(c[1]), C3(c[0]), smooth(-0.3, 0.3, y));
+  body.geo.add('ballHi', TRS(0, h0, 0, 0.34 * k, 0.13, 0.22), shellC); for (let i = 0; i < 5; i++) body.geo.cone((i - 2) * 0.12 * k, h0 + 0.02, 0.2, 0.03, 0.08, shade(c[0], 0.8), Math.PI / 2);
+  const h = X.mkHead(0, h0 + 0.1, 0.16); for (const s of [-1, 1]) h.geo.tube([[s * 0.08, -0.04, 0, 0.022], [s * 0.09, 0.14, 0.02, 0.018]], { rad: 5, seg: 2, paint: c[0] }); addEyes(h, 0.09, 0.17, 0.02, 0.05 * X.eyeS, X.eyeO, A); X.onHead(0.1);
+  for (const s of [-1, 1]) { const big = s > 0 ? 1.45 : 1, cl = mkNode(root, s * 0.3 * k, h0, 0.14); cl.geo.tube([[0, 0, 0, 0.045], [s * 0.1, 0.04, 0.12, 0.05 * big], [s * 0.06, 0.05, 0.26, 0.09 * big, 0.07 * big], [s * 0.02, 0.07, 0.42, 0.02]], { rad: 8, seg: 3, paint: c[0] }); cl.geo.cone(s * 0.02, 0.0, 0.3, 0.035 * big, 0.15 * big, c[2], Math.PI / 2 + 0.25); A.arms.push({ up: cl, lo: null, s }); }
+  for (const s of [-1, 1]) { const ln = mkNode(root, s * 0.26 * k, h0, 0); for (let i = 0; i < 4; i++) { const z = 0.08 - i * 0.09; ln.geo.tube([[0, 0, z, 0.03], [s * 0.2, 0.1, z - 0.02 * i, 0.024], [s * 0.3, -h0 + 0.01, z - 0.05 * i, 0.01]], { rad: 5, seg: 2, paint: c[2] }); } A.legs.push({ up: ln, lo: null, bug: 1 }); }
+  if (S.hermit) { const sh = mkNode(root, 0, h0 + 0.1, -0.12); addBack(sh, 'spiral', 0.6, 0.26, 0.0, c, X.rng); }
+  A.bugH = h0; return { tail: null, top: h0 + 0.12, len: 0.44, wid: 0.3 * k, anim: 'bug' }; };
+
+// ---------- spider: two round bodies and eight legs arched higher than its back. With claws and a tail over its head it is a scorpion ----------
+SHAPES.spider = X => { const { S, c, root, body, A, bb } = X, k = bb[1], h0 = 0.24 * (S.legs ?? 1) + 0.06, sc = S.scorp, mark = (x, y, z) => (S.pat === 'spots' || S.pat === 'stars') && y > 0.2 && Math.sin(x * 8) * Math.sin(z * 8) > 0.3 ? C3(c[3]) : lerp3(C3(c[1]), C3(c[0]), smooth(-0.5, 0.2, y));
+  if (sc) body.geo.tube([[0, h0, -0.34, 0.05, 0.04], [0, h0, -0.2, 0.15 * k, 0.07], [0, h0, 0.0, 0.17 * k, 0.08], [0, h0, 0.16, 0.13 * k, 0.07]], { rad: 10, seg: 4, paint: (u, sa) => lerp3(C3(c[1]), C3(c[0]), smooth(-0.3, 0.2, sa) * (0.8 + 0.2 * Math.sin(u * 40))) });
+  else { body.geo.add('ballHi', TRS(0, h0 + 0.04, -0.2, 0.2 * k, 0.18, 0.24), mark); body.geo.add('ball', TRS(0, h0, 0.08, 0.12 * k, 0.1, 0.13), c[0]); }
+  const hr = 0.1, h = X.mkHead(0, h0, sc ? 0.2 : 0.17); if (sc) h.geo.ball(0, 0, 0, 0.1 * k, 0.06, 0.08, c[0]); addEyes(h, hr * 0.42, hr * 0.3, hr * 0.5, hr * 0.34 * X.eyeS, X.eyeO, A);
+  for (const s of [-1, 1]) { h.glo.ball(s * hr * 0.85, hr * 0.5, hr * 0.3, hr * 0.12, hr * 0.12, hr * 0.1, c[3]); h.glo.ball(s * hr * 0.2, hr * 0.72, hr * 0.5, hr * 0.1, hr * 0.1, hr * 0.08, c[3]); if (!sc) h.geo.cone(s * hr * 0.3, -hr * 0.3, hr * 0.6, hr * 0.12, hr * 0.6, c[2], Math.PI * 0.9); } X.onHead(hr);
+  for (const s of [-1, 1]) { const ln = mkNode(root, s * 0.08 * k, h0, 0.04); for (let i = 0; i < 4; i++) { const a = (i - 1.5) * 0.5, cx = Math.cos(a), sn = Math.sin(a), R = 0.42 + (i % 2) * 0.05; ln.geo.tube([[0, 0, sn * 0.04, 0.028], [s * cx * R * 0.5, h0 * (sc ? 0.5 : 1.3) + 0.05, -sn * R * 0.5, 0.022], [s * cx * R, -h0 + 0.01, -sn * R, 0.008]], { rad: 5, seg: 3, paint: i % 2 ? c[2] : c[0] }); } A.legs.push({ up: ln, lo: null, bug: 1 }); }
+  if (sc || S.claws) for (const s of [-1, 1]) { const cl = mkNode(root, s * 0.12 * k, h0, 0.2); cl.geo.tube([[0, 0, 0, 0.03], [s * 0.1, 0.02, 0.14, 0.04], [s * 0.06, 0.03, 0.28, 0.075, 0.055], [s * 0.03, 0.05, 0.42, 0.02]], { rad: 8, seg: 3, paint: c[0] }); cl.geo.cone(s * 0.02, 0, 0.3, 0.03, 0.14, c[2], Math.PI / 2 + 0.25); A.arms.push({ up: cl, lo: null, s }); }
+  A.bugH = h0; return { tail: mkNode(root, 0, h0 + (sc ? 0.02 : 0.1), sc ? -0.34 : -0.42), top: h0 + (sc ? 0.08 : 0.22), len: 0.5, wid: 0.2 * k, anim: 'bug' }; };
+
+// ---------- squid: a mantle like a spearhead, eyes the size of plates, and arms that trail and curl ----------
+SHAPES.squid = X => { const { S, c, root, body, A, bb } = X, k = bb[1], hov = (S.hover ?? 0.5) + 0.25, core = mkNode(root, 0, hov, 0); A.core = core; A.hover = hov;
+  const m1 = C3(c[0]), m2 = C3(c[1]), pt = (u, sa) => { let col = lerp3(m2, m1, smooth(-0.6, 0, sa)); if (S.pat === 'spots' && Math.sin(u * 30) * sa > 0.4) col = C3(c[2]); return col; };
+  core.geo.tube([[0, 0.72, -0.1, 0.02, 0.02], [0, 0.5, -0.06, 0.13 * k, 0.12], [0, 0.22, 0, 0.19 * k, 0.17], [0, 0.0, 0.04, 0.17 * k, 0.16], [0, -0.14, 0.06, 0.12 * k, 0.12]], { rad: 12, seg: 4, paint: pt });
+  for (const s of [-1, 1]) core.geo.leaf(s * 0.08 * k, 0.56, -0.07, 0.3, 0.28, c[2], 0, 0, -s * 1.9);
+  const h = X.mkHead(0, 0.0, 0.07, core); addEyes(h, 0.15 * k, 0, 0.1, 0.085 * X.eyeS, X.eyeO, A); X.onHead(0.16);
+  const tn = mkNode(core, 0, -0.16, 0.05), n = S.tent || 8; A.tent = tn;
+  for (let i = 0; i < n; i++) { const a = i / n * TAU, cx = Math.cos(a), sz = Math.sin(a), L = 0.5 + (i % 2) * 0.22; tn.geo.tube([[cx * 0.07, 0, sz * 0.07, 0.04], [cx * 0.16, -L * 0.4, sz * 0.16, 0.032], [cx * 0.1, -L * 0.8, sz * 0.1 - 0.05, 0.02], [cx * 0.2, -L, sz * 0.2 - 0.1, 0.008]], { rad: 6, seg: 4, paint: i % 2 ? c[0] : c[1] }); if (S.glowTips) tn.glo.ball(cx * 0.2, -L, sz * 0.2 - 0.1, 0.03, 0.03, 0.03, c[3]); }
+  return { tail: null, top: hov + 0.5, len: 0.4, wid: 0.19 * k, anim: 'floater' }; };
+
+// ---------- ray: a kite of a body that flies through water on two slow wings, with a whip behind ----------
+SHAPES.ray = X => { const { S, c, root, body, A, bb } = X, k = bb[1], by = 0.16, m1 = C3(c[0]), m2 = C3(c[1]), pt = (u, sa) => lerp3(m2, m1, smooth(-0.2, 0.2, sa));
+  body.geo.tube([[0, by, -0.34, 0.03, 0.02], [0, by, -0.16, 0.16 * k, 0.06], [0, by + 0.01, 0.06, 0.2 * k, 0.08], [0, by, 0.26, 0.14 * k, 0.06], [0, by, 0.36, 0.05, 0.03]], { rad: 12, seg: 4, paint: pt });
+  for (const s of [-1, 1]) { const w = mkNode(root, s * 0.14 * k, by, 0.04); w.geo.tube([[0, 0, 0.0, 0.26, 0.035], [s * 0.3 * k, 0.01, -0.03, 0.2, 0.025], [s * 0.58 * k, 0.0, -0.1, 0.09, 0.014], [s * 0.74 * k, -0.01, -0.2, 0.02, 0.005]], { rad: 8, seg: 4, paint: (u, sa) => lerp3(m2, S.pat === 'spots' && Math.sin(u * 22) > 0.6 ? C3(c[2]) : m1, smooth(-0.2, 0.2, sa)) }); A.wings.push(w);
+    body.geo.tube([[s * 0.07, by, 0.32, 0.03], [s * 0.1, by - 0.02, 0.44, 0.02], [s * 0.07, by - 0.05, 0.5, 0.008]], { rad: 6, seg: 3, paint: c[0] }); }
+  const h = X.mkHead(0, by + 0.05, 0.2); addEyes(h, 0.1 * k, 0.02, 0, 0.045 * X.eyeS, X.eyeO, A); X.onHead(0.1);
+  const tl = mkNode(root, 0, by, -0.34); tl.geo.tube([[0, 0, 0, 0.025], [0, 0.02, -0.4, 0.015], [0, 0.0, -0.85, 0.004]], { rad: 5, seg: 4, paint: c[0] }); if (S.glowTail) tl.glo.ball(0, 0, -0.85, 0.035, 0.035, 0.035, c[3]); A.tail = tl; A.fish = 1; A.land = S.land;
+  return { tail: null, top: by + 0.08, len: 0.6, wid: 0.3 * k, anim: 'fish' }; };
+
+// ---------- seal: a barrel that tapers to flippers, a round whiskered head held up, a body made for sliding ----------
+SHAPES.seal = X => { const { S, c, sk, root, body, A, bb } = X, k = bb[1], hr = 0.17 * (S.head ?? 1);
+  body.geo.tube([[0, 0.1, -0.62, 0.05, 0.04], [0, 0.16, -0.36, 0.14 * k, 0.13], [0, 0.22, -0.06, 0.22 * k, 0.2], [0, 0.27, 0.18, 0.2 * k, 0.2], [0, 0.42, 0.34, 0.14 * k, 0.15], [0, 0.56, 0.4, hr * 0.7, hr * 0.7]], { rad: 14, seg: 5, paint: sk });
+  const h = X.mkHead(0, 0.62, 0.46); HEADS.small(X, h, hr); X.onHead(hr);
+  for (const s of [-1, 1]) { const f = mkNode(root, s * 0.2 * k, 0.16, 0.14); f.geo.feather(0, 0, 0, s * 0.4, 0.2, shade(c[0], 0.8), 0, s * 0.5, -s * 0.45); A.wings.push(f); }
+  A.fish = 1; A.land = 1; return { tail: mkNode(root, 0, 0.1, -0.6), top: 0.42, len: 0.9, wid: 0.2 * k, anim: 'fish' }; };
+
+// ---------- bat: a handful of fur between two great hands of skin, ears like sails ----------
+SHAPES.bat = X => { const { S, c, root, body, A, bb } = X, k = bb[1], lg = 0.1, by = lg + 0.2, hr = 0.15 * (S.head ?? 1), ws = S.wingS || 1;
+  body.geo.tube([[0, lg, -0.02, 0.08 * k, 0.08], [0, by - 0.06, 0, 0.16 * k, 0.15], [0, by + 0.1, 0.02, 0.15 * k, 0.14], [0, by + 0.24, 0.05, hr * 0.7, hr * 0.7]], { rad: 12, seg: 4, paint: under(c[0], c[1], -0.1) });
+  const h = X.mkHead(0, by + 0.3, 0.08); HEADS.round(X, h, hr); X.onHead(hr);
+  for (const s of [-1, 1]) { addLeg(root, A, s * 0.07 * k, lg + 0.04, 0, lg + 0.04, 0.02, [c[2], c[2], c[2]], { kz: -0.01, thigh: 1.6 });
+    const w = mkNode(root, s * 0.14 * k, by + 0.14, 0), mem = shade(c[2], 0.9); w.geo.tube([[0, 0, 0, 0.03], [s * 0.3 * ws, 0.1, 0.02, 0.022], [s * 0.62 * ws, 0.04, -0.02, 0.012]], { rad: 5, seg: 2, paint: c[0] });
+    for (let i = 0; i < 5; i++) { const th = s * (0.1 + i * 0.3), len = (0.86 - i * 0.09) * ws; w.geo.feather(s * 0.03, -0.008 - i * 0.003, 0, s * len, 0.46 * ws, i % 2 ? mem : shade(mem, 0.84), 0, th, 0); w.geo.tube([[s * 0.04, 0.008, 0, 0.014], [s * len * Math.cos(th), 0.008, -s * len * Math.sin(th), 0.005]], { rad: 4, seg: 1, paint: c[0], cap: false }); }
+    if (S.glowWings) w.glo.feather(s * 0.12, 0.012, -0.05, s * 0.5 * ws, 0.06, c[3], 0, s * 0.4, 0); A.wings.push(w); }
+  A.upright = 1; return { tail: mkNode(root, 0, lg + 0.06, -0.08), top: by + 0.16, len: 0.3, wid: 0.16 * k, anim: 'bird' }; };
+
+// ---------- seahorse: an S of armour with a horse's nose, upright in the water, its tail a hook for holding on ----------
+SHAPES.seahorse = X => { const { S, c, root, body, A, bb } = X, k = bb[1], hov = (S.hover ?? 0.25) + 0.42, core = mkNode(root, 0, hov, 0); A.core = core; A.hover = hov;
+  const m1 = C3(c[0]), m2 = C3(c[1]), pt = (u, sa) => lerp3(m2, lerp3(m1, C3(shade(c[0], 0.7)), smooth(0.3, 0.6, Math.sin(u * 46))), smooth(-0.9, -0.3, -sa));
+  const pts = [[0, 0.5, 0.1, 0.07 * k], [0, 0.42, -0.02, 0.1 * k], [0, 0.2, -0.08, 0.15 * k], [0, -0.02, -0.02, 0.14 * k], [0, -0.22, 0.04, 0.08 * k], [0, -0.38, 0.02, 0.05 * k]]; for (let i = 0; i < 7; i++) { const a = i * 0.75; pts.push([0, -0.42 + Math.sin(a) * 0.09 - 0.02 * i * 0.2, 0.1 - Math.cos(a) * (0.1 - i * 0.008), 0.04 - i * 0.005]); }
+  core.geo.tube(pts, { rad: 10, seg: 3, paint: pt }); core.geo.leaf(0, 0.2, -0.2, 0.3, 0.3, c[2], -1.0, Math.PI / 2);
+  const hr = 0.11 * (S.head ?? 1), h = X.mkHead(0, 0.56, 0.16, core); h.geo.tube([[0, 0.02, -hr * 0.6, hr * 0.8, hr * 0.85], [0, 0, hr * 0.3, hr * 0.7, hr * 0.7], [0, -hr * 0.5, hr * 1.3, hr * 0.3, hr * 0.3], [0, -hr * 0.9, hr * 2.2, hr * 0.26, hr * 0.26]], { rad: 10, seg: 4, paint: (u, sa) => lerp3(m2, m1, smooth(-0.4, 0, sa)) });
+  addEyes(h, hr * 0.62, hr * 0.15, hr * 0.3, hr * 0.32 * X.eyeS, X.eyeO, A); for (let i = 0; i < 4; i++) h.geo.cone(0, hr * 0.7, -hr * 0.5 + i * hr * 0.3, hr * 0.12, hr * (0.7 - i * 0.12), c[2], -0.3, 0, 0, 'cone4'); X.onHead(hr);
+  for (const s of [-1, 1]) { const f = mkNode(core, s * 0.12 * k, 0.24, 0.02); f.geo.feather(0, 0, 0, s * 0.18, 0.12, c[2], 0, s * 0.3, -s * 0.3); A.wings.push(f); }
+  return { tail: null, top: hov + 0.4, len: 0.3, wid: 0.15 * k, anim: 'floater' }; };
 
 // ===== CAIRNWILD : the Reach (terrain, biomes, scenery, places, weather) =====
 // The whole land is generated from a seed: seven biomes in a ring around the Hollow, with Lanternfall on the south coast.
@@ -2698,10 +3103,12 @@ function removeColliders(list) { for (const c of list) { if (!c) continue; for (
 // where a point stands against one solid: how far inside it is (negative when clear by that much)
 function colDepth(c, x, z) { if (!c.box) return c.r - Math.hypot(x - c.x, z - c.z); const dx = x - c.x, dz = z - c.z, lx = Math.abs(dx * c.cs - dz * c.sn) - c.hw, lz = Math.abs(dx * c.sn + dz * c.cs) - c.hd; return lx > 0 || lz > 0 ? -Math.hypot(Math.max(lx, 0), Math.max(lz, 0)) : Math.min(-lx, -lz); }
 // Push a point out of any solid scenery. Returns true if it touched something.
-function collide(p, rad) {
+// alt: how far the mover's feet are above the ground, when it is in the air. Whatever is lower than that is flown over: walls, houses, trees.
+// Only a Hall is closed to the sky (its walls stop a flier at any height), so nobody drops in past its gates.
+function collide(p, rad, alt) {
   let hit = false; const cx = Math.floor(p.x / 16), cz = Math.floor(p.z / 16);
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const a = W.colliders.get((cx + i + 100) * 1000 + cz + j + 100); if (!a) continue; for (const c of a) {
-    if (c.off) continue;
+    if (c.off) continue; if (alt > 0.5 && alt > (c.box ? (c.top >= 13 ? 1e9 : c.top) : Math.max(c.h || 3, c.top || 0)) + 0.4) continue;
     if (c.box) { const dx = p.x - c.x, dz = p.z - c.z; let lx = dx * c.cs - dz * c.sn, lz = dx * c.sn + dz * c.cs; const qx = clamp(lx, -c.hw, c.hw), qz = clamp(lz, -c.hd, c.hd), ex = lx - qx, ez = lz - qz, d = Math.hypot(ex, ez); if (d >= rad) continue;
       if (d > 0.0001) { lx = qx + ex / d * rad; lz = qz + ez / d * rad; } else if (c.hw - Math.abs(lx) < c.hd - Math.abs(lz)) lx = (lx < 0 ? -1 : 1) * (c.hw + rad); else lz = (lz < 0 ? -1 : 1) * (c.hd + rad);
       p.x = c.x + lx * c.cs + lz * c.sn; p.z = c.z - lx * c.sn + lz * c.cs; hit = true; c.touch = GFX.time; continue; }
@@ -3100,10 +3507,22 @@ function regionPois() {
     const [dx, dz] = find('cavern', 130, -60, 80, 60), camp3 = level(put('camp', dx, dz, { biome: 'cavern', name: 'Echo ledge', key: 'glow:echo' }), 9);
     const [gx, gz] = find('cavern', 60, -170, 70, 50), ht = haunt('geodethrone', gx, gz), [lx, lz] = find('fungal', -90, -160, 80, 50), hl = haunt('lumencathedral', lx, lz);
     seg(shrine, camp2); seg(shrine, camp3); seg(camp3, ht); seg(camp2, hl); seg(camp2, { x: -120, z: 110 }); seg({ x: -120, z: 110 }, land);
-    { const [x, z] = find('fungal', cx - 34, cz - 10, 12, 30), t = level(put('town', x, z, { size: 1, biome: 'fungal', name: 'Glimmerdeep', tkey: 'glim', blend: 20 }), 27); seg(camp2, t); } { const [x, z] = find('cavern', dx + 30, dz + 12, 12, 28), t = level(put('town', x, z, { size: 0, biome: 'cavern', name: 'Stonewake', tkey: 'wake', blend: 18 }), 20); seg(camp3, t); }
+    { const [x, z] = find('fungal', cx - 34, cz - 10, 12, 30), t = level(put('town', x, z, { size: 2, biome: 'fungal', name: 'Glimmerdeep', tkey: 'glim', blend: 22 }), 34); seg(camp2, t); } { const [x, z] = find('cavern', dx + 30, dz + 12, 12, 28), t = level(put('town', x, z, { size: 0, biome: 'cavern', name: 'Stonewake', tkey: 'wake', blend: 18 }), 20); seg(camp3, t); }
     for (let k = 0; k < 4; k++) { const b = k % 2 ? 'fungal' : 'cavern', [x, z] = find(b, r.range(-150, 150), r.range(-150, 120), 90); put('echo', x, z, { biome: b, idx: 24 + k }); }
     for (let k = 0; k < 3; k++) { const b = k % 2 ? 'fungal' : 'cavern', [x, z] = find(b, r.range(-150, 150), r.range(-170, 100), 90); put('lair', x, z, { biome: b }); }
     for (let k = 0; k < 3; k++) { const b = k % 2 ? 'cavern' : 'fungal', [x, z] = find(b, r.range(-140, 140), r.range(-140, 140), 90); put('wanderer', x, z, { biome: b, idx: 34 + k }); }
+    // The rest of the Long Dark and the groves, laid after the old places so those stay where journeys already begun left them:
+    // three further haunts, two more rests, a third town, grottoes to walk into, more dens and wayfinders, and the eight Deeplamps.
+    const [bx, bz] = find('cavern', 190, 70, 60, 50), hb = haunt('blackmere', bx, bz), [tx, tz] = find('cavern', 175, -150, 60, 50), hk = haunt('tuskhall', tx, tz), [wx, wz] = find('fungal', -190, 40, 60, 50), hw = haunt('webvault', wx, wz);
+    const [ex, ez] = find('cavern', 150, 115, 60, 50), camp4 = level(put('camp', ex, ez, { biome: 'cavern', name: 'Mereside rest', key: 'glow:mere' }), 9), [fx, fz] = find('fungal', -170, -110, 60, 50), camp5 = level(put('camp', fx, fz, { biome: 'fungal', name: 'Sporefall rest', key: 'glow:spore' }), 9);
+    seg(land, camp4); seg(camp4, hb); seg(camp4, camp3); seg(camp3, hk); seg(camp2, camp5); seg(camp5, hl); seg(camp2, hw);
+    { const [x, z] = find('cavern', ex - 24, ez + 26, 14, 28), t = level(put('town', x, z, { size: 1, biome: 'cavern', name: 'Lanternhold', tkey: 'lant', blend: 20 }), 27); seg(camp4, t); }
+    for (let k = 0; k < 6; k++) { const b = k % 2 ? 'fungal' : 'cavern', [x, z] = find(b, r.range(-200, 200), r.range(-200, 170), 70, 46), q = regionZone(x, z); if (q.h < 2.6 || W.pois.some(p => dist2(p.x, p.z, x, z) < 44)) continue;
+      level(put('cave', x, z, { biome: b, blend: 12, pit: 11, name: (b === 'fungal' ? ['Sporegate', 'Capfall', 'Mothdeep'] : ['Dripstone', 'Echoing', 'Lodestar'])[k >> 1] + ' grotto', mouth: Math.atan2(-z, -x) + 0.5 }), 18); }
+    for (let k = 0; k < 4; k++) { const b = k % 2 ? 'cavern' : 'fungal', [x, z] = find(b, r.range(-200, 200), r.range(-200, 170), 80); put('lair', x, z, { biome: b }); }
+    for (let k = 0; k < 3; k++) { const b = k % 2 ? 'fungal' : 'cavern', [x, z] = find(b, r.range(-190, 190), r.range(-190, 160), 80); put('wanderer', x, z, { biome: b, idx: 37 + k }); }
+    put('deeplamp', 22, 198, { biome: 'cavern', idx: 0, name: 'Deeplamp' }); // the first stands in sight of the Deepstair, so nobody misses what they are
+    for (let k = 1; k < 8; k++) { const a = k / 8 * TAU + 1.2, b = k % 2 ? 'fungal' : 'cavern', [x, z] = find(b, Math.cos(a) * 170, Math.sin(a) * 160, 60, 36); put('deeplamp', x, z, { biome: b, idx: k, name: 'Deeplamp' }); }
   }
   for (const p of W.pois) { p.x *= RS; p.z *= RS; } for (const s of W.paths) for (let k = 0; k < 4; k++) s[k] *= RS; placeSigns(); // from the plan to the ground
   for (const p of flats) p.y = Math.max(1.5, regionZone(p.x / RS, p.z / RS).h); for (const p of flats) p.flat = p.fr; // heights first, then flatten, so each place sits on its natural ground
@@ -3223,7 +3642,9 @@ function townHouse(g, gl, at, x, z, rot, w, d, fl, wall, roof, sign) {
 }
 function buildTown(p, g, gl, at, lamp, fire, stones, r) {
   const city = p.size === 2, village = !p.size, pal = TOWN_PAL[p.biome] || TOWN_PAL.other, ga = p.ga ?? Math.atan2(-p.z, -p.x), ring = (a, d) => [p.x + Math.cos(a) * d, p.z + Math.sin(a) * d], S = p.spots = { folk: [] };
-  const gap = (a, R = 15) => { const w = clamp(5.2 / R, 0.09, 0.3); return Math.abs(angDiff(a, ga)) < w || Math.abs(angDiff(a, ga + Math.PI)) < w; }; // the road runs straight through
+  // The road runs straight through, gate to gate. A walled city has more ways in than that: one in the wall across the square from its Hall, and one to either side of the Hall.
+  const GATES = p.big ? [0, Math.PI, 1.95, -Math.PI / 2 + 0.74, -Math.PI / 2 - 0.74] : p.size === 2 ? [0, Math.PI, 1.95] : [0, Math.PI]; p.gates = GATES.map(o => ga + o);
+  const gap = (a, R = 15) => { const w = clamp(5.2 / R, 0.09, 0.3); return GATES.some((o, i) => Math.abs(angDiff(a, ga + o)) < (i < 2 ? w : R < 20 ? 0 : w * 0.9)); }; // houses keep off the lanes from the gates
   // a city with a Hall keeps the ground it stands on clear, and the way from its doors to the square
   const hz = p.hallP, hallZone = (x, z, pad = 0) => { if (!hz) return false; const dx = x - hz.x, dz = z - hz.z, lx = Math.abs(dx * hz.fz - dz * hz.fx), lz = dx * hz.fx + dz * hz.fz; return (lx < 20 + pad && lz > -26 - pad && lz < 37 + pad) || (lx < 6.5 + pad && lz >= 37 && lz < 41); }, wallR = p.big ? 68 : 37.5;
   const roles = city ? ['mender', 'shop', 'ring', 'shards'] : village ? ['inn'] : ['mender', 'shop'], signs = { mender: '#5fae4e', shop: '#f2a03d', ring: '#c8553a', shards: '#9a6ad0', inn: '#d9a441' };
@@ -3238,8 +3659,8 @@ function buildTown(p, g, gl, at, lamp, fire, stones, r) {
   if (city) {
     for (let i = 0; i < 4; i++) { const a = ga + 0.95 + i * 1.3, [sx, sz] = ring(a, 8.6); if (hallZone(sx, sz)) continue; at(sx, sz, Math.atan2(p.x - sx, p.z - sz)); const col = ['#c8553a', '#3f7a8a', '#f2c94c', '#5fae4e'][i]; g.box(0, 0.5, 0, 2.2, 1.0, 1.1, grade('#6a5034', '#9a7a50')); for (const s of [-1, 1]) g.tube([[s * 1.05, 0, -0.5, 0.05], [s * 1.05, 2.3, -0.5, 0.05]], { rad: 5, seg: 1, paint: '#5a4030' }); g.add('box', TRS(0, 2.25, 0.1, 2.5, 0.07, 1.7, 0.3, 0, 0), (xx) => (Math.floor((xx + 9) * 2.4) % 2 ? C3(col) : C3('#f4ecd8'))); for (let k = 0; k < 4; k++) gl.add('ballLo', TRS(-0.75 + k * 0.5, 1.1, 0.1, 0.14, 0.12, 0.14), ['#d9364a', '#f2a03d', '#8fe0b0', '#fff3a0'][k]); addCollider(sx, sz, 1.3); S.folk.push({ x: sx + Math.cos(a) * -1.8, z: sz + Math.sin(a) * -1.8 }); }
     { const a = ga + Math.PI / 2, [bx, bz] = ring(a, 22); at(bx, bz, Math.atan2(p.x - bx, p.z - bz)); g.box(0, 5.2, 0, 3.4, 10.4, 3.4, (xx, y) => lerp3(C3('#8f897e'), C3('#c8c0b0'), smooth(-0.5, 0.5, y))); g.box(0, 10.6, 0, 3.9, 0.3, 3.9, '#6a655c'); for (const s of [-1, 1]) for (const q of [-1, 1]) g.box(s * 1.5, 11.6, q * 1.5, 0.4, 1.8, 0.4, '#8f897e'); g.cone(0, 12.4, 0, 2.9, 3.4, pal[0][1], 0, 0.785, 0, 'cone4'); gl.add('gem', TRS(0, 11.5, 0, 0.5, 0.6, 0.5), '#ffd98a'); for (const s of [-1, 1]) gl.box(0, 7.5, s * 1.72, 0.7, 1.1, 0.05, '#ffd98a'); addCollider(bx, bz, 2.6); W.lamps.push([bx, heightAt(bx, bz) + 11.5, bz]); } // the bell tower
-    const posts = [], N = p.big ? 126 : 72, gw = p.big ? 0.078 : 0.13; for (let i = 0; i < N; i++) { const a = i / N * TAU; if (Math.abs(angDiff(a, ga)) < gw || Math.abs(angDiff(a, ga + Math.PI)) < gw) { posts.push(null); continue; } const [fx, fz] = ring(a, wallR); posts.push([fx, fz]); at(fx, fz, -a); g.box(0, 1.2, 0, 1.0, 2.6, 3.5, i % 2 ? '#9a948a' : '#8a857a'); if (i % 3 === 0) g.box(0, 2.75, 0, 1.1, 0.5, 1.2, '#7a756c'); addBox(fx, fz, 0.6, 1.85, -a, 3.4); } // the town wall
-    for (const o of [0, Math.PI]) for (const s of [-1, 1]) { const [px, pz] = ring(ga + o + s * (p.big ? 0.098 : 0.16), wallR); at(px, pz); g.box(0, 2.6, 0, 1.5, 5.4, 1.5, '#8a857a'); g.cone(0, 5.3, 0, 1.3, 1.5, pal[0][1], 0, 0.785, 0, 'cone4'); gl.add('gem', TRS(0, 4.4, 0, 0.2, 0.28, 0.2), '#ffd98a'); W.lamps.push([px, heightAt(px, pz) + 4.4, pz]); addCollider(px, pz, 1.1); }
+    p.wallR = wallR; const posts = [], N = p.big ? 126 : 72, gw = p.big ? 0.078 : 0.13; for (let i = 0; i < N; i++) { const a = i / N * TAU; if (GATES.some(o => Math.abs(angDiff(a, ga + o)) < gw)) { posts.push(null); continue; } const [fx, fz] = ring(a, wallR); posts.push([fx, fz]); at(fx, fz, -a); g.box(0, 1.2, 0, 1.0, 2.6, 3.5, i % 2 ? '#9a948a' : '#8a857a'); if (i % 3 === 0) g.box(0, 2.75, 0, 1.1, 0.5, 1.2, '#7a756c'); addBox(fx, fz, 0.6, 1.85, -a, 3.4); } // the town wall
+    for (const o of GATES) for (const s of [-1, 1]) { const [px, pz] = ring(ga + o + s * (p.big ? 0.098 : 0.16), wallR); at(px, pz); g.box(0, 2.6, 0, 1.5, 5.4, 1.5, '#8a857a'); g.cone(0, 5.3, 0, 1.3, 1.5, pal[0][1], 0, 0.785, 0, 'cone4'); gl.add('gem', TRS(0, 4.4, 0, 0.2, 0.28, 0.2), '#ffd98a'); W.lamps.push([px, heightAt(px, pz) + 4.4, pz]); addCollider(px, pz, 1.1); }
   }
   p.spawn = { x: ring(ga, city ? 33 : village ? 17 : 21)[0], z: ring(ga, city ? 33 : village ? 17 : 21)[1] };
 }
@@ -3329,7 +3750,7 @@ function movePlayer(vx, vz, dt, swimOk) {
       if (standable(P.x + ax, P.z, swimOk || P.glide)) az = 0; else if (standable(P.x, P.z + az, swimOk || P.glide)) ax = 0; else ax = az = 0;
     }
     P.x += ax; P.z += az;
-    const pos = { x: P.x, z: P.z }; if (collide(pos, 0.4)) { P.x = pos.x; P.z = pos.z; }
+    const pos = { x: P.x, z: P.z }; if (collide(pos, 0.4, P.onGround ? 0 : P.y - Math.max(heightAt(P.x, P.z), SEA))) { P.x = pos.x; P.z = pos.z; }
   }
 }
 function updatePlayer(dt) {
@@ -3498,7 +3919,7 @@ function pickSpecies(site, hour) {
     if (k.time !== 'any' && k.time !== tod) return false; if (k.weather && k.weather !== wx) return false; return true; });
   if (G.rand) { const all = KIN_LIST.filter(id => !KIN[id].legend && !KIN[id].haunt && !!KIN[id].water === !!site.water); const rr = makeRng(site.seed + G.seed); pool = [0, 1, 2, 3].map(() => rr.pick(all)).filter(id => (KIN[id].minLv || 0) <= site.lv + 4); }
   if (!pool.length) return null;
-  const nearHome = W.region === 'reach' && site.b === 'meadow' && site.lv <= 8, homely = id => { const k = KIN[id]; return k.m.plan === 'bird' || (k.m.plan === 'quad' && k.m.sz <= 0.62 && !k.a.includes('Storm')) ? 3.2 : k.rar >= 3 ? 1 : 0.4; };
+  const nearHome = W.region === 'reach' && site.b === 'meadow' && site.lv <= 8, homely = id => { const k = KIN[id]; return planBase(k.m.plan) === 'bird' || (planBase(k.m.plan) === 'quad' && k.m.sz <= 0.62 && !k.a.includes('Storm')) ? 3.2 : k.rar >= 3 ? 1 : 0.4; };
   return r.weighted(pool, id => (KIN[id].odds ?? [1, 1, 0.5, 0.12, 0.03][KIN[id].rar] ?? 1) * (KIN[id].stage === 1 ? 1 : site.high ? 0.8 : 0.35) * (site.high && KIN[id].rar >= 3 ? 3 : 1) * (nearHome ? homely(id) : 1)); // common kin are everywhere, rare ones a few times in a hundred
 }
 // The fabled kin and the First Kin stand in a shaft of light you can see from across a valley, and the first sight of each is given a moment.
@@ -3717,7 +4138,7 @@ const KNACKS = {
 };
 const DIGGERS = ['burrowick', 'nibbin'];
 function canSmash(c) { const k = KIN[c.sp]; return (k.a.includes('Stone') && c.lv >= 14) || ((k.m.heavy || k.m.sz >= 1.35) && c.lv >= 24); }
-function canBurrow(c) { const k = KIN[c.sp]; return c.lv >= 12 && (k.burrow || DIGGERS.includes(c.sp) || (k.a[0] === 'Stone' && ['quad', 'bug', 'serpent', 'blob'].includes(k.m.plan) && c.lv >= 18)); }
+function canBurrow(c) { const k = KIN[c.sp]; return c.lv >= 12 && (k.burrow || DIGGERS.includes(c.sp) || (k.a[0] === 'Stone' && ['quad', 'bug', 'serpent', 'blob'].includes(planBase(k.m.plan)) && c.lv >= 18)); }
 function kinKnacks(c) { const k = KIN[c.sp], out = [], ok = c.lv >= (k.rideLv || 0); if (rides(k, 'gallop') && ok) out.push('gallop'); if (rides(k, 'swim') && ok) out.push('swim'); if (rides(k, 'glide') && ok) out.push(k.soar ? 'soar' : 'glide'); if (canSmash(c)) out.push('smash'); if (canBurrow(c)) out.push('burrow'); return out; }
 function knackToCome(c) { const k = KIN[c.sp]; if (k.ride && c.lv < (k.rideLv || 0)) return `${KNACKS[k.ride === 'glide' && k.soar ? 'soar' : k.ride].n} at level ${k.rideLv}`; if (k.a.includes('Stone') && c.lv < 14) return 'Smash at level 14'; let e = k.ev && KIN[k.ev.to]; if (e && e.ride) return `${KNACKS[e.ride === 'glide' && e.soar ? 'soar' : e.ride].n} once it grows into ${e.n}`; return ''; }
 function fieldKin(kn) { return G.party.find(c => c.hp > 0 && kinKnacks(c).includes(kn)); }
@@ -4115,6 +4536,7 @@ function chartPlace(p, region) {
   const here = region === W.region;
   if (p.type === 'outpost') return { n: p.name, kind: 'Outpost', note: 'The last lit window before the Reach. Maren, the forge, the trader and the pasture are here.', go: true, col: '#f2a03d', shape: 'sq', big: true };
   if (p.type === 'camp') { const found = !!G.camps[campKey(p)] || (p.home && G.flags['reg_' + region]); return { n: p.name, kind: 'Camp', note: found ? 'A fire, a bedroll and somewhere dry to sit. You can travel here.' : 'A camp marked on the chart. Walk there once and you can travel to it afterwards.', go: found, col: found ? '#f2a03d' : 'rgba(255,255,255,.6)', shape: 'sq' }; }
+  if (p.type === 'deeplamp') return G.flags['dl' + p.idx] ? { n: 'Deeplamp', kind: 'Lamp of the Deep Road', note: 'You kindled this lamp. ' + lampsLit() + ' of ' + DEEPLAMPS + ' are alight.', go: false, col: '#ffe9a0', shape: 'dot' } : (p.idx === 0 || G.flags.dl0) && lampsLit() > 0 && W.pois.filter(q => q.type === 'deeplamp' && !G.flags['dl' + q.idx]).sort((a, b) => dist2(P.x, P.z, a.x, a.z) - dist2(P.x, P.z, b.x, b.z))[0] === p ? { n: 'A dark lamp', kind: 'Lamp of the Deep Road', note: 'The nearest of the eight that is still dark.', go: true, col: '#b8a888', shape: 'dot' } : null;
   if (p.type === 'cave') return { n: p.name, kind: 'Cave', note: 'A cave you can walk into. The kin inside are stronger than those outside, and something is kept at the back.', go: false, col: '#9fe0ff', shape: 'tri' };
   if (p.type === 'hall') { const k = p.keeper, won = !!G.flags[k.id], H = p.hall; return { n: cap(H.n), kind: 'Hall', note: (won ? 'Seal won. ' : 'Seal not yet won. ') + k.n + ' keeps it, with the ' + k.asp + ' aspect. ' + H.tie + (!won ? ' Trial: ' + H.tn + '. The Keeper\'s kin stand at levels ' + Math.min(...k.team.map(t => t[1])) + ' to ' + Math.max(...k.team.map(t => t[1])) + '.' : ''), go: false, col: ASPECTS[k.asp].c, shape: 'sq', big: true }; }
   if (p.type === 'cairn') { const k = p.keeper, woke = hallOf(k) ? !!G.flags['wake_' + k.id] : !!G.flags[k.id]; if (hallOf(k)) return { n: BIOMES[p.biome].n + ' cairn', kind: 'Cairn', note: woke ? 'Awake and singing.' : G.flags[k.id] ? 'Silent. You hold its key: press the ' + sealName(k) + ' to the offering stone.' : 'Silent. Its key is the ' + sealName(k) + ', kept at ' + hallOf(k).hall.n + '.', col: woke ? '#ffe9a0' : '#ffffff', shape: 'tri', big: true }; return { n: k.shrine ? cap(k.shrine) : BIOMES[p.biome].n + ' cairn', kind: k.far ? 'Banner' : k.shrine ? 'Shrine' : 'Cairn', note: (k.far ? (woke ? 'Won. ' : 'Not yet won. ') : woke ? 'Awake. ' : 'Silent. ') + k.n + ' keeps it.' + (!woke && k.team ? ' Their kin stand at levels ' + Math.min(...k.team.map(t => t[1])) + ' to ' + Math.max(...k.team.map(t => t[1])) + '.' : ''), col: woke ? '#ffe9a0' : '#ffffff', shape: 'tri', big: true }; }
@@ -4412,6 +4834,7 @@ function questLeads() {
   if (G.story >= 2) { if (kb < 2 && (G.flags.lead_salt || G.bond.shop)) L.push(['Across the water', 'Ferryman Hale will sail for Saltmere once you hold two Seals.']); else if (kb >= 2 && !G.flags.ws) L.push(['Across the water', (G.flags.reg_salt ? 'Wake the Tide Shrine on Saltmere\'s north isle.' : 'Ferryman Hale will take you to Saltmere from the landing below Lanternfall.')]);
     if (kb >= 2 && kb < 4 && G.flags.lead_glow) L.push(['Under the ground', 'The Deepstair in Cragspine opens once you hold four Seals.']); else if (kb >= 4 && !G.flags.wg) L.push(['Under the ground', G.flags.reg_glow ? 'Wake the Glow Shrine at the heart of the Underglow.' : 'Stair-keeper Quill will let you down the Deepstair in Cragspine.']); }
   const w = folkWaiting(); if (w.length) L.push(['Someone to see', w.map(id => FOLK[id].n).join(', ') + (w.length > 1 ? ' have' : ' has') + ' something to tell you.']);
+  if (G.flags.reg_glow && !G.flags.deeplamps) L.push(['The Deep Road', lampsLit() ? lampsLit() + ' of the eight Deeplamps of the Underglow are alight. The nearest dark one is on your chart.' : 'Eight old lamps stand dark along the Underglow\'s cavern wall. The first is beside Stairfoot.']);
   const rum = HAUNTS.filter(h => G.flags['rum_' + h.id] && !G.flags['h_' + h.id]); if (rum.length) L.push(['Rumours', rum.length + (rum.length > 1 ? ' places on your chart are' : ' place on your chart is') + ' said to be the haunt of a fabled kin.']);
   const rk = rankOf(totalResearch(G.alm)); if (G.story >= 2 && rk > G.rankClaimed) L.push(['A new rank', 'Report your research to Maren at the Lodge.']);
   sagaLeads(L);
@@ -5220,7 +5643,7 @@ async function talkCairn(n) {
 
 // ---------- caves: a sunk floor under a roof of boulders, dark inside, with crystals for light and kin that do not like visitors ----------
 function buildCave(p, g, gl, at, r) {
-  const rock = { meadow: ['#6f6a5c', '#a8a28c'], wood: ['#5a5648', '#8f8a74'], mire: ['#4f5650', '#7f8a80'], crag: ['#6a655c', '#a39d92'], frost: ['#7f8c98', '#d0dce6'], ember: ['#3a302e', '#6a4a40'], dusk: ['#3f3a4e', '#6a647e'] }[p.biome] || ['#6a655c', '#a39d92'], ma = p.mouth, cry = { frost: '#a8e6ff', ember: '#ffb060', dusk: '#c8a0ff', mire: '#8fe0c0' }[p.biome] || '#8fd8ff';
+  const rock = { meadow: ['#6f6a5c', '#a8a28c'], wood: ['#5a5648', '#8f8a74'], mire: ['#4f5650', '#7f8a80'], crag: ['#6a655c', '#a39d92'], frost: ['#7f8c98', '#d0dce6'], ember: ['#3a302e', '#6a4a40'], dusk: ['#3f3a4e', '#6a647e'], cavern: ['#3a4050', '#6a7488'], fungal: ['#4a3f52', '#7a6a84'] }[p.biome] || ['#6a655c', '#a39d92'], ma = p.mouth, cry = { frost: '#a8e6ff', ember: '#ffb060', dusk: '#c8a0ff', mire: '#8fe0c0', fungal: '#ffb8e0', cavern: '#9fffe0' }[p.biome] || '#8fd8ff';
   (W.indoor = W.indoor || []).push({ kind: 'cave', p }); g.lump = [0.24, 0.9, 7];
   const rings = [[11.6, -1.6, 3.2, 17, 0.4], [14.2, 1.0, 4.4, 17, 0.5], [12.6, 5.0, 4.6, 15, 0.42], [9.6, 8.0, 4.8, 11, 0], [5.4, 10, 5, 7, 0], [0, 11, 6, 1, 0]];
   rings.forEach(([R, y, s, n, gap], ri) => { for (let i = 0; i < n; i++) { const a = i / n * TAU + ri * 0.37; if (gap && Math.abs(angDiff(a, ma)) < gap) continue; const x = p.x + Math.cos(a) * R, z = p.z + Math.sin(a) * R; at(x, z, r() * 6, p.y + y); g.add('ballLo', TRS(0, 0, 0, s * r.range(0.9, 1.15), s * r.range(0.7, 0.9), s * r.range(0.9, 1.15)), grade(rock[0], rock[1])); if (ri < 2) { const c = addCollider(x, z, s * (ri ? 0.97 : 0.74)); c.top = 9; } } }); // the outer ring is solid to its skin; the inner one leaves the floor its full width
@@ -5268,10 +5691,10 @@ function spawnSaga() {
       addNpc({ id: 'herald', name: 'Herald of the Court', x: hx, z: hz, look: ['#6a2f4a', '#e8c9a0', '#2a2a30', '#d8d8dc'], opts: { cloak: '#232F4F', scarf: '#f2d24b' }, verb: 'Speak', wave: true, saga: 'court' }); }
     if (G.flags.wr === 1) { const p = W.pois.find(p => p.type === 'port' && p.to === 'glow'); if (p) addNpc({ id: 'vane', name: 'Overseer Vane', x: p.npc.x - 5, z: p.npc.z + 6, look: ['#2a2a30', '#d9b08a', '#1c1c22', '#b8b0a8'], opts: { cloak: '#1c1c22', scarf: '#c8a03a' }, verb: 'Confront', saga: 'vane' }); }
   } else { const home = W.pois.find(p => p.home); if (home) addNpc({ id: 'mender', name: W.region === 'salt' ? 'Mender Coll' : W.region === 'far' ? 'Mender Gwenllian' : 'Mender Ash', x: home.x + 3.2, z: home.z - 3.0, look: ['#e8e2d4', '#c99a6a', '#5a6a6a', '#5a3a26'], opts: { scarf: '#5fae4e' }, verb: 'Mend', saga: 'mend' }); }
-  spawnTownFolk(); spawnTales(); spawnExtras(); spawnHalls();
+  spawnTownFolk(); spawnTales(); spawnExtras(); spawnHalls(); spawnDeeplamps();
 }
 async function sagaTalk(n) {
-  if (n.saga === 'hall') return hallUse(n); if (n.saga === 'cairnstone') return talkCairn(n);
+  if (n.saga === 'hall') return hallUse(n); if (n.saga === 'cairnstone') return talkCairn(n); if (n.saga === 'deeplamp') return kindleLamp(n);
   if (FAR_TALK[n.saga]) return FAR_TALK[n.saga](n);
   if (n.saga === 'mend' && n.inn) return innTalk(n);
   if (n.saga === 'mend') { healAll(); Bus.emit('sfx', 'craft'); if (!G.flags.metMender) { G.flags.metMender = 1; await say(n.name, n.inn ? 'Beds at the back and stew on the fire. Your kin look as if they need both. No charge for a Wayfinder.' : n.id === 'mender' && W.region === 'reach' ? 'Sit them down, all of them. No charge. The Lodge pays me in firewood and gossip.' : 'Sit them down, all of them. No charge. I am paid in firewood and gossip, like every mender.'); } toast('Your kin are mended and rested.'); refreshHud(); saveGame(); return; }
@@ -5340,7 +5763,7 @@ async function nestTalk(n) {
     await say(n.name, `There. ${KIN[sp].n}, and already looking for you. It has the best of both of them, near enough.${c.gleam ? ' And look at the colour of it. I have seen that twice in forty years.' : ''}`); toast(`A ${KIN[sp].n} hatched${c.gleam ? ', gleaming' : ''}.`, true); refreshHud(); saveGame(); return; }
   if (G.party.length < 3) { await say(n.name, 'The pen wants two kin, and you want one left to walk with. Come back with three.'); return; }
   const names = G.party.map(c => kinName(c) + ' ' + c.lv), i = await ask(n.name, 'Two kin of a like build, left here a day and a night. The young one takes after the first. Who is the first?', [...names, 'Never mind']); if (i >= G.party.length) return;
-  const a = G.party[i], rest = G.party.filter(c => c !== a && (KIN[c.sp].m.plan === KIN[a.sp].m.plan || KIN[c.sp].unshaped || KIN[a.sp].unshaped) && !KIN[c.sp].legend);
+  const a = G.party[i], rest = G.party.filter(c => c !== a && (planBase(KIN[c.sp].m.plan) === planBase(KIN[a.sp].m.plan) || KIN[c.sp].unshaped || KIN[a.sp].unshaped) && !KIN[c.sp].legend);
   if (KIN[a.sp].legend || KIN[a.sp].haunt) { await say(n.name, 'Not that one. There is only one of it, and it knows.'); return; } if (!rest.length) { await say(n.name, `Nothing you have with you is built like ${kinName(a)}. Bring another of its sort.`); return; }
   const j = await ask(n.name, `And who keeps ${kinName(a)} company?`, [...rest.map(c => kinName(c) + ' ' + c.lv), 'Never mind']); if (j >= rest.length) return; const b = rest[j];
   G.party = G.party.filter(c => c !== a && c !== b); G.flags.nest = { a, b, t: G.hours }; await say(n.name, 'Leave them with me. A day and a night, then come and see.'); toast('Left at the nesting pen. Come back in a day.'); refreshHud(); saveGame();
@@ -5469,7 +5892,7 @@ async function runBattle(o) {
   else if (res === 'fled') { if (w) { w.locked = false; w.aware = 1; w.alert = true; w.state = w.beh === 'aggro' ? 'chase' : 'watch'; w.cd = 3; w.model.group.visible = true; w.model.group.scale.setScalar(BV.B.s0); } }
   if (G.rules.last) { const dead = G.party.filter(c => c.hp <= 0); if (dead.length) { G.party = G.party.filter(c => c.hp > 0); toast(`Last Light: ${dead.map(kinName).join(', ')} will not return.`, true); } }
   for (const s of ['A', 'B']) if (BV[s] && !BV[s].keep) freeModel(BV[s].model); if (res !== 'fled' && w && !w.gone) removeWild(w);
-  BV.A = BV.B = null; BV.base = null; $('btHint').classList.remove('on'); CAM.cine = null; CAM.yaw = P.yaw; $('bt').classList.add('hide'); $('hud').classList.remove('hide'); G.mode.battle = false; AU.battle = false; P.iframes = 2;
+  fxClear(); BV.A = BV.B = null; BV.base = null; $('btHint').classList.remove('on'); CAM.cine = null; CAM.yaw = P.yaw; $('bt').classList.add('hide'); $('hud').classList.remove('hide'); G.mode.battle = false; AU.battle = false; P.iframes = 2;
   for (const c of G.party) if (c.hp > 0 && growthReady(c, { tod: TOD(G.hours % 24) }) && !c.toldGrow) { c.toldGrow = true; toast(`${kinName(c)} is ready to grow. Open your journal.`, true); }
   if (res === 'lose') { if (G.rules.last && !G.party.length && !G.box.length) { G.ended = true; saveGame(); await say('', 'Your last kin has fallen, and the Reach is very quiet. This Last Light journey ends here.'); Bus.emit('toTitle'); return res; } if (G.rules.last && !G.party.length) { G.party.push(G.box.shift()); } if (!o.noBlackout) Bus.emit('blackout'); }
   else { tickWorldEvents(); saveGame(); }
@@ -5549,9 +5972,9 @@ function tickLegends() {
     const p = L.biome === 'hollow' ? W.pois.find(q => q.type === 'heart') : W.pois.find(q => q.type === 'lair' && q.biome === L.biome); if (!p) continue; const d = dist2(P.x, P.z, p.x, p.z); if (d < 70 && d > 24) { const w = spawnWild(id, Math.min(MAX_LV, (L.lv || (id === 'wrought' ? 76 : 60)) + (G.ngp || 0) * 3), p.x + (id === 'vesperon' ? 5 : id === 'wrought' ? -6 : 0), p.z, { gleam: false }); w.home = { x: w.x, z: w.z }; G.flags['lseen_' + id] = day; toast('Something ancient is near.', true); } }
 }
 
-// ---------- how attacks look: every kind of move has its own shape, and the stronger it is, the bigger the show ----------
+// ---------- how attacks look: every move has its own animation, and the stronger it is, the longer and larger the show ----------
 const fxTier = mv => mv.p >= 110 ? 3 : mv.p >= 80 ? 2 : mv.p >= 50 ? 1 : 0;
-function flash(col, a = 0.3, ms = 160) { const f = $('flash'); if (!f) return; f.style.background = col; f.style.opacity = a; setTimeout(() => { f.style.opacity = 0; }, ms); }
+function flash(col, a = 0.3, ms = 160, dark) { const f = $('flash'); if (!f) return; f.style.mixBlendMode = dark ? 'normal' : 'screen'; f.style.background = col; f.style.opacity = a; const k = flash.k = (flash.k || 0) + 1; setTimeout(() => { if (flash.k === k) f.style.opacity = 0; }, ms); }
 const fxAt = (b, k = 0.5) => ({ x: b.x, y: b.y + b.model.h * k, z: b.z });
 async function fxBolt(a, b, ms, o, arc = 0.6, n = 2) { await tween(ms, t => { puff(lerp(a.x, b.x, t), lerp(a.y, b.y, t) + Math.sin(t * Math.PI) * arc, lerp(a.z, b.z, t), n, o); }); }
 async function fxHelix(c, r, h, ms, turns, o, n = 2) { await tween(ms, t => { for (let k = 0; k < n; k++) { const a = t * turns * TAU + k * TAU / n, rr = r * (1 - t * 0.2); puff(c.x + Math.cos(a) * rr, c.y + t * h, c.z + Math.sin(a) * rr, 2, o); } }); }
@@ -5560,7 +5983,98 @@ async function fxRain(c, r, h, ms, o, n = 2) { await tween(ms, t => { for (let k
 function fxZap(a, b, o, jit = 0.5) { const n = 14; for (let i = 0; i <= n; i++) { const t = i / n, j = i && i < n ? jit : 0; puff(lerp(a.x, b.x, t) + (Math.random() - 0.5) * j, lerp(a.y, b.y, t) + (Math.random() - 0.5) * j, lerp(a.z, b.z, t) + (Math.random() - 0.5) * j, 1, o); } }
 function fxSlash(c, r, col, n = 3) { for (let k = 0; k < n; k++) { const off = (k - (n - 1) / 2) * 0.3; for (let i = 0; i < 9; i++) { const t = i / 8 - 0.5; puff(c.x + t * r * 1.5, c.y + off - t * r * 1.0, c.z + off * 0.4, 1, { col, speed: 0.15, life: 0.3, size: 0.17, spread: 0.02 }); } } }
 const FX_STYLE = { Ember: 'stream', Wyrm: 'stream', Tide: 'arc', Bloom: 'coil', Gale: 'coil', Stone: 'lob', Storm: 'zap', Frost: 'volley', Fang: 'volley', Gloom: 'orb', Dawn: 'beam' };
-async function moveFx(mv, id, me, opp, ctx) {
+
+// ---------- the kit: short-lived shapes of light, rock, ice and water that attacks are built from ----------
+const FXM = new Set(), FXG = {}, _fxUp = new THREE.Vector3(0, 1, 0), _fxV = new THREE.Vector3(), _fxR = new THREE.Vector3(), _fxQ = new THREE.Vector3();
+const FX_GEO = {
+  ring: () => new THREE.RingGeometry(0.78, 1, 40).rotateX(-Math.PI / 2),
+  disc: () => new THREE.CircleGeometry(1, 30).rotateX(-Math.PI / 2),
+  tri: () => new THREE.RingGeometry(0.84, 1, 3, 1).rotateX(-Math.PI / 2),
+  fan: () => new THREE.RingGeometry(0.55, 1, 20, 1, -0.9, 1.8).rotateX(-Math.PI / 2),
+  beam: () => new THREE.CylinderGeometry(1, 1, 1, 10, 1, true).translate(0, 0.5, 0),
+  jet: () => new THREE.CylinderGeometry(1, 0.12, 1, 12, 1, true).translate(0, 0.5, 0),
+  cone: () => new THREE.ConeGeometry(1, 1, 7).translate(0, 0.5, 0),
+  slab: () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0),
+  rock: () => new THREE.DodecahedronGeometry(1, 0),
+  orb: () => new THREE.SphereGeometry(1, 14, 10),
+  shard: () => new THREE.OctahedronGeometry(1, 0).scale(0.3, 1, 0.3),
+  dome: () => new THREE.SphereGeometry(1, 20, 8, 0, TAU, 0, Math.PI / 2),
+  leaf: () => new THREE.CircleGeometry(1, 8).scale(0.5, 1, 1),
+  cres: () => { const s = new THREE.Shape(); s.absarc(0, 0, 1, -1.25, 1.25, false); s.absarc(-0.3, 0, 1.131, 0.9957, -0.9957, true); return new THREE.ShapeGeometry(s, 14); },
+  star: () => { const s = new THREE.Shape(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, r = i % 2 ? 0.2 : 1; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } return new THREE.ShapeGeometry(s); },
+  funnel: () => fxShade(new THREE.CylinderGeometry(1, 0.28, 1, 20, 6, true).translate(0, 0.5, 0), (x, y, z) => 0.3 + 0.7 * Math.max(0, Math.sin(Math.atan2(z, x) * 3 + y * 5))),
+  wave: () => fxShade(new THREE.CylinderGeometry(1, 1, 1, 12, 1, true, Math.PI * 0.3, Math.PI * 0.7).rotateZ(Math.PI / 2), (x, y) => 0.4 + 0.6 * clamp(y, 0, 1) ** 2),
+};
+// paints a brightness into a shape's corners, so a turning funnel shows its bands and a wave its pale crest
+function fxShade(g, fn) { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const v = fn(p.getX(i), p.getY(i), p.getZ(i)); c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = v; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; }
+const fxGeo = k => FXG[k] || (FXG[k] = FX_GEO[k]());
+// o.lit: a solid thing the sun shines on (rock, ice, bone). o.dark or o.flat: plain colour that can be darker than what is behind it. Otherwise: light that adds to the scene.
+function fxMesh(geo, col, o = {}) {
+  const g = fxGeo(geo), vc = !!g.attributes.color;
+  const mat = o.lit ? new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: 0.42, flatShading: true, transparent: !!o.fade, side: THREE.DoubleSide })
+    : new THREE.MeshBasicMaterial({ color: col, vertexColors: vc, transparent: true, opacity: o.op ?? (o.dark || o.flat ? 0.9 : 0.85), depthWrite: false, side: THREE.DoubleSide, fog: false, blending: o.dark || o.flat ? THREE.NormalBlending : THREE.AdditiveBlending });
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 4; m.userData.op = mat.opacity; scene.add(m); FXM.add(m); return m;
+}
+function fxDone(m) { if (!FXM.has(m)) return; FXM.delete(m); scene.remove(m); m.material.dispose(); }
+function fxClear() { for (const m of [...FXM]) fxDone(m); }
+const fxPut = (m, c) => m.position.set(c.x, c.y, c.z);
+const fxAim = (m, dx, dy, dz) => { const l = Math.hypot(dx, dy, dz) || 1; m.quaternion.setFromUnitVectors(_fxUp, _fxV.set(dx / l, dy / l, dz / l)); return l; };
+const fxSize = (m, s) => typeof s === 'number' ? m.scale.setScalar(s) : m.scale.set(s[0], s[1], s[2]);
+// a ring racing out over the ground (or closing in, when r0 is the larger)
+function fxShock(c, r0, r1, ms, col, o = {}) { const m = fxMesh('ring', col, o), op = m.userData.op; m.position.set(c.x, c.y + (o.lift ?? 0.08), c.z); return tween(ms, t => { m.scale.setScalar(Math.max(0.01, lerp(r0, r1, 1 - (1 - t) * (1 - t)))); m.material.opacity = op * (r0 > r1 ? Math.sin(t * Math.PI) : 1 - t); }).then(() => fxDone(m)); }
+// a pool on the ground: it spreads, lies there and fades
+function fxPool(c, r, ms, col, o = {}) { const m = fxMesh('disc', col, o), op = m.userData.op; m.position.set(c.x, c.y + (o.lift ?? 0.05), c.z); return tween(ms, t => { m.scale.setScalar(Math.max(0.01, r * Math.min(1, t * 4))); m.material.opacity = op * (t > 0.6 ? (1 - t) / 0.4 : 1); }).then(() => fxDone(m)); }
+// a shaft from a to b: it shoots out, holds, and thins away
+function fxBeam(a, b, w, ms, col, o = {}) { const m = fxMesh(o.geo || 'beam', col, o), len = fxAim(m, b.x - a.x, b.y - a.y, b.z - a.z), grow = o.grow ?? 0.25; fxPut(m, a); return tween(ms, t => { const k = Math.min(1, t / grow), thin = (t > 0.7 ? (1 - t) / 0.3 : 1) * (o.flick ? 0.8 + Math.random() * 0.35 : 1); m.scale.set(w * thin + 0.001, len * k + 0.001, w * thin + 0.001); if (o.sparks && Math.random() < 0.8) { const u = Math.random() * k; puff(lerp(a.x, b.x, u), lerp(a.y, b.y, u), lerp(a.z, b.z, u), 1, o.sparks); } }).then(() => fxDone(m)); }
+// a column that bursts up out of the ground
+function fxPillar(c, w, h, ms, col, o = {}) { const top = { x: c.x, y: c.y + h, z: c.z }; if (o.core) fxBeam(c, top, w * 0.45, ms, o.core, { grow: 0.18 }); return fxBeam(c, top, w, ms, col, { grow: 0.18, op: 0.6, flick: 1, ...o }); }
+// breath: a cone that opens from the mouth onto the foe and flickers
+function fxJet(a, b, w, ms, col, o = {}) { if (o.core) fxBeam(a, b, w * 0.5, ms, o.core, { geo: 'jet', grow: 0.2, flick: 1, op: 0.7 }); return fxBeam(a, b, w, ms, col, { geo: 'jet', grow: 0.2, flick: 1, op: 0.5, ...o }); }
+// a jagged fork of lightning from a to b
+function fxFork(a, b, w, col, o = {}) { const n = o.n || 6, j = o.jit ?? 0.6, pts = [a]; for (let i = 1; i < n; i++) { const t = i / n; pts.push({ x: lerp(a.x, b.x, t) + (Math.random() - 0.5) * j, y: lerp(a.y, b.y, t) + (Math.random() - 0.5) * j, z: lerp(a.z, b.z, t) + (Math.random() - 0.5) * j }); } pts.push(b); return Promise.all(pts.slice(1).map((p, i) => fxBeam(pts[i], p, w, o.ms || 150, col, { grow: 0.01, flick: 1 }))); }
+// a crescent that faces the camera and sweeps through an angle: the mark of a claw, blade or kick
+function fxSlashArc(c, r, ang, ms, col, o = {}) { const m = fxMesh('cres', col, o), sw = o.sweep ?? 1.4, op = m.userData.op; fxPut(m, c); return tween(ms, t => { m.quaternion.copy(camera.quaternion); m.rotateZ(ang + (t - 0.5) * sw); m.scale.setScalar(r * (0.7 + t * 0.5)); m.material.opacity = op * (t > 0.5 ? (1 - t) * 2 : 1); }).then(() => fxDone(m)); }
+function fxClaws(c, r, n, ang, ms, col, o = {}) { const ps = []; _fxR.set(Math.cos(ang), Math.sin(ang), 0).applyQuaternion(camera.quaternion); const rx = _fxR.x, ry = _fxR.y, rz = _fxR.z; for (let i = 0; i < n; i++) { const off = (i - (n - 1) / 2) * r * 0.42; ps.push(fxSlashArc({ x: c.x + rx * off, y: c.y + ry * off, z: c.z + rz * off }, r, ang, ms, col, { sweep: 0.3, ...o })); } return Promise.all(ps); }
+// a crescent that flies from a to b, bulge first
+function fxCresFly(a, b, r, ms, col, o = {}) { const m = fxMesh('cres', col, o), op = m.userData.op; return tween(ms, t => { m.position.set(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t)); m.quaternion.copy(camera.quaternion); _fxR.set(1, 0, 0).applyQuaternion(camera.quaternion); _fxQ.set(0, 1, 0).applyQuaternion(camera.quaternion); _fxV.set(b.x - a.x, b.y - a.y, b.z - a.z); m.rotateZ(Math.atan2(_fxV.dot(_fxQ), _fxV.dot(_fxR))); m.scale.setScalar(r * (0.6 + t * 0.6)); m.material.opacity = op * (t > 0.8 ? (1 - t) * 5 : 1); }).then(() => fxDone(m)); }
+// a flat blade that skims along level with the ground from a to b
+function fxBlade(a, b, r, ms, col, o = {}) { const m = fxMesh('fan', col, o), op = m.userData.op; m.rotation.y = Math.atan2(-(b.z - a.z), b.x - a.x); return tween(ms, t => { m.position.set(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t)); m.scale.setScalar(r * (0.7 + t * 0.4)); m.material.opacity = op * (t > 0.75 ? (1 - t) * 4 : 1); }).then(() => fxDone(m)); }
+// flat arcs that swing round a point: a tail sweeping, or water turning in a whirlpool
+function fxSweep(c, r, ms, col, o = {}) { const n = o.n || 1, ms2 = []; for (let i = 0; i < n; i++) ms2.push(fxMesh('fan', col, o)); const op = ms2[0].userData.op, r1 = o.r1 ?? r, a0 = o.a0 || 0; return tween(ms, t => { ms2.forEach((m, i) => { fxPut(m, c); m.rotation.y = a0 + i / n * TAU + t * (o.turns ?? 0.9) * TAU; m.scale.setScalar(Math.max(0.01, lerp(r, r1, t))); m.material.opacity = op * Math.sin(Math.min(1, t * 1.02) * Math.PI) ** 0.5; }); }).then(() => ms2.forEach(fxDone)); }
+// a ring that flies from a to b face-on, widening: a roar or a pulse
+function fxRingFly(a, b, r0, r1, ms, col, o = {}) { const m = fxMesh('ring', col, o), op = m.userData.op; fxAim(m, b.x - a.x, b.y - a.y, b.z - a.z); return tween(ms, t => { m.position.set(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t)); m.scale.setScalar(lerp(r0, r1, t)); m.material.opacity = op * (t > 0.7 ? (1 - t) / 0.3 : 1); }).then(() => fxDone(m)); }
+// a four-pointed glint that faces the camera
+function fxStar(c, r, ms, col, o = {}) { const m = fxMesh('star', col, o), op = m.userData.op; fxPut(m, c); return tween(ms, t => { m.quaternion.copy(camera.quaternion); m.rotateZ(t * (o.turn ?? 1.6)); m.scale.setScalar(Math.max(0.01, r * Math.sin(t * Math.PI))); m.material.opacity = op; }).then(() => fxDone(m)); }
+// rays bursting out from a point in every direction
+function fxRays(c, n, len, ms, col, o = {}) { const ps = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, e = 0.15 + (i % 3) * 0.4; ps.push(fxBeam(c, { x: c.x + Math.cos(a) * Math.cos(e) * len, y: c.y + Math.sin(e) * len, z: c.z + Math.sin(a) * Math.cos(e) * len }, o.w || 0.05, ms, col, { grow: 0.4 })); } return Promise.all(ps); }
+// a ball of light that swells and is gone
+function fxBurst(c, r, ms, col, o = {}) { const m = fxMesh('orb', col, { op: 0.6, ...o }), op = m.userData.op; fxPut(m, c); return tween(ms, t => { m.scale.setScalar(r * (0.2 + (1 - (1 - t) ** 3) * 0.8)); m.material.opacity = op * (1 - t * t); }).then(() => fxDone(m)); }
+// half a sphere of light over a kin: a guard going up
+function fxDome(c, r, ms, col, o = {}) { const m = fxMesh('dome', col, { op: 0.2, ...o }), op = m.userData.op; fxPut(m, c); return tween(ms, t => { const k = r * (o.shrink ? 1.3 - t * 0.3 : 0.6 + Math.min(1, t * 3) * 0.4); m.scale.set(k, k * 0.8, k); m.material.opacity = op * Math.sin(Math.min(1, t * 1.02) * Math.PI); m.rotation.y = t * 2; }).then(() => fxDone(m)); }
+// rings that climb a kin from its feet (or sink onto it, with o.down)
+function fxRise(c, r, h, ms, col, o = {}) { const n = o.n || 3, ps = []; for (let i = 0; i < n; i++) { const m = fxMesh('ring', col, o), op = m.userData.op; ps.push(tween(ms, t => { const k = clamp(t * (1 + (n - 1) * 0.2) - i * 0.2, 0, 1); m.visible = k > 0 && k < 1; m.position.set(c.x, c.y + (o.down ? 1 - k : k) * h, c.z); m.scale.setScalar(r * (1 - k * 0.25)); m.material.opacity = op * Math.sin(k * Math.PI); }).then(() => fxDone(m))); } return Promise.all(ps); }
+// a turning funnel of wind, fire, water or petals
+function fxFunnel(c, r, h, ms, col, o = {}) { const m = fxMesh('funnel', col, { op: 0.35, ...o }), op = m.userData.op; fxPut(m, c); return tween(ms, t => { const k = Math.min(1, t * 3), out = t > 0.8 ? (1 - t) / 0.2 : 1; m.scale.set(r * k + 0.001, h * k + 0.001, r * k + 0.001); m.rotation.y = -t * (o.turns || 6) * TAU; m.material.opacity = op * out; if (o.dust && Math.random() < 0.7) { const a = Math.random() * TAU, y = Math.random(), rr = r * (0.3 + y * 0.7); puff(c.x + Math.cos(a) * rr, c.y + y * h, c.z + Math.sin(a) * rr, 1, o.dust); } }).then(() => fxDone(m)); }
+// a wall of water that rolls from a to b and breaks
+function fxWave(a, b, w, h, ms, col, o = {}) { const m = fxMesh('wave', col, { op: 0.75, flat: 1, ...o }), op = m.userData.op; m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); return tween(ms, t => { m.position.set(lerp(a.x, b.x, t), a.y - 0.05, lerp(a.z, b.z, t)); const up = Math.min(1, t * 3.3), dn = t > 0.85 ? (1 - t) / 0.15 : 1; m.scale.set(w, h * up * (0.3 + 0.7 * dn) + 0.001, h * 0.9 * (0.6 + 0.4 * up)); m.material.opacity = op * (0.4 + 0.6 * dn); if (Math.random() < 0.6) puff(m.position.x + (Math.random() - 0.5) * w, a.y + h * up, m.position.z + (Math.random() - 0.5) * w, 1, { col: '#ffffff', speed: 0.6, up: 1, life: 0.35, size: 0.2 }); }).then(() => fxDone(m)); }
+// something thrown from a to b: an arc of height `arc`, tumbling, or point-first with o.aim; o.wait holds it at a for that share of the time
+function fxLob(a, b, arc, ms, geo, size, col, o = {}) { const m = fxMesh(geo, col, o), w = o.wait || 0, sp = o.spin ?? 1; fxPut(m, a); fxSize(m, size); if (o.aim) fxAim(m, b.x - a.x, b.y - a.y + (arc ? arc * 3 : 0), b.z - a.z); return tween(ms, t => { const u = t < w ? 0 : (t - w) / (1 - w), e = o.ease ? u * u : u; m.position.set(lerp(a.x, b.x, e), lerp(a.y, b.y, e) + Math.sin(e * Math.PI) * arc + (o.wob ? Math.sin(e * TAU * 2) * o.wob * (1 - e) : 0), lerp(a.z, b.z, e)); if (o.aim) { if (arc) fxAim(m, b.x - a.x, b.y - a.y + Math.cos(e * Math.PI) * Math.PI * arc, b.z - a.z); } else if (sp) { m.rotation.x += 0.3 * sp; m.rotation.z += 0.2 * sp; } if (o.grow && w) { const k = Math.min(1, t / w); typeof size === 'number' ? m.scale.setScalar(size * k + 0.001) : m.scale.set(size[0] * k + 0.001, size[1] * k + 0.001, size[2] * k + 0.001); } if (o.trail && u > 0 && Math.random() < 0.75) puff(m.position.x, m.position.y, m.position.z, 1, o.trail); }).then(() => fxDone(m)); }
+// things falling out of the air onto the ground round c, one after another; o.from leans their fall, o.land runs where each comes down
+function fxFall(c, r, h, n, ms, geo, size, col, o = {}) { const ps = [], each = ms * (o.slow ? 0.7 : 0.4), fr = o.from || { x: 0, z: 0 }; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * r, p = { x: c.x + Math.cos(a) * d, y: c.y, z: c.z + Math.sin(a) * d }; ps.push(sleep(i / n * (ms - each)).then(() => fxLob({ x: p.x + fr.x, y: p.y + h, z: p.z + fr.z }, p, 0, each, geo, size, col, { ease: !o.slow, wob: o.slow ? 0.25 : 0, aim: geo === 'beam' || geo === 'shard', ...o })).then(() => { if (o.land) o.land(p); })); } return Promise.all(ps); }
+// a set of things circling a point while their ring tightens (or widens) and climbs
+function fxOrbit(c, r0, r1, h0, h1, n, ms, geo, size, col, o = {}) { const ms2 = []; for (let i = 0; i < n; i++) { const m = fxMesh(geo, col, o); fxSize(m, size); ms2.push(m); } return tween(ms, t => { ms2.forEach((m, i) => { const u = o.stagger ? clamp(t * 1.5 - i / n * 0.5, 0, 1) : t, a = i / n * TAU + u * (o.turns || 1) * TAU, rr = lerp(r0, r1, u); m.visible = u > 0 && u < 1; m.position.set(c.x + Math.cos(a) * rr, c.y + lerp(h0, h1, o.stagger ? (i * 0.37 % 1) * 0.6 + u * 0.4 : u), c.z + Math.sin(a) * rr); if (o.tumble) { m.rotation.x = a * 2 + i; m.rotation.y = a * 3; } }); }).then(() => ms2.forEach(fxDone)); }
+// small lights that drift from a to b on wandering paths, one after another: notes, spores, stolen strength
+function fxDrift(a, b, n, ms, geo, size, col, o = {}) { const ps = [], each = ms * 0.6; for (let i = 0; i < n; i++) { const m = fxMesh(geo, col, o), ph = i * 2.4, bill = geo === 'star'; m.visible = false; ps.push(sleep(i / n * (ms - each)).then(() => { m.visible = true; return tween(each, t => { const wv = Math.sin(t * Math.PI) * (o.wob ?? 0.4); m.position.set(lerp(a.x, b.x, t) + Math.sin(t * 7 + ph) * wv, lerp(a.y, b.y, t) + Math.cos(t * 9 + ph) * wv + Math.sin(t * Math.PI) * 0.5, lerp(a.z, b.z, t) + Math.cos(t * 6 + ph) * wv); if (bill) { m.quaternion.copy(camera.quaternion); m.rotateZ(t * 3 + ph); } m.scale.setScalar(Math.max(0.01, size * Math.sin(Math.min(1, t * 1.05) * Math.PI) ** 0.4)); }); }).then(() => fxDone(m))); } return Promise.all(ps); }
+// teeth: a ring of fangs above and a ring below that snap shut on c
+function fxJaws(c, r, gape, ms, col, o = {}) { const n = o.n || 7, ms2 = [], len = r * 0.6; for (let s = 0; s < 2; s++) for (let i = 0; i < n; i++) { const m = fxMesh('cone', col, o.glow ? { op: 0.7 } : { lit: 1, fade: 1 }); m.userData.a = (i + s * 0.5) / n * TAU; m.userData.s = s; m.scale.set(r * 0.17, len, r * 0.17); if (s) m.rotation.x = Math.PI; ms2.push(m); } return tween(ms, t => { const k = Math.min(1, t / 0.4), open = (gape + len) * (1 - k * k) + 0.02, fade = t > 0.7 ? (1 - t) / 0.3 : 1; for (const m of ms2) { const a = m.userData.a, s = m.userData.s; m.position.set(c.x + Math.cos(a) * r * 0.7, c.y + (s ? open : -open), c.z + Math.sin(a) * r * 0.7); m.material.opacity = (o.glow ? m.userData.op : 1) * fade; } }).then(() => ms2.forEach(fxDone)); }
+// spikes that burst up out of the ground under c (or in a ring round it, with o.ring), stand, and sink back
+function fxSpikes(c, r, n, h, ms, col, o = {}) { const ms2 = []; for (let i = 0; i < n; i++) { const m = fxMesh('cone', col, { lit: 1, ...o }), a = i / n * TAU + Math.random() * 0.5, d = o.ring ? r : i ? r * (0.35 + Math.random() * 0.65) : 0, lean = o.ring ? 0.35 : 0.25; m.position.set(c.x + Math.cos(a) * d, c.y - 0.05, c.z + Math.sin(a) * d); m.rotation.set(Math.sin(a) * lean * (o.ring ? 1 : Math.random()), Math.random() * TAU, -Math.cos(a) * lean * (o.ring ? 1 : Math.random())); m.rotation.order = 'YXZ'; m.userData.w = (0.16 + Math.random() * 0.12) * h * (o.thin || 1); m.userData.h = h * (o.ring || i ? 0.55 + Math.random() * 0.45 : 1.15); m.userData.d = i / n * 0.22; ms2.push(m); } return tween(ms, t => { for (const m of ms2) { const u = m.userData, k = clamp((t - u.d) / 0.16, 0, 1), dn = t > 0.78 ? (1 - t) / 0.22 : 1; m.scale.set(u.w, Math.max(0.001, u.h * (1 - (1 - k) ** 3) * dn), u.w); } }).then(() => ms2.forEach(fxDone)); }
+// a sigil on the ground: a ring with two turning triangles in it
+function fxSigil(c, r, ms, col, o = {}) { const ms2 = ['ring', 'tri', 'tri'].map(k => fxMesh(k, col, o)), op = ms2[0].userData.op; return tween(ms, t => { const rr = r * lerp(1, o.shrink ?? 1, t) * Math.min(1, t * 5), f = Math.sin(Math.min(1, t * 1.02) * Math.PI) ** 0.4; ms2.forEach((m, i) => { m.position.set(c.x, c.y + (o.lift ?? 0.07) + i * 0.01, c.z); m.scale.setScalar(Math.max(0.01, rr * (i ? 0.97 : 1))); m.rotation.y = i === 1 ? t * 3 : i === 2 ? Math.PI - t * 3 : 0; m.material.opacity = op * f; }); }).then(() => ms2.forEach(fxDone)); }
+// a vine that lashes out from a to b, cracks, and draws back
+function fxWhip(a, b, ms, col, o = {}) { const n = 9, segs = []; for (let i = 0; i < n; i++) segs.push(fxMesh('beam', col, { lit: 1 })); const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1, sx = -dz / d, sz = dx / d, P = (u, amp, sw) => ({ x: lerp(a.x, b.x, u) + sx * Math.sin(u * TAU) * sw, y: lerp(a.y, b.y, u) + Math.sin(u * Math.PI) * amp, z: lerp(a.z, b.z, u) + sz * Math.sin(u * TAU) * sw }); return tween(ms, t => { const ext = t < 0.5 ? t / 0.5 : t > 0.75 ? (1 - t) / 0.25 : 1, amp = lerp(1.8, -0.15, Math.min(1, t / 0.55)), sw = 0.5 * (1 - Math.min(1, t / 0.55)); segs.forEach((m, i) => { const u0 = i / n * ext, u1 = (i + 1) / n * ext, p0 = P(u0, amp, sw), p1 = P(u1, amp, sw), l = fxAim(m, p1.x - p0.x, p1.y - p0.y, p1.z - p0.z), w = 0.07 * (1 - i / n * 0.7); fxPut(m, p0); m.scale.set(w, l + 0.001, w); }); }).then(() => segs.forEach(fxDone)); }
+// the plain animation by kind and aspect: only used for a move that has no animation of its own in MOVE_FX
+async function fxPlain(mv, id, me, opp, ctx) {
   const tier = fxTier(mv), col = ASPECTS[mv.a].c, g = me.model.group, og = opp.model.group, U = fxAt(me, 0.6), T = fxAt(opp, 0.5), F = { x: opp.x, y: opp.y + 0.15, z: opp.z }, tx = opp.x - me.x, tz = opp.z - me.z, d = Math.hypot(tx, tz) || 1, R = Math.max(0.8, opp.model.r), H = opp.model.h;
   const p = (size, life = 0.4, extra = {}) => ({ col, speed: 0.5, life, size, spread: 0.1 + tier * 0.05, ...extra });
   if (mv.k === 'U') { await tween(380, t => { g.scale.setScalar(me.s0 * (1 + Math.sin(t * Math.PI) * 0.12)); if (Math.random() < 0.5) puff(me.x, me.y + me.model.h * 0.5, me.z, 1, { col, spread: me.model.r * 2, speed: 0.5, up: 1.5, life: 0.5, size: 0.2 }); }); await fxRing({ x: me.x, y: me.y + 0.2, z: me.z }, 0.3, me.model.r + 0.9, 220, p(0.18, 0.35, { up: 1 })); return; }
@@ -5585,6 +6099,159 @@ async function moveFx(mv, id, me, opp, ctx) {
   else if (st === 'orb') { await fxBolt(U, T, 420 - tier * 30, p(big + 0.1, 0.5, { spread: 0.06 }), -0.35, 2 + tier); if (tier >= 1) await fxRing(F, R + 1.6 + tier * 0.5, 0.2, 260, p(0.2, 0.4, { up: 0.6 })); if (tier === 3) { flash('#120a1e', 0.62, 520); await fxHelix(F, R, H + 2.5, 520, 2, p(0.4, 0.6, { up: 1.5 }), 3); } }
   else if (st === 'beam') { const sky = { x: T.x - tx / d * 1.5, y: T.y + 9, z: T.z - tz / d * 1.5 }; if (tier === 0) await fxBolt(U, T, 220, p(big), 0.2, 2); else { fxZap(sky, T, p(0.26 + tier * 0.1, 0.4, { spread: 0.03 }), 0.1); flash(col, 0.12 + tier * 0.07, 110); await sleep(160); await fxRing(F, 0.2, R + 0.8 + tier * 0.6, 240, p(0.2, 0.4, { up: 1.2 })); } if (tier === 3) { for (let k = 0; k < 3; k++) { fxZap({ x: sky.x + (k - 1) * 1.6, y: sky.y, z: sky.z }, T, p(0.5, 0.45, { spread: 0.04 }), 0.15); await sleep(90); } flash('#fff6d8', 0.5, 180); CAM.shake = 0.3; } }
   g.scale.setScalar(me.s0);
+}
+
+
+// ---------- one attack: who is striking whom, where things are, and the body moves an attack can call on ----------
+function fxCtx(mv, me, opp, ctx) {
+  const g = me.model.group, og = opp.model.group, tx = opp.x - me.x, tz = opp.z - me.z, d = Math.hypot(tx, tz) || 1, ux = tx / d, uz = tz / d, sx = -uz, sz = ux;
+  const H = Math.max(0.8, opp.model.h), h = Math.max(0.6, me.model.h), R = clamp(Math.min(opp.model.r, H * 0.9 + 0.35), 0.7, 4.5), r = clamp(Math.min(me.model.r, h * 0.9 + 0.35), 0.6, 4.5), gy = b => b.y - (b.model.fly >= 1 ? 1.2 : 0) + 0.04;
+  const F = { mv, me, opp, ctx, g, og, d, ux, uz, sx, sz, R, H, r, h, tier: fxTier(mv), col: ASPECTS[mv.a].c, moved: [],
+    U: fxAt(me, 0.6), T: fxAt(opp, 0.5), top: fxAt(opp, 1), G: { x: opp.x, y: gy(opp), z: opp.z }, S: { x: me.x, y: gy(me), z: me.z },
+    M: { x: me.x + ux * r * 0.8, y: me.y + h * 0.7, z: me.z + uz * r * 0.8 }, near: Math.max(0.4, d - (opp.model.r + me.model.r) * 0.72) };
+  g.rotation.order = 'YXZ'; og.rotation.order = 'YXZ'; F.lean = [g.rotation.x, g.rotation.z, og.rotation.x, og.rotation.z];
+  // a point set off from another: forward along the line of the fight, to the side, and up
+  F.pt = (b, f = 0, s = 0, u = 0) => ({ x: b.x + ux * f + sx * s, y: b.y + u, z: b.z + uz * f + sz * s });
+  F.P = (col, size = 0.2, life = 0.4, extra = {}) => ({ col, speed: 0.5, life, size, spread: 0.12, ...extra });
+  F.dustP = { col: '#c9b79a', speed: 0.6, up: 0.6, life: 0.5, size: 0.26, spread: 0.2 };
+  F.hit = (n = 8, col) => puff(F.T.x, F.T.y, F.T.z, n, { col: col || F.col, speed: 3, life: 0.45, size: 0.24 });
+  F.dust = (c, n = 8) => puff(c.x, c.y + 0.2, c.z, n, { col: '#c9b79a', speed: 1.6, up: 1, life: 0.6, size: 0.3, spread: 0.6 });
+  F.splash = (c, n = 10) => puff(c.x, c.y, c.z, n, { col: '#dff4ff', speed: 2.2, up: 2.6, grav: 9, life: 0.6, size: 0.18, spread: 0.3 });
+  F.sparks = (c, n, col, up = 2) => puff(c.x, c.y, c.z, n, { col, speed: 1, up, life: 0.6, size: 0.16, spread: r });
+  // the striker goes to a spot `f` forward and `s` to the side of where it stands; o: hop, up, ease, turns, flip, face, trail
+  F.go = (f, s, ms, o = {}) => { const x0 = g.position.x, y0 = g.position.y, z0 = g.position.z, x1 = me.x + ux * f + sx * s, z1 = me.z + uz * f + sz * s, y1 = me.y + (o.up || 0);
+    return tween(ms, t => { const e = o.ease === 'in' ? t * t : o.ease === 'out' ? 1 - (1 - t) * (1 - t) : t; g.position.set(lerp(x0, x1, e), lerp(y0, y1, e) + Math.sin(t * Math.PI) * (o.hop || 0), lerp(z0, z1, e)); if (o.face) g.rotation.y = Math.atan2(opp.x - g.position.x, opp.z - g.position.z); if (o.turns) g.rotation.y = me.yaw + e * o.turns * TAU; if (o.flip) g.rotation.x = e * o.flip * TAU; me.model.anim(0.03, { speed: 2 }); if (o.trail && Math.random() < 0.8) puff(g.position.x, g.position.y + h * 0.4, g.position.z, 1, o.trail); }); };
+  F.home = (ms = 240) => { const x0 = g.position.x, y0 = g.position.y, z0 = g.position.z; ctx.back = tween(ms, t => { g.position.set(lerp(x0, me.x, t), lerp(y0, me.y, t), lerp(z0, me.z, t)); if (t >= 1) g.rotation.set(F.lean[0], me.yaw, F.lean[1]); }); return ctx.back; };
+  // the one struck is thrown `f` back, `s` aside and `up`, and comes back; o: hold (stay up), wave (rock to and fro), turns, shiver, squash
+  F.foe = (f, s, up, ms, o = {}) => { const p = tween(ms, t => { const k = o.wave ? Math.sin(t * o.wave * TAU) * (1 - t) : o.hold ? Math.min(1, t * 3) * (t > 0.8 ? (1 - t) / 0.2 : 1) : Math.sin(t * Math.PI), sh = o.shiver ? Math.sin(t * 60) * o.shiver * (1 - t) : 0;
+      og.position.set(opp.x + (ux * f + sx * s) * k + sx * sh, opp.y + up * k, opp.z + (uz * f + sz * s) * k + sz * sh); if (o.turns) og.rotation.y = opp.yaw + t * o.turns * TAU; if (o.squash) og.scale.set(opp.s0 * (1 + o.squash * 0.4 * Math.sin(t * Math.PI)), opp.s0 * (1 - o.squash * Math.sin(t * Math.PI)), opp.s0 * (1 + o.squash * 0.4 * Math.sin(t * Math.PI))); })
+      .then(() => { og.position.set(opp.x, opp.y, opp.z); og.rotation.y = opp.yaw; og.scale.setScalar(opp.s0); }); F.moved.push(p); return p; };
+  F.rear = ms => tween(ms, t => { g.rotation.x = -0.32 * Math.sin(t * Math.PI); });
+  F.loom = (ms, k = 1.2) => tween(ms, t => { g.scale.setScalar(me.s0 * (1 + (k - 1) * Math.sin(t * Math.PI))); });
+  F.crouch = ms => tween(ms, t => { const q = Math.sin(t * Math.PI / 2); g.scale.set(me.s0 * (1 + q * 0.08), me.s0 * (1 - q * 0.25), me.s0 * (1 + q * 0.08)); }).then(() => g.scale.setScalar(me.s0));
+  // a glow that clings to the striker while it moves
+  F.aura = (col, ms, k = 1.15) => { const m = fxMesh('orb', col, { op: 0.28 }); return tween(ms, t => { m.position.set(g.position.x, g.position.y + h * 0.5, g.position.z); m.scale.setScalar(Math.max(0.5, h * 0.62) * k * (0.9 + Math.sin(t * 40) * 0.08)); m.material.opacity = 0.28 * Math.sin(Math.min(1, t * 1.02) * Math.PI) ** 0.3; }).then(() => fxDone(m)); };
+  // the great moves gather themselves first
+  F.gather = async col => { const c = col || F.col; Bus.emit('sfx', 'channel'); fxShock(F.S, r + 3.2, 0.3, 500, c, { op: 0.7 }); await tween(520, t => { g.scale.setScalar(me.s0 * (1 + t * 0.12)); const a = Math.random() * TAU, rr = (1 - t) * 3 + 0.4; puff(F.U.x + Math.cos(a) * rr, F.U.y + (Math.random() - 0.5) * 1.6, F.U.z + Math.sin(a) * rr, 2, { col: c, speed: 0.2, life: 0.3, size: 0.2 }); }); flash(c, 0.2, 140); g.scale.setScalar(me.s0); };
+  return F;
+}
+
+const IVORY = '#fff1dc', ROCK = '#8d8372', ROCK2 = '#a59a86', ROCK3 = '#6f675a', ICE = '#bfe6f7';
+const MOVE_FX = {
+  // ----- Fang: teeth, claws and weight -----
+  nip: async F => { await F.go(F.near, 0, 130); await fxJaws(F.T, F.R * 0.55, F.H * 0.2, 240, IVORY, { n: 5 }); F.home(180); },
+  ram: async F => { await F.go(-0.6, 0, 170, { ease: 'out' }); await F.go(F.near + 0.3, 0, 190, { ease: 'in', trail: F.dustP }); fxShock(F.T, 0.2, F.R + 1.2, 300, IVORY, { lift: 0 }); CAM.shake = 0.14; F.dust(F.G, 10); F.foe(0.7, 0, 0, 260); F.home(300); },
+  pounce: async F => { await F.crouch(150); Bus.emit('sfx', 'jump'); await F.go(F.near, 0, 340, { hop: 1.2 + F.H * 0.4 }); F.dust(F.G, 12); fxShock(F.G, 0.3, F.R + 1, 320, '#e8dcc4'); fxClaws(F.T, F.R * 0.8, 2, -0.9, 220, IVORY); CAM.shake = 0.12; F.foe(0, 0, 0, 220, { squash: 0.15 }); F.home(280); },
+  rake: async F => { await F.go(F.near, 0, 160); await fxClaws(F.T, F.R, 3, -0.8, 260, IVORY); F.home(); },
+  maul: async F => { await F.go(F.near, 0, 150); await fxClaws(F.T, F.R * 1.1, 3, -0.8, 200, IVORY); await fxClaws(F.T, F.R * 1.1, 3, Math.PI + 0.8, 200, F.col); CAM.shake = 0.18; F.foe(0.3, 0, 0, 240, { shiver: 0.08 }); await fxJaws(F.T, F.R * 0.9, F.H * 0.5, 340, IVORY); F.hit(12, IVORY); F.home(); },
+  thrash: async F => { await F.gather(IVORY); const ring = (F.R + F.r) * 0.75 + 0.2; for (let k = 0; k < 4; k++) { const a = k * 1.9 + 0.5; await F.go(F.d - Math.cos(a) * ring, Math.sin(a) * ring, 150, { face: 1, hop: 0.4 }); fxClaws(F.T, F.R * 1.15, 3, k * 1.3 - 0.8, 190, k % 2 ? F.col : IVORY); F.hit(6, IVORY); F.foe(0, 0, 0, 140, { shiver: 0.1 }); await sleep(80); } fxShock(F.G, 0.4, F.R + 2.6, 420, IVORY); CAM.shake = 0.3; flash(IVORY, 0.22, 150); F.home(320); },
+  rally: async F => { Bus.emit('sfx', 'cry', F.me.c.sp); F.rear(460); fxRise(F.S, F.r + 0.5, F.h + 0.6, 640, '#ffd98a'); F.sparks(F.U, 14, IVORY, 2.4); await sleep(600); },
+  brace: async F => { fxDome(F.S, F.r * 0.9 + 0.4, 640, '#e8dcc4', { op: 0.3 }); await tween(440, t => { const k = Math.sin(t * Math.PI); F.g.scale.set(F.me.s0 * (1 + k * 0.1), F.me.s0 * (1 - k * 0.14), F.me.s0 * (1 + k * 0.1)); }); fxShock(F.S, 0.3, F.r + 1, 260, '#e8dcc4'); await sleep(160); },
+  unnerve: async F => { F.loom(560, 1.3); await sleep(200); await fxRingFly(F.M, F.T, 0.3, F.R + 0.5, 340, '#2c2020', { dark: 1, op: 0.75 }); await F.foe(-0.2, 0, 0, 380, { shiver: 0.14 }); },
+  secondwind: async F => { Bus.emit('sfx', 'heal'); fxRise(F.S, F.r + 0.4, F.h + 0.5, 700, '#c8f0c0', { n: 4 }); await fxOrbit(F.S, F.r + 0.9, F.r * 0.4, 0, F.h + 0.6, 6, 700, 'orb', 0.07, '#e8ffe0', { turns: 1.5 }); },
+  // ----- Ember: flame -----
+  cinder: async F => { await fxLob(F.M, F.T, 0.9, 300, 'orb', 0.16, '#ffb347', { trail: F.P('#ff7a2c', 0.16, 0.3) }); fxBurst(F.T, 0.6, 220, '#ffb347'); F.hit(6, '#ff7a2c'); },
+  flarekick: async F => { Bus.emit('sfx', 'jump'); await F.go(F.near * 0.9, 0, 360, { hop: 1.4 + F.H * 0.5, flip: 1, trail: F.P('#ffb347', 0.2, 0.35) }); fxSlashArc(F.T, F.R * 1.5, -Math.PI / 2, 260, '#ff7a2c', { sweep: 2.2 }); fxBurst(F.T, F.R * 0.9, 260, '#ffb347'); F.hit(10, '#ff7a2c'); CAM.shake = 0.14; F.home(300); },
+  kiln: async F => { Bus.emit('sfx', 'channel'); F.rear(320); await sleep(170); fxPool(F.G, F.R + 0.8, 900, '#d8401c', { op: 0.5 }); await fxJet(F.M, F.T, F.R * 0.9, 760, '#ff7a2c', { core: '#ffd98a', sparks: F.P('#ffb347', 0.2, 0.4, { speed: 1.2, up: 1 }) }); },
+  blazecharge: async F => { F.aura('#ff7a2c', 780); await F.go(-0.7, 0, 220, { ease: 'out' }); for (let i = 1; i <= 4; i++) fxPool(F.pt(F.S, F.near * i / 4), 0.5, 700 + i * 60, '#ff7a2c', { op: 0.6 }); await F.go(F.near + 0.5, 0, 230, { ease: 'in', trail: F.P('#ffb347', 0.26, 0.4, { up: 1.2 }) }); fxBurst(F.T, F.R * 1.5, 320, '#ffb347'); fxShock(F.G, 0.3, F.R + 2, 380, '#ff7a2c'); F.hit(16, '#ffd98a'); CAM.shake = 0.24; F.foe(0.8, 0, 0, 300); F.home(320); },
+  pyre: async F => { await F.gather('#ff7a2c'); F.rear(280); Bus.emit('sfx', 'throw'); await fxLob(F.M, F.G, 3.2 + F.d * 0.25, 520, 'orb', 0.42, '#ffb347', { trail: F.P('#ff7a2c', 0.3, 0.45) }); flash('#ff7a2c', 0.3, 200); CAM.shake = 0.4; fxShock(F.G, 0.4, F.R + 3.2, 520, '#ffb347'); fxShock(F.G, 0.2, F.R + 2, 700, '#ff7a2c'); fxBurst(F.T, F.R * 1.8, 420, '#ffd98a'); F.foe(0, 0, 0.5, 620, { hold: 1 }); await fxPillar(F.G, F.R, F.H + 4.5, 760, '#ff7a2c', { core: '#ffd98a', sparks: F.P('#ffb347', 0.3, 0.6, { up: 3, speed: 1.5 }) }); },
+  stoke: async F => { F.loom(540, 1.12); fxRise(F.S, F.r + 0.5, F.h + 0.8, 640, '#ff7a2c', { n: 4 }); fxPool(F.S, F.r + 0.8, 700, '#d8401c', { op: 0.5 }); await tween(580, () => { if (Math.random() < 0.7) { const a = Math.random() * TAU; puff(F.me.x + Math.cos(a) * F.r, F.S.y + 0.1, F.me.z + Math.sin(a) * F.r, 1, { col: '#ffb347', speed: 0.3, up: 2.6, life: 0.5, size: 0.24 }); } }); },
+  sootveil: async F => { fxDome(F.S, F.r + 0.6, 780, '#2a2622', { dark: 1, op: 0.55 }); await tween(640, t => { for (let k = 0; k < 2; k++) { const a = t * 9 + k * Math.PI, rr = F.r + 0.4; puff(F.me.x + Math.cos(a) * rr, F.S.y + t * (F.h + 0.4), F.me.z + Math.sin(a) * rr, 1, { col: '#3a3632', speed: 0.3, life: 0.7, size: 0.4, alpha: 0.8 }); } }); },
+  // ----- Dawn: light -----
+  lullaby: async F => { Bus.emit('sfx', 'heal'); fxDrift(F.M, F.top, 5, 900, 'star', 0.16, '#fff2b8', { wob: 0.5 }); await sleep(520); await F.foe(0, 0.18, 0, 620, { wave: 2 }); },
+  glint: async F => { fxBeam(F.M, F.T, 0.05, 200, '#fff2b8', { grow: 0.3 }); await sleep(120); flash('#fff2b8', 0.14, 90); await fxStar(F.T, F.R * 1.1, 300, '#fff2b8'); },
+  daybreak: async F => { await F.go(F.near, 0, 170); fxSlashArc(F.T, F.R * 1.5, Math.PI / 2, 300, '#ffe07a', { sweep: 2.4 }); await F.go(F.near, 0, 220, { hop: 0.9 }); fxRays(F.T, 7, F.R * 1.8, 320, '#fff2b8'); F.hit(10, '#fff2b8'); F.foe(0, 0, 0.5, 260); F.home(280); },
+  auroraveil: async F => { Bus.emit('sfx', 'channel'); const cols = ['#9af0c8', '#a8d8ff', '#f4d98a', '#f2a8d8', '#b8a8ff'], ms = cols.map(c => fxMesh('beam', c, { op: 0.5 })), gap = F.R * 0.45 + 0.3; await tween(1000, t => { ms.forEach((m, i) => { const s = (i - 2) * gap + Math.sin(t * TAU + i * 1.3) * gap * 0.6, p = F.pt(F.G, Math.cos(t * TAU + i) * 0.3, s); fxPut(m, p); m.scale.set(0.2 + 0.08 * Math.sin(t * 20 + i), (F.H + 2.6 + (i % 2) * 0.8) * Math.min(1, t * 3), 0.2); m.material.opacity = 0.5 * Math.sin(Math.min(1, t * 1.02) * Math.PI) ** 0.5; }); }); ms.forEach(fxDone); F.hit(8, '#f2a8d8'); },
+  sunlance: async F => { Bus.emit('sfx', 'channel'); const a = F.pt(F.U, -0.2, 0, F.h * 0.6 + 0.6); fxStar(a, 0.7, 380, '#fff2b8'); await sleep(260); await fxLob(a, F.T, 0, 200, 'shard', [0.22, 1.5, 0.22], '#ffe07a', { aim: 1, ease: 1 }); fxBeam(a, F.T, 0.09, 260, '#fff2b8', { grow: 0.01 }); flash('#fff2b8', 0.2, 110); fxShock(F.T, 0.2, F.R + 1.4, 320, '#ffe07a', { lift: 0 }); fxBurst(F.T, F.R, 260, '#fff2b8'); F.hit(12, '#fff2b8'); CAM.shake = 0.16; await sleep(120); },
+  zenith: async F => { await F.gather('#ffe07a'); const sky = F.pt(F.G, 0, 0, 16); fxPool(F.G, F.R + 2.4, 1500, '#ffe07a', { op: 0.5 }); fxShock(F.G, F.R + 3, 0.5, 520, '#fff2b8'); await sleep(420); flash('#fff6d8', 0.5, 240); CAM.shake = 0.42; fxBeam(sky, F.G, F.R * 1.3, 1000, '#ffe07a', { grow: 0.12, op: 0.55 }); fxBeam(sky, F.G, F.R * 0.6, 1000, '#ffffff', { grow: 0.12 }); F.foe(0, 0, 0, 800, { shiver: 0.12 }); for (let k = 0; k < 3; k++) { fxShock(F.G, 0.4, F.R + 2.5 + k, 460, '#fff2b8'); await sleep(230); } fxRays(F.T, 10, F.R * 2.6, 420, '#fff2b8'); await sleep(280); },
+  halo: async F => { Bus.emit('sfx', 'heal'); fxRise(F.pt(F.S, 0, 0, F.h + 0.15), F.r * 0.6 + 0.25, 1.5, 640, '#fff2b8', { n: 1, down: 1, op: 1 }); await sleep(420); fxBurst(F.U, F.h * 0.5 + 0.3, 420, '#fff2b8', { op: 0.25 }); F.sparks(F.U, 10, '#fff2b8', 1.4); await sleep(320); },
+  chorus: async F => { Bus.emit('sfx', 'cry', F.me.c.sp); F.rear(560); for (let k = 0; k < 3; k++) { fxShock(F.U, 0.3, F.r + 1.2 + k * 0.5, 520, k % 2 ? '#fff2b8' : '#ffd0e8', { lift: 0, op: 0.45 }); fxDrift(F.U, F.pt(F.U, 0, (k - 1) * 1.6, 2.4), 2, 620, 'star', 0.13, '#fff2b8', { wob: 0.3 }); await sleep(170); } await sleep(300); },
+  // ----- Stone: rock -----
+  takeshape: async F => { fxDome(F.S, F.r * 0.9 + 0.4, 700, '#c8c0b0', { op: 0.3, shrink: 1 }); fxOrbit(F.S, F.r + 1.2, 0.2, 0.2, F.h * 0.6, 8, 640, 'orb', 0.09, '#e8e0d0', { turns: 2 }); await tween(600, t => { F.g.scale.set(F.me.s0 * (1 + Math.sin(t * 40) * 0.05), F.me.s0 * (1 - Math.sin(t * 34) * 0.05), F.me.s0); }); },
+  pebbletoss: async F => { await F.go(0.3, 0, 140, { hop: 0.4 }); Bus.emit('sfx', 'throw'); await fxLob(F.M, F.T, 1.2 + F.d * 0.12, 340, 'rock', 0.17, ROCK, { lit: 1 }); F.dust(F.T, 6); F.home(160); },
+  gritspray: async F => { Bus.emit('sfx', 'throw'); const ps = []; for (let i = 0; i < 7; i++) ps.push(sleep(i * 22).then(() => fxLob(F.M, F.pt(F.T, 0, (i - 3) * 0.32 * F.R, (i % 3 - 1) * 0.3), 0.25, 230, 'rock', 0.06 + (i % 2) * 0.03, i % 2 ? ROCK2 : ROCK3, { lit: 1 }))); await Promise.all(ps); F.dust(F.T, 10); },
+  screeslide: async F => { await F.go(0.4, 0, 150, { hop: 0.5 }); Bus.emit('sfx', 'land'); CAM.shake = 0.1; const ps = []; for (let i = 0; i < 6; i++) { const s = (i - 2.5) * 0.4; ps.push(sleep(i * 45).then(() => fxLob(F.pt(F.S, F.r + 0.2, s, 0.15), F.pt(F.G, 0, s * 0.6, 0.15), 0.25, 380, 'rock', 0.2 + (i % 3) * 0.08, i % 2 ? ROCK : ROCK2, { lit: 1, trail: F.dustP }))); } await Promise.all(ps); F.dust(F.G, 14); fxShock(F.G, 0.3, F.R + 1.2, 300, '#c9b79a'); F.foe(0.4, 0, 0, 240); F.home(200); },
+  shardvolley: async F => { Bus.emit('sfx', 'channel'); const five = [0, 1, 2, 3, 4], hov = i => F.pt(F.U, -0.3, (i - 2) * (0.5 + F.r * 0.3), F.h * 0.5 + 0.7 - Math.abs(i - 2) * 0.2), sz = [0.3, 0.55, 0.3]; await Promise.all(five.map(i => fxLob(F.pt(F.S, 0, (i - 2) * 0.5), hov(i), 0, 280, 'shard', sz, ROCK, { lit: 1, spin: 0 }))); await Promise.all(five.map(i => { const w = i * 90, ms = 190 + w; return fxLob(hov(i), F.pt(F.T, 0, (i - 2) * 0.15, (i % 2) * 0.2), 0, ms, 'shard', sz, ROCK, { lit: 1, aim: 1, wait: w / ms }).then(() => { F.dust(F.T, 3); }); })); CAM.shake = 0.14; },
+  faultline: async F => { await F.go(0.2, 0, 260, { hop: 1.1 }); Bus.emit('sfx', 'land'); CAM.shake = 0.22; fxShock(F.S, 0.3, F.r + 1.4, 300, '#c9b79a'); const n = Math.max(3, Math.round(F.d / 1.1)); for (let i = 1; i < n; i++) { const p = F.pt(F.S, F.d * i / n, (i % 2 - 0.5) * 0.3); fxSpikes(p, 0.25, 2, 0.5 + i / n * 0.6, 520, i % 2 ? ROCK : ROCK3); F.dust(p, 2); await sleep(55); } CAM.shake = 0.3; F.foe(0, 0, 0.5, 420, { hold: 1 }); await fxSpikes(F.G, F.R * 0.9, 7, F.H * 0.8 + 0.8, 720, ROCK); F.home(200); },
+  monolith: async F => { await F.gather('#c9b79a'); const m = fxMesh('slab', ROCK, { lit: 1 }), w = F.R * 1.5 + 0.5, hh = F.H * 1.2 + 1.6, y0 = F.G.y + F.H + 9; fxPool(F.G, w * 0.9, 900, '#1a1612', { dark: 1, op: 0.45 }); m.rotation.y = 0.5; await tween(420, t => { m.position.set(F.G.x, y0 - t * 0.6, F.G.z); m.scale.set(w * Math.min(1, t * 2.5) + 0.001, hh, w * Math.min(1, t * 2.5) + 0.001); }); await tween(240, t => { m.position.y = lerp(y0 - 0.6, F.G.y, t * t); }); Bus.emit('sfx', 'land'); CAM.shake = 0.6; flash('#e8dcc4', 0.3, 160); fxShock(F.G, 0.5, w + 3.5, 520, '#e8dcc4'); fxShock(F.G, 0.3, w + 2, 700, '#c9b79a'); F.dust(F.G, 30); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; fxLob(F.pt(F.G, 0, 0, 0.3), { x: F.G.x + Math.cos(a) * (w + 2.5), y: F.G.y, z: F.G.z + Math.sin(a) * (w + 2.5) }, 1.6, 480, 'rock', 0.16 + (i % 3) * 0.06, ROCK2, { lit: 1 }); } F.foe(0, 0, 0, 500, { squash: 0.5 }); await sleep(520); await tween(360, t => { m.position.y = F.G.y - t * hh; }); fxDone(m); },
+  stonehide: async F => { await fxOrbit(F.S, F.r + 1.6, F.r * 0.7, 0.3, F.h * 0.55, 7, 620, 'rock', 0.14, ROCK, { lit: 1, turns: 1.2 }); Bus.emit('sfx', 'land'); fxDome(F.S, F.r * 0.9 + 0.3, 420, '#c9b79a', { op: 0.3 }); F.dust(F.U, 8); await F.loom(280, 1.08); },
+  // ----- Wyrm: the old dragons' strength -----
+  wyrmclaw: async F => { await F.go(F.near, 0, 160, { hop: 0.5 }); await fxClaws(F.pt(F.T, 0, 0, F.H * 0.15), F.R * 1.3, 3, -Math.PI / 2 + 0.25, 280, '#9a7cff', { sweep: 0.5 }); F.hit(8, '#c9b8ff'); F.home(); },
+  tailsweep: async F => { await F.go(F.near, 0, 170); const sp = F.go(F.near, 0, 320, { turns: 1 }); fxSweep(F.pt(F.T, -F.R * 0.3, 0, -F.H * 0.2), F.R * 1.5 + F.r * 0.5, 320, '#9a7cff', { op: 1 }); F.dust(F.G, 10); await sp; F.foe(0, 0.8, 0, 280); CAM.shake = 0.14; F.home(260); },
+  wyrmbreath: async F => { Bus.emit('sfx', 'channel'); F.rear(340); await sleep(180); fxShock(F.T, 0.2, F.R + 1.3, 700, '#c9b8ff', { lift: 0 }); await fxJet(F.M, F.T, F.R, 820, '#7d63d6', { core: '#e0d4ff', sparks: F.P('#c9b8ff', 0.2, 0.45, { speed: 1.4, up: 0.6 }) }); },
+  wyrmrush: async F => { F.aura('#9a7cff', 900); await F.go(-0.4, 0, 300, { up: 1.5 + F.H * 0.3, ease: 'out' }); const a = { x: F.g.position.x, y: F.g.position.y + F.h * 0.5, z: F.g.position.z }; fxBeam(a, F.T, 0.3, 420, '#9a7cff', { grow: 0.35 }); fxBeam(a, F.T, 0.12, 420, '#ffffff', { grow: 0.35 }); await F.go(F.near + 0.4, 0, 170, { ease: 'in' }); flash('#9a7cff', 0.22, 140); fxShock(F.G, 0.4, F.R + 2.4, 420, '#c9b8ff'); fxBurst(F.T, F.R * 1.4, 300, '#c9b8ff'); F.hit(16, '#c9b8ff'); CAM.shake = 0.3; F.foe(0.9, 0, 0, 300); F.home(340); },
+  oldfury: async F => { await F.gather('#9a7cff'); fxSigil(F.G, F.R + 1.8, 1900, '#9a7cff'); await sleep(420); for (let k = 0; k < 3; k++) { const a = k * 2.1; fxPillar({ x: F.G.x + Math.cos(a) * F.R * 0.8, y: F.G.y, z: F.G.z + Math.sin(a) * F.R * 0.8 }, 0.45, F.H + 3, 520, '#9a7cff', { core: '#e0d4ff' }); CAM.shake = 0.2; F.foe(0, 0, 0, 200, { shiver: 0.1 }); await sleep(210); } flash('#7d63d6', 0.35, 220); CAM.shake = 0.45; fxBurst(F.T, F.R * 2, 460, '#c9b8ff'); fxShock(F.G, 0.5, F.R + 3.4, 520, '#c9b8ff'); await fxPillar(F.G, F.R * 0.9, F.H + 6, 700, '#7d63d6', { core: '#ffffff' }); },
+  elderroar: async F => { Bus.emit('sfx', 'cry', F.me.c.sp); F.rear(640); F.loom(640, 1.15); for (let k = 0; k < 3; k++) { fxRingFly(F.M, F.T, 0.3, F.R + 0.8 + k * 0.3, 420, k % 2 ? '#c9b8ff' : '#9a7cff'); await sleep(130); } CAM.shake = 0.2; await F.foe(0.3, 0, 0, 380, { shiver: 0.12 }); },
+  scalemail: async F => { await fxOrbit(F.S, F.r + 1.3, F.r * 0.75, 0.2, F.h * 0.6, 9, 600, 'shard', [0.4, 0.22, 0.4], '#9a7cff', { turns: 1.5, tumble: 1 }); fxDome(F.S, F.r * 0.9 + 0.3, 460, '#c9b8ff', { op: 0.3 }); await F.loom(300, 1.07); },
+  // ----- Tide: water -----
+  spray: async F => { Bus.emit('sfx', 'splash'); await fxBeam(F.M, F.T, 0.09, 300, '#8fd8ff', { grow: 0.4 }); F.splash(F.T, 9); },
+  tailslap: async F => { await F.go(F.near, 0, 160); const sp = F.go(F.near, 0, 280, { turns: 1, hop: 0.6 }); await sleep(140); fxSlashArc(F.T, F.R * 1.3, 0.3, 240, '#8fd8ff', { sweep: 1.8 }); Bus.emit('sfx', 'splash'); F.splash(F.T, 10); fxShock(F.G, 0.3, F.R + 1.1, 320, '#8fd8ff'); await sp; F.foe(0, 0.6, 0, 240); F.home(240); },
+  undertow: async F => { Bus.emit('sfx', 'channel'); fxPool(F.G, F.R + 1.6, 1100, '#2f8fd0', { op: 0.55 }); fxSweep(F.pt(F.G, 0, 0, 0.05), F.R + 1.8, 950, '#8fd8ff', { n: 3, r1: 0.4, turns: 2.5 }); await sleep(200); await F.foe(-0.5, 0, -0.45, 780, { hold: 1, turns: 1 }); F.splash(F.T, 10); },
+  breaker: async F => { Bus.emit('sfx', 'splash'); const w = fxWave(F.pt(F.S, -0.6), F.pt(F.G, 0.2), F.R * 1.4 + F.r + 1, F.h * 0.5 + 0.8, 540, '#4fb4ea'); await F.go(F.near, 0, 540, { hop: F.h * 0.4 + 0.7, ease: 'in' }); await w; Bus.emit('sfx', 'splash'); F.splash(F.T, 22); fxShock(F.G, 0.4, F.R + 2.2, 420, '#8fd8ff'); CAM.shake = 0.22; F.foe(0.7, 0, 0, 300); F.home(300); },
+  deluge: async F => { await F.gather('#3fa8e0'); Bus.emit('sfx', 'splash'); fxPool(F.G, F.R + 2.6, 1800, '#2f8fd0', { op: 0.5 }); fxFall(F.G, F.R + 2.2, F.H + 8, 22, 900, 'beam', [0.03, 0.9, 0.03], '#8fd8ff', { land: c => F.splash(c, 1) }); await sleep(640); CAM.shake = 0.4; flash('#8fd8ff', 0.25, 200); F.foe(0, 0, 1.1, 720, { hold: 1 }); fxShock(F.G, 0.5, F.R + 3.4, 520, '#dff4ff'); await fxPillar(F.G, F.R * 1.1, F.H + 5, 800, '#3fa8e0', { core: '#dff4ff', sparks: F.P('#dff4ff', 0.24, 0.6, { up: 2.5, speed: 1.6 }) }); F.splash(F.T, 24); },
+  tidalmend: async F => { Bus.emit('sfx', 'heal'); fxPool(F.S, F.r + 0.9, 800, '#3fa8e0', { op: 0.45 }); fxRise(F.S, F.r + 0.5, F.h + 0.5, 700, '#8fd8ff', { n: 4 }); await fxOrbit(F.S, F.r + 0.7, F.r + 0.2, 0, F.h + 0.8, 6, 700, 'orb', 0.08, '#dff4ff', { turns: 1 }); },
+  drench: async F => { Bus.emit('sfx', 'throw'); await fxLob(F.M, F.top, 2 + F.d * 0.15, 460, 'orb', 0.34, '#3fa8e0', { op: 0.7 }); Bus.emit('sfx', 'splash'); fxBurst(F.top, F.R * 1.2, 260, '#8fd8ff'); F.splash(F.top, 18); fxPool(F.G, F.R + 1, 700, '#2f8fd0', { op: 0.45 }); await F.foe(0, 0, 0, 320, { shiver: 0.08 }); },
+  // ----- Bloom: growing things -----
+  thornjab: async F => { await F.go(F.near * 0.8, 0, 130); await fxLob(F.pt(F.M, F.near * 0.8), F.T, 0, 110, 'shard', [0.22, 0.9, 0.22], '#3f7a34', { lit: 1, aim: 1 }); F.hit(5, '#b8e08a'); F.home(170); },
+  pollenpuff: async F => { await fxLob(F.M, F.T, 0.5, 620, 'orb', 0.3, '#f0dc6a', { op: 0.6, wob: 0.35, trail: F.P('#f0dc6a', 0.14, 0.5, { speed: 0.3 }) }); fxBurst(F.T, F.R * 1.4, 420, '#f0dc6a', { op: 0.45 }); puff(F.T.x, F.T.y, F.T.z, 22, { col: '#f0dc6a', speed: 1.2, life: 0.9, size: 0.22, spread: F.R }); await sleep(160); },
+  briarlash: async F => { await F.go(F.near * 0.35, 0, 140); const w = fxWhip(F.pt(F.M, F.near * 0.35), F.T, 460, '#3f7a34'); await sleep(250); fxSlashArc(F.T, F.R * 1.2, 0.5, 220, '#b8e08a', { sweep: 1.2 }); F.hit(8, '#b8e08a'); F.foe(0, 0.4, 0, 220); await w; F.home(220); },
+  sapdraw: async F => { Bus.emit('sfx', 'channel'); fxPool(F.G, F.R + 0.6, 800, '#3f7a34', { op: 0.4 }); F.foe(0, 0, 0, 700, { squash: 0.1 }); await fxDrift(F.T, F.U, 7, 780, 'orb', 0.1, '#b8e08a', { wob: 0.5 }); Bus.emit('sfx', 'heal'); await fxRise(F.S, F.r + 0.4, F.h + 0.4, 420, '#b8e08a', { n: 2 }); },
+  petalstorm: async F => { Bus.emit('sfx', 'channel'); fxFunnel(F.G, F.R + 1.4, F.H + 2.6, 1200, '#f2a0c0', { op: 0.22, turns: 4 }); F.foe(0, 0, 0.3, 1000, { hold: 1, turns: 1 }); await fxOrbit(F.G, F.R + 1.5, F.R + 0.3, 0.2, F.H + 2.2, 16, 1150, 'leaf', 0.2, '#f6b4d0', { flat: 1, op: 1, turns: 3.5, tumble: 1, stagger: 1 }); fxBurst(F.T, F.R * 1.3, 300, '#f6b4d0', { op: 0.5 }); puff(F.T.x, F.T.y, F.T.z, 16, { col: '#f6b4d0', speed: 2.4, life: 0.7, size: 0.2 }); },
+  rootslam: async F => { await F.go(0.2, 0, 220, { hop: 0.8 }); Bus.emit('sfx', 'land'); CAM.shake = 0.16; fxShock(F.S, 0.3, F.r + 1.2, 280, '#b8e08a'); await sleep(140); F.foe(0, 0, F.H * 0.5 + 1.2, 760, { hold: 1 }); CAM.shake = 0.24; await fxSpikes(F.G, F.R * 0.8, 6, F.H * 0.9 + 1.4, 760, '#6b4f33', { thin: 0.5 }); Bus.emit('sfx', 'land'); CAM.shake = 0.3; fxShock(F.G, 0.3, F.R + 2.2, 380, '#b8e08a'); F.dust(F.G, 14); F.home(200); },
+  drowsespore: async F => { fxBurst(F.M, 0.5, 300, '#d8c0f0', { op: 0.5 }); await fxFall(F.T, F.R + 0.5, F.H * 0.5 + 2.2, 12, 950, 'orb', 0.07, '#d8c0f0', { slow: 1, spin: 0 }); await F.foe(0, 0.15, 0, 520, { wave: 1.5 }); },
+  sunsoak: async F => { Bus.emit('sfx', 'heal'); fxBeam(F.pt(F.S, -1.5, 1, 14), F.S, F.r * 0.6 + 0.3, 950, '#ffe9a0', { grow: 0.2, op: 0.22 }); fxPool(F.S, F.r + 1, 950, '#ffe9a0', { op: 0.4 }); await sleep(280); await fxRise(F.S, F.r + 0.4, F.h + 0.5, 640, '#b8e08a', { n: 3 }); },
+  blightdust: async F => { Bus.emit('sfx', 'throw'); await fxLob(F.M, F.top, 1.2, 380, 'orb', 0.22, '#6a5a2a', { flat: 1, op: 0.85 }); fxDome(F.G, F.R + 0.9, 780, '#5a4a22', { dark: 1, op: 0.5 }); fxPool(F.G, F.R + 1, 820, '#3a3018', { dark: 1, op: 0.5 }); await fxFall(F.G, F.R + 0.6, F.H + 0.8, 14, 640, 'orb', 0.06, '#8a7a3a', { flat: 1, spin: 0 }); await F.foe(0, 0, 0, 260, { shiver: 0.07 }); },
+  // ----- Gale: wind -----
+  gustlet: async F => { await fxCresFly(F.M, F.T, 0.5, 300, '#cfeee6'); puff(F.T.x, F.T.y, F.T.z, 6, { col: '#ffffff', speed: 2, life: 0.3, size: 0.16 }); },
+  divepeck: async F => { Bus.emit('sfx', 'jump'); await F.go(F.near * 0.4, 0, 290, { up: 1.3 + F.H * 0.3, ease: 'out' }); fxBeam({ x: F.g.position.x, y: F.g.position.y + F.h * 0.5, z: F.g.position.z }, F.T, 0.06, 240, '#ffffff', { grow: 0.5 }); await F.go(F.near, 0, 130, { ease: 'in', up: 0.2 }); fxStar(F.T, F.R * 0.7, 200, '#ffffff'); F.hit(6, '#cfeee6'); F.home(300); },
+  buffet: async F => { Bus.emit('sfx', 'channel'); for (let k = 0; k < 2; k++) { const s = k ? -1 : 1; fxCresFly(F.pt(F.T, -0.6, s * (F.R + 2.6), 0.2), F.T, F.R * 0.9, 240, '#cfeee6'); await sleep(200); F.foe(0, -s * 0.5, 0, 220); puff(F.T.x, F.T.y, F.T.z, 6, { col: '#ffffff', speed: 2.4, life: 0.3, size: 0.18 }); await sleep(90); } await sleep(120); },
+  windshear: async F => { Bus.emit('sfx', 'channel'); for (let k = 0; k < 3; k++) { const y = (k - 1) * F.H * 0.28; fxCresFly(F.pt(F.U, 0.3, (k - 1) * 0.5, y * 0.5), F.pt(F.T, F.R + 1.4, (1 - k) * 0.5, y), F.R * 0.9 + 0.5, 250, k === 1 ? '#ffffff' : '#cfeee6'); await sleep(125); } await sleep(170); F.hit(8, '#ffffff'); F.foe(0.3, 0, 0, 200, { shiver: 0.06 }); },
+  talonrush: async F => { const tr = F.P('#cfeee6', 0.18, 0.3); await F.go(F.near * 0.4, 1.4, 110, { trail: tr }); await F.go(F.near * 0.75, -1.2, 120, { trail: tr }); await F.go(F.near, 0, 110, { trail: tr, hop: 0.5 }); fxClaws(F.T, F.R, 2, -0.7, 220, '#ffffff'); await fxClaws(F.T, F.R, 2, Math.PI + 0.7, 220, '#cfeee6'); F.hit(10, '#cfeee6'); CAM.shake = 0.16; F.home(260); },
+  cyclone: async F => { await F.gather('#cfeee6'); Bus.emit('sfx', 'channel'); const fn = fxFunnel(F.G, F.R + 1.8, F.H + 5, 1700, '#cfeee6', { op: 0.3, turns: 9, dust: { col: '#e8f6f2', speed: 0.4, life: 0.5, size: 0.22 } }); fxOrbit(F.G, F.R + 1.6, F.R + 0.6, 0.3, F.H + 4, 8, 1500, 'rock', 0.1, ROCK2, { lit: 1, turns: 5 }); await F.foe(0, 0, F.H * 0.4 + 2, 1500, { hold: 1, turns: 3 }); CAM.shake = 0.35; fxShock(F.G, 0.4, F.R + 3, 460, '#ffffff'); F.dust(F.G, 16); await fn; },
+  slipstream: async F => { Bus.emit('sfx', 'channel'); for (let i = 0; i < 7; i++) { const s = (i % 2 ? 1 : -1) * (F.r * 0.6 + 0.2 + (i % 3) * 0.2), y = F.h * (0.2 + (i * 0.37 % 1) * 0.7); sleep(i * 60).then(() => fxLob(F.pt(F.S, F.r + 1.6, s, y), F.pt(F.S, -F.r - 2.2, s, y), 0, 260, 'shard', [0.05, 1.1, 0.05], '#ffffff', { aim: 1 })); } await tween(640, t => { F.g.rotation.x = Math.sin(t * Math.PI) * 0.22; }); },
+  // ----- Storm: lightning -----
+  staticsnap: async F => { for (let k = 0; k < 3; k++) { const a = Math.random() * TAU; fxFork({ x: F.T.x + Math.cos(a) * F.R, y: F.T.y + (Math.random() - 0.3) * F.H * 0.6, z: F.T.z + Math.sin(a) * F.R }, { x: F.T.x - Math.cos(a) * F.R, y: F.T.y + (Math.random() - 0.5) * F.H * 0.6, z: F.T.z - Math.sin(a) * F.R }, 0.035, '#fff6c0', { n: 4, jit: 0.4, ms: 110 }); await sleep(90); } flash('#fff6c0', 0.1, 60); },
+  arcbite: async F => { await F.go(F.near, 0, 150); fxFork(F.pt(F.T, 0, -F.R, F.H * 0.3), F.pt(F.T, 0, F.R, -F.H * 0.2), 0.04, '#fff6c0', { n: 5, ms: 260 }); await fxJaws(F.T, F.R * 0.8, F.H * 0.4, 300, '#ffe14d', { glow: 1 }); flash('#fff6c0', 0.12, 70); F.hit(8, '#fff6c0'); F.home(); },
+  chainspark: async F => { Bus.emit('sfx', 'channel'); const p1 = F.pt(F.U, F.d * 0.35, 1.3, 0.8), p2 = F.pt(F.U, F.d * 0.7, -1.1, 0.4); for (const [a, b] of [[F.M, p1], [p1, p2], [p2, F.T]]) { fxFork(a, b, 0.05, '#fff6c0', { n: 5, jit: 0.45, ms: 200 }); fxBurst(b, 0.3, 200, '#ffe14d'); flash('#fff6c0', 0.1, 50); await sleep(110); } F.hit(8, '#fff6c0'); await sleep(90); },
+  surgetackle: async F => { F.aura('#ffe14d', 780); for (let k = 0; k < 3; k++) { const a = k * 2.1; fxFork(F.U, F.pt(F.U, Math.cos(a) * (F.r + 0.8), Math.sin(a) * (F.r + 0.8), 0.5), 0.03, '#fff6c0', { n: 4, jit: 0.3, ms: 140 }); } await F.go(-0.6, 0, 300, { ease: 'out' }); const a = { x: F.g.position.x, y: F.g.position.y + F.h * 0.5, z: F.g.position.z }; await F.go(F.near + 0.4, 0, 150, { ease: 'in' }); fxFork(a, F.T, 0.08, '#fff6c0', { n: 7, jit: 0.5, ms: 240 }); flash('#fff6c0', 0.22, 110); fxBurst(F.T, F.R * 1.3, 280, '#ffe14d'); fxShock(F.G, 0.3, F.R + 2, 360, '#fff6c0'); F.hit(14, '#fff6c0'); CAM.shake = 0.24; F.foe(0.8, 0, 0, 280, { shiver: 0.1 }); F.home(320); },
+  skyfork: async F => { await F.gather('#ffe14d'); flash('#101420', 0.42, 900, 1); await sleep(220); for (let k = 0; k < 3; k++) { const big = k === 2, top = F.pt(F.T, (k - 1) * 1.2, (1 - k) * 1.6, 15), at = big ? F.G : F.pt(F.G, (k - 1) * 0.5, (k - 1) * 0.4); Bus.emit('sfx', 'thunder'); fxFork(top, at, big ? 0.13 : 0.07, '#fff6c0', { n: 10, jit: big ? 2.4 : 1.7, ms: big ? 320 : 180 }); if (big) fxFork(top, at, 0.06, '#ffffff', { n: 10, jit: 2, ms: 320 }); flash('#ffffff', big ? 0.55 : 0.25, big ? 130 : 70); CAM.shake = big ? 0.5 : 0.2; F.foe(0, 0, 0, 160, { shiver: 0.12 }); await sleep(big ? 120 : 170); } fxShock(F.G, 0.4, F.R + 3.2, 480, '#fff6c0'); fxBurst(F.T, F.R * 1.7, 340, '#ffe14d'); await sleep(280); },
+  overcharge: async F => { Bus.emit('sfx', 'channel'); fxRise(F.S, F.r + 0.4, F.h + 0.6, 620, '#ffe14d', { n: 3 }); F.loom(520, 1.1); for (let k = 0; k < 4; k++) { const a = k * 1.7; fxFork(F.U, F.pt(F.U, Math.cos(a) * (F.r + 1), Math.sin(a) * (F.r + 1), 0.6 + (k % 2) * 0.8), 0.04, '#fff6c0', { n: 4, jit: 0.4, ms: 150 }); await sleep(120); } await sleep(140); },
+  numbpulse: async F => { Bus.emit('sfx', 'pulse'); fxShock(F.S, 0.3, F.d + F.R, 520, '#ffe14d', { op: 0.4 }); await sleep(380); for (let k = 0; k < 2; k++) { fxFork(F.pt(F.T, 0, -F.R * 0.8, F.H * 0.3), F.pt(F.T, 0, F.R * 0.8, -F.H * 0.3), 0.03, '#fff6c0', { n: 4, jit: 0.35, ms: 120 }); await sleep(100); } await F.foe(0, 0, 0, 260, { shiver: 0.06 }); },
+  // ----- Frost: ice and snow -----
+  rimebreath: async F => { Bus.emit('sfx', 'channel'); fxPool(F.G, F.R + 0.8, 800, '#dff4ff', { op: 0.5 }); await fxJet(F.M, F.T, F.R * 0.8, 560, '#dff4ff', { op: 0.3, sparks: F.P('#ffffff', 0.14, 0.5, { speed: 0.8 }) }); },
+  hoarbite: async F => { await F.go(F.near, 0, 150); await fxJaws(F.T, F.R * 0.85, F.H * 0.45, 320, ICE, { lit: 1 }); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; fxLob(F.T, { x: F.T.x + Math.cos(a) * (F.R + 0.9), y: F.G.y, z: F.T.z + Math.sin(a) * (F.R + 0.9) }, 0.7, 300, 'shard', [0.07, 0.22, 0.07], '#dff4ff', { lit: 1 }); } F.hit(6, '#dff4ff'); F.home(); },
+  sleetlance: async F => { Bus.emit('sfx', 'channel'); await fxLob(F.pt(F.U, 0.3, 0, F.h * 0.35 + 0.3), F.T, 0, 460, 'shard', [0.16, 1.5, 0.16], ICE, { lit: 1, aim: 1, wait: 0.6, grow: 1, ease: 1 }); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; fxLob(F.T, { x: F.T.x + Math.cos(a) * (F.R + 1.2), y: F.G.y, z: F.T.z + Math.sin(a) * (F.R + 1.2) }, 0.9, 320, 'shard', [0.08, 0.3, 0.08], '#dff4ff', { lit: 1 }); } fxShock(F.T, 0.2, F.R + 1.2, 300, '#dff4ff', { lift: 0 }); fxPool(F.G, F.R + 0.7, 600, '#dff4ff', { op: 0.45 }); CAM.shake = 0.14; await sleep(140); },
+  glaciercrash: async F => { Bus.emit('sfx', 'jump'); const up = F.go(F.near * 0.6, 0, 360, { up: F.H * 0.6 + 1.5, ease: 'out' }), m = fxMesh('rock', ICE, { lit: 1 }), w = F.R * 0.8 + 0.5, y0 = F.G.y + F.H + 3.4; m.position.set(F.G.x, y0, F.G.z); await tween(360, t => { m.scale.setScalar(w * t + 0.001); m.rotation.y = t * 2; }); await up; const dn = F.go(F.near, 0, 200, { ease: 'in' }); await tween(200, t => { m.position.y = lerp(y0, F.G.y + w * 0.6, t * t); }); await dn; fxDone(m); Bus.emit('sfx', 'land'); CAM.shake = 0.4; flash('#dff4ff', 0.25, 140); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; fxLob(F.T, { x: F.G.x + Math.cos(a) * (F.R + 2), y: F.G.y, z: F.G.z + Math.sin(a) * (F.R + 2) }, 1.4, 420, 'shard', [0.12, 0.4, 0.12], '#dff4ff', { lit: 1 }); } fxShock(F.G, 0.4, F.R + 2.6, 440, '#dff4ff'); fxSpikes(F.G, F.R + 0.9, 7, F.H * 0.6 + 0.6, 800, ICE, { ring: 1 }); F.foe(0, 0, 0, 300, { squash: 0.3 }); F.home(340); await sleep(220); },
+  whiteout: async F => { await F.gather('#dff4ff'); Bus.emit('sfx', 'channel'); flash('#ffffff', 0.35, 1100); fxDome(F.G, F.R + 4.5, 1500, '#dff4ff', { op: 0.28 }); fxPool(F.G, F.R + 3.2, 1700, '#dff4ff', { op: 0.5 }); fxOrbit(F.G, F.R + 3, F.R + 0.5, 0.3, F.H + 1.5, 14, 1400, 'orb', 0.08, '#ffffff', { turns: 3, stagger: 1 }); fxFall(F.G, F.R + 2.6, F.H + 5, 14, 1300, 'shard', [0.08, 0.3, 0.08], '#dff4ff', { lit: 1, from: { x: F.sx * 3, z: F.sz * 3 } }); await tween(1300, () => { for (let k = 0; k < 2; k++) puff(F.G.x + (Math.random() - 0.5) * (F.R + 4) * 2, F.G.y + Math.random() * (F.H + 3), F.G.z + (Math.random() - 0.5) * (F.R + 4) * 2, 1, { col: '#ffffff', speed: 2.5, life: 0.5, size: 0.2 }); }); CAM.shake = 0.3; fxSpikes(F.G, F.R + 0.6, 6, F.H * 0.5 + 0.5, 700, ICE, { ring: 1 }); await F.foe(0, 0, 0, 380, { shiver: 0.12 }); },
+  snowcloak: async F => { fxDome(F.S, F.r * 0.9 + 0.5, 780, '#ffffff', { op: 0.2 }); await fxOrbit(F.S, F.r + 1, F.r + 0.5, 0, F.h + 0.5, 12, 740, 'orb', 0.05, '#ffffff', { turns: 2.6, stagger: 1 }); },
+  coldsnap: async F => { Bus.emit('sfx', 'pulse'); fxShock(F.S, 0.3, F.d + F.R, 460, '#dff4ff', { op: 0.4 }); await sleep(340); fxPool(F.G, F.R + 0.9, 700, '#dff4ff', { op: 0.5 }); await fxSpikes(F.G, F.R + 0.3, 6, 0.5 + F.H * 0.2, 580, ICE, { ring: 1 }); },
+  // ----- Gloom: shadow -----
+  shadeflick: async F => { fxLob(F.M, F.T, -0.3, 300, 'orb', 0.3, '#b48cff', { op: 0.35 }); await fxLob(F.M, F.T, -0.3, 300, 'orb', 0.19, '#1c1030', { flat: 1, op: 1, trail: F.P('#7a5aa8', 0.14, 0.35) }); fxShock(F.T, F.R + 0.9, 0.1, 240, '#b48cff', { lift: 0 }); F.hit(5, '#b48cff'); },
+  ambush: async F => { const g = F.g, s0 = F.me.s0, behind = F.pt(F.G, F.R + F.r * 0.7); fxPool(F.S, F.r + 0.5, 420, '#1c1030', { dark: 1, op: 0.75 }); await tween(200, t => { g.scale.set(s0, s0 * (1 - t) + 0.001, s0); }); g.visible = false; await fxLob(F.S, behind, 0, 280, 'disc', F.r + 0.4, '#1c1030', { dark: 1, op: 0.75, spin: 0 }); g.position.set(behind.x, F.me.y, behind.z); g.rotation.y = F.me.yaw + Math.PI; g.visible = true; fxPool(behind, F.r + 0.5, 420, '#1c1030', { dark: 1, op: 0.75 }); await tween(130, t => { g.scale.set(s0, s0 * t + 0.001, s0); }); await fxClaws(F.T, F.R * 1.1, 3, 0.8, 220, '#b48cff'); F.hit(8, '#b48cff'); await tween(130, t => { g.scale.set(s0, s0 * (1 - t) + 0.001, s0); }); g.position.set(F.me.x, F.me.y, F.me.z); g.rotation.y = F.me.yaw; await tween(150, t => { g.scale.set(s0, s0 * t + 0.001, s0); }); },
+  nightclaw: async F => { flash('#120a1e', 0.38, 460, 1); await F.go(F.near, 0, 150); fxSlashArc(F.T, F.R * 1.7, -Math.PI / 2 - 0.5, 300, '#1c1030', { dark: 1, op: 0.9, sweep: 1.6 }); await sleep(90); await fxClaws(F.pt(F.T, 0, 0, F.H * 0.1), F.R * 1.25, 3, -Math.PI / 2 - 0.5, 240, '#b48cff', { sweep: 0.5 }); F.hit(10, '#b48cff'); CAM.shake = 0.16; F.home(); },
+  hollowhex: async F => { Bus.emit('sfx', 'channel'); fxSigil(F.pt(F.T, 0, 0, -F.H * 0.2), F.R + 1.7, 900, '#b48cff', { shrink: 0.3, lift: 0 }); await sleep(660); fxShock(F.T, F.R + 1.2, 0.1, 260, '#b48cff', { lift: 0 }); fxBurst(F.T, F.R, 300, '#1c1030', { dark: 1, op: 0.8 }); await F.foe(0, 0, 0, 300, { shiver: 0.1 }); },
+  wane: async F => { Bus.emit('sfx', 'channel'); const moon = F.pt(F.top, 0, 0, 1.4 + F.H * 0.3); fxSlashArc(moon, 0.75, 0.7, 1050, '#e0d4ff', { sweep: 0.25, op: 0.95 }); fxDrift(F.T, moon, 8, 820, 'orb', 0.08, '#b48cff', { wob: 0.3 }); await F.foe(0, 0, 0, 800, { squash: 0.14 }); await sleep(200); },
+  eclipse: async F => { await F.gather('#b48cff'); const sun = F.pt(F.top, 0, 0, 1.9 + F.H * 0.2), ring = fxMesh('ring', '#fff2b8', { op: 1 }), disc = fxMesh('disc', '#07040c', { dark: 1, op: 1 }), rr = 1.1; disc.renderOrder = 5; flash('#120a1e', 0.45, 1500, 1); await tween(760, t => { _fxR.set(1, 0, 0).applyQuaternion(camera.quaternion); _fxQ.set(0, 0, 1).applyQuaternion(camera.quaternion); const k = (1 - Math.min(1, t / 0.75)) * rr * 2.2; for (const m of [ring, disc]) { m.quaternion.copy(camera.quaternion); m.rotateX(Math.PI / 2); } fxPut(ring, sun); ring.scale.setScalar(rr * Math.min(1, t * 4) + 0.001); disc.position.set(sun.x + _fxR.x * k + _fxQ.x * 0.05, sun.y + _fxR.y * k + _fxQ.y * 0.05, sun.z + _fxR.z * k + _fxQ.z * 0.05); disc.scale.setScalar(rr * 0.86); }); CAM.shake = 0.4; fxBeam(sun, F.G, F.R * 1.1, 800, '#1c1030', { dark: 1, op: 0.85, grow: 0.15 }); fxBeam(sun, F.G, F.R * 1.35, 800, '#7a5aa8', { op: 0.35, grow: 0.15 }); fxShock(F.G, 0.4, F.R + 3.2, 560, '#b48cff'); fxPool(F.G, F.R + 2, 900, '#1c1030', { dark: 1, op: 0.7 }); await F.foe(0, 0, 0, 640, { shiver: 0.14, squash: 0.2 }); fxDone(ring); fxDone(disc); await sleep(120); },
+  dreadgaze: async F => { flash('#120a1e', 0.35, 700, 1); const c = F.pt(F.S, 0, 0, F.h + 0.7), w = 0.22 + F.r * 0.14, eyes = [-1, 1].map(s => { const m = fxMesh('orb', '#a070ff', { op: 0.8 }); fxPut(m, F.pt(c, 0, s * w * 1.25)); m.rotation.y = F.me.yaw; return m; }); await tween(620, t => { const open = Math.min(1, t * 4) * (t > 0.8 ? (1 - t) / 0.2 : 1); eyes.forEach(m => m.scale.set(w, Math.max(0.001, w * 0.42 * open), w * 0.3)); }); eyes.forEach(fxDone); await fxRingFly(F.M, F.T, 0.3, F.R + 0.6, 300, '#1c1030', { dark: 1, op: 0.8 }); await F.foe(-0.2, 0, 0, 380, { shiver: 0.14 }); },
+};
+// the three great whirls: a turning column of fire, water or briar that swallows the other kin
+async function fxWhirl(F) {
+  const mv = F.mv, wc = mv.a === 'Tide' ? ['#8fd8ff', '#2f8fd0', '#3fa8e0', '#dff4ff'] : mv.a === 'Bloom' ? ['#b8e08a', '#3f8a3a', '#5fae4e', '#d8f0a0'] : ['#ffb347', '#ff7a2c', '#ff5a1c', '#ffd24d'], og = F.og;
+  await F.gather(wc[1]); F.rear(300);
+  await fxBolt(F.U, F.T, 240, { col: wc[0], speed: 0.4, life: 0.4, size: 0.4, spread: 0.15 }, 0.3, 3); flash(wc[1], 0.28, 220); Bus.emit('sfx', 'hit');
+  fxPool(F.G, F.R + 2, 1700, wc[1], { op: 0.5 }); fxFunnel(F.G, F.R * 1.5 + 0.9, F.H + 4.2, 1500, wc[2], { op: 0.75, turns: 7 }); fxFunnel(F.G, F.R * 1.1 + 0.5, F.H + 3.2, 1500, wc[3], { op: 0.5, turns: -9 });
+  if (mv.a === 'Bloom') fxSpikes(F.G, F.R + 1.4, 8, F.H * 0.7 + 1, 1500, '#4a6a2c', { ring: 1, thin: 0.6 });
+  F.foe(0, 0, 0.8, 1400, { hold: 1, turns: 2 });
+  for (let k = 0; k < 2; k++) await fxHelix(F.G, F.R * 1.4 + 0.6, F.H + 2.4, 640, 2.6, { col: k ? wc[3] : wc[2], speed: 0.5, up: 1.8, life: 0.62, size: 0.46, spread: 0.1 }, 3);
+  CAM.shake = 0.36; fxShock(F.G, 0.4, F.R + 3.4, 480, wc[3]); fxBurst(F.T, F.R * 1.8, 380, wc[0]); if (mv.a === 'Tide') { Bus.emit('sfx', 'splash'); F.splash(F.T, 26); } else puff(F.T.x, F.T.y, F.T.z, 26, { col: wc[3], speed: 4, up: 2, life: 0.7, size: 0.34 });
+}
+async function moveFx(mv, id, me, opp, ctx) {
+  if (ctx.back) { await ctx.back; ctx.back = null; }
+  const F = fxCtx(mv, me, opp, ctx), g = F.g, og = F.og;
+  try { if (mv.whirl) await fxWhirl(F); else if (MOVE_FX[id]) await MOVE_FX[id](F); else await fxPlain(mv, id, me, opp, ctx); await Promise.all(F.moved); }
+  catch (err) { console.error('attack animation failed: ' + id, err); }
+  g.scale.setScalar(me.s0); g.visible = true; g.rotation.x = F.lean[0]; g.rotation.z = F.lean[1]; if (!ctx.back) { g.position.set(me.x, me.y, me.z); g.rotation.y = me.yaw; }
+  og.position.set(opp.x, opp.y, opp.z); og.rotation.set(F.lean[2], opp.yaw, F.lean[3]); og.scale.setScalar(opp.s0);
 }
 
 // ===== CAIRNWILD : townsfolk, city trades, and the story of the Farshore =====
@@ -6294,6 +6961,22 @@ function updInit() {
 function updHtml() { if (!window.CW_APP) return ''; const note = 'Notification' in window && Notification.permission === 'granted';
   return `<div class="row"><div class="grow"><b>Version ${esc(UPD.stamp)}</b><div class="muted">${UPD.ready ? 'A new version is ready.' : 'The game looks for a new version every hour while it is open, and each time you come back to it.'}</div></div><button class="mbtn" data-upd="${UPD.ready ? 'go' : 'check'}">${UPD.ready ? 'Update' : 'Check now'}</button></div>${'Notification' in window ? `<div class="row"><div class="grow"><b>Update notices</b><div class="muted">${note ? 'On. Your phone may tell you about a new version when the game is shut.' : 'Let the phone tell you about a new version when the game is shut.'}</div></div>${note ? '' : '<button class="mbtn" data-upd="note">Turn on</button>'}</div>` : ''}`; }
 
+// ---------- the Deeplamps: eight old lanterns of the Underglow, gone dark. Each one kindled lights its ground for good and pays a finder's due;
+// with all eight alight the old lamp road is whole again, and the star-nosed digger that keeps to it comes to walk with whoever lit it. ----------
+const DEEPLAMPS = 8;
+const lampsLit = () => { let n = 0; for (let i = 0; i < DEEPLAMPS; i++) if (G.flags['dl' + i]) n++; return n; };
+function spawnDeeplamps() { for (const p of W.pois) { if (p.type !== 'deeplamp') continue; const lit = !!G.flags['dl' + p.idx], m = HALL_MODEL.lampost('#ffe9a0'); m.set(lit);
+    addNpc({ id: 'dl' + p.idx, name: 'Deeplamp', thing: () => m, x: p.x, z: p.z, verb: lit ? 'Look' : 'Kindle', saga: 'deeplamp', lamp: p }); if (lit && !p.lampOn) { p.lampOn = 1; W.lamps.push([p.x, heightAt(p.x, p.z) + 3.9, p.z]); } } }
+async function kindleLamp(n) { const p = n.lamp, key = 'dl' + p.idx;
+  if (G.flags[key]) { const k = lampsLit(); await say('Deeplamp', k >= DEEPLAMPS ? 'It burns steadily. All eight are alight, and the old road can be followed from one to the next.' : 'It burns steadily. ' + k + ' of the eight are alight. The next is somewhere along the cavern wall.'); return; }
+  G.flags[key] = 1; n.model.set(true); n.verb = 'Look'; if (!p.lampOn) { p.lampOn = 1; W.lamps.push([p.x, heightAt(p.x, p.z) + 3.9, p.z]); }
+  Bus.emit('sfx', 'craft'); buzz([30, 40, 60]); puff(p.x, heightAt(p.x, p.z) + 3.9, p.z, 26, { col: '#ffe9a0', speed: 2.2, up: 1, life: 0.9, size: 0.26 }); G.coin += 150; const k = lampsLit();
+  if (k === 1) await say('Deeplamp', 'The wick takes. Light spreads over stone that has not seen any in a long time.', 'Carved on the post: EIGHT LAMPS ON THE DEEP ROAD. KEEP THEM AND THE ROAD KEEPS YOU.');
+  toast('Deeplamp kindled: ' + k + ' of ' + DEEPLAMPS + '. 150 glints for the finding.', true);
+  if (k >= DEEPLAMPS && !G.flags.deeplamps) { G.flags.deeplamps = 1; G.coin += 1000; await say('', 'The eighth lamp answers the other seven. For the first time in an age the Deep Road is lit from end to end.', 'Something small has been following the light. It comes up to the post, star first, and waits.');
+    const c = makeKin('starnose', Math.max(40, Math.min(60, Math.max(...G.party.map(q => q.lv)) - 2))); addKin(c, {}); toast('Starnose joins you. 1,000 glints from the lampwrights\' fund.', true); }
+  saveGame(); refreshHud(); }
+
 // ===== CAIRNWILD : title screen, main loop, start-up =====
 let _last = 0, _saveT = 0, _evT = 0, _titleAng = Math.PI * 0.42;
 function slotInfo(d) { return d ? `${d.info ? d.info.lead : ''} · ${d.info ? d.info.rank : ''} · ${d.info ? d.info.bound : 0} bound${d.rules && d.rules.rand ? ' · shuffled' : ''}${d.rules && d.rules.last ? ' · Last Light' : ''}${d.ended ? ' · ended' : ''}` : 'Empty'; }
@@ -6390,7 +7073,7 @@ function boot(hot) {
     if (hot && hot.save) { startGame(() => loadState(hot.save, hot.save.slot || 1), false); } else if (back) { const s = localGet(back); startGame(() => loadState(s, back), false).then(() => toast('Picked up where you left off.')); } else showTitle();
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => (G.mode.title || !G.party.length) ? {} : { save: Object.assign(serialize(), { slot: G.slot }) });
     liveInit(); updInit();
-    window.__cw = { battleOrbit, insideBuilt, clearSpot, loadShow, loadHide, updLook, menuNote, autoSolid, solidAt, roomOf, standClear, indoorFit, BV, hallSolved, hallShow, INDOOR, HALL, HALLDYN, hallLocal, indoorAt, hallTick, collide, addBox, blockAt, colDepth, questLeads, HALLS, HALL_TRIALS, hallUse, hallOf, cairnOf, hallState, hallOpen, hallNodes, hallAt, hallWhere, cairnsAwake, talkCairn, lampSeq, beamPath, spawnHalls, questNow, sagaQuest, talkTo, UPD, updCheck, updReady, liveSlot, liveMark, liveClear, LIFE, CINE, coldOpen, theChoosing, giantScene, cairnWakes, stageOn, stageOff, landCard, marenGuide, innTalk, bindChance, overmatch, SPAWN, xpTotal, xpYield, xpShare, landLevel, KEEPERS, updateChunks, BIOMES, biomeAt, STORE_OK, wroughtMet, standable, nearestInteract, packSave, unpackSave, serialize, saveGame, localGet, TITLE, renderTitle, INPUT, FINDS, buildFinds, digUp, openCache, drumSpin, KEEPERS_OF, CATCH, FOSSILS, readyList, atRest, aspKnown, dexNotes, spawnExtras, throwThing, ringLv, aspectMult, Battle, courtTeam, COURT, ringTeam, maxHp, KIN_LIST, bindChance, makeRng, hashStr, ITEMS, pathDist, TALES, taleAt, taleTalk, taleSpot, taleQuest, spawnTales, growTo, pickSpecies, FARWARDS, farQuest, TOWN_FOLK, FAR_TALK, mountPace, G, P, W, ACT, CAM, WX, INPUT, KIN, frame, runBattle, spawnWild, makeKin, saveGame, startGame, newState, Bus, heightAt, biomeAt, throwThing, overworldBind, openMenu, closeMenu, give, healAll, addKin, renderer, TWEENS, ICONS, removeWild, revealKin, MODELS, questNow, questTarget, questLeads, folkWaiting, enterRegion, openChart, closeChart, CHART, REGIONS, HAUNTS, FOLK, FIELD, KNACKS, kinKnacks, GLEAN, COURT, sagaQuest, courtWon, vaneWon, useItemOn, SHARD, moveFx, MOVES, BV, camera, courtTeam, lookNow, setLook, spawnPeople, keepersBeaten, wayTarget, PAGES, WARDENS, SEEN, syncStory };
+    window.__cw = { placeBattler, battleCam, fxClear, FXM, MOVE_FX, lampsLit, kindleLamp, DEEPLAMPS, planBase, PLAN_BASE, SHAPES, battleOrbit, insideBuilt, clearSpot, loadShow, loadHide, updLook, menuNote, autoSolid, solidAt, roomOf, standClear, indoorFit, BV, hallSolved, hallShow, INDOOR, HALL, HALLDYN, hallLocal, indoorAt, hallTick, collide, addBox, blockAt, colDepth, questLeads, HALLS, HALL_TRIALS, hallUse, hallOf, cairnOf, hallState, hallOpen, hallNodes, hallAt, hallWhere, cairnsAwake, talkCairn, lampSeq, beamPath, spawnHalls, questNow, sagaQuest, talkTo, UPD, updCheck, updReady, liveSlot, liveMark, liveClear, LIFE, CINE, coldOpen, theChoosing, giantScene, cairnWakes, stageOn, stageOff, landCard, marenGuide, innTalk, bindChance, overmatch, SPAWN, xpTotal, xpYield, xpShare, landLevel, KEEPERS, updateChunks, BIOMES, biomeAt, STORE_OK, wroughtMet, standable, nearestInteract, packSave, unpackSave, serialize, saveGame, localGet, TITLE, renderTitle, INPUT, FINDS, buildFinds, digUp, openCache, drumSpin, KEEPERS_OF, CATCH, FOSSILS, readyList, atRest, aspKnown, dexNotes, spawnExtras, throwThing, ringLv, aspectMult, Battle, courtTeam, COURT, ringTeam, maxHp, KIN_LIST, bindChance, makeRng, hashStr, ITEMS, pathDist, TALES, taleAt, taleTalk, taleSpot, taleQuest, spawnTales, growTo, pickSpecies, FARWARDS, farQuest, TOWN_FOLK, FAR_TALK, mountPace, G, P, W, ACT, CAM, WX, INPUT, KIN, frame, runBattle, spawnWild, makeKin, saveGame, startGame, newState, Bus, heightAt, biomeAt, throwThing, overworldBind, openMenu, closeMenu, give, healAll, addKin, renderer, TWEENS, ICONS, removeWild, revealKin, MODELS, questNow, questTarget, questLeads, folkWaiting, enterRegion, openChart, closeChart, CHART, REGIONS, HAUNTS, FOLK, FIELD, KNACKS, kinKnacks, GLEAN, COURT, sagaQuest, courtWon, vaneWon, useItemOn, SHARD, moveFx, MOVES, BV, camera, courtTeam, lookNow, setLook, spawnPeople, keepersBeaten, wayTarget, PAGES, WARDENS, SEEN, syncStory };
     if (!window.__TEST) requestAnimationFrame(loop);
   } catch (e) { $('bootMsg').textContent = 'Cairnwild could not start: ' + e.message; console.error(e); }
 }
