@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<script>window.CW_APP = 1; window.CW_STAMP = "8fb7607239";</script>
+<script>window.CW_APP = 1; window.CW_STAMP = "d2a749952d";</script>
 
 <meta name="claude:search" content="Cairnwild is an original 3D open-world creature-collecting adventure game played in the browser, built for phones. You roam a wild frontier, sneak through tall grass, throw sigil stones to bind creatures called kin, fight turn-based battles, craft gear, fill a field almanac and wake seven cairns. Stylised 3D look with soft lighting and glow, day and night, weather, mounts, over 200 creatures and replay modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,10 +90,10 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 #quest{text-align:left;color:inherit;font:inherit;cursor:pointer;display:block;position:relative}
 #quest.talkable::after{content:'';position:absolute;right:-4px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--brassl);border:2px solid var(--ink)}
 /* the compass marker floats over the place of the current task, or sits at the screen edge pointing to it */
-.tag{position:absolute;left:50%;bottom:calc(var(--sb) + 60px);transform:translateX(-50%);background:rgba(23,26,33,.84);color:#f7f8f8;border-radius:14px;padding:6px 12px;font-size:13px;text-align:center;pointer-events:none;max-width:min(60vw,340px);border:1.5px solid transparent}
-.tag small{display:block;opacity:.9;font-size:12px}.tag.fight{border-color:#ff5a4a}.tag.fight small{color:#ffb0a6}.tag.hard small{color:#ffe9a0}
-@media (max-width:560px){.tag{bottom:auto;top:calc(var(--st) + 150px);max-width:74vw}}
-#hud.talk .tag{opacity:0}
+.kinlabel{position:absolute;left:50%;bottom:calc(var(--sb) + 60px);transform:translateX(-50%);background:rgba(23,26,33,.84);color:#f7f8f8;border-radius:14px;padding:6px 12px;font-size:13px;text-align:center;pointer-events:none;max-width:min(60vw,340px);border:1.5px solid transparent}
+.kinlabel small{display:block;opacity:.9;font-size:12px}.kinlabel.fight{border-color:#ff5a4a}.kinlabel.fight small{color:#ffb0a6}.kinlabel.hard small{color:#ffe9a0}
+@media (max-width:560px){.kinlabel{bottom:auto;top:calc(var(--st) + 150px);max-width:74vw}}
+#hud.talk .kinlabel{opacity:0}
 #way{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;margin:-13px 0 0 -40px;width:80px;will-change:transform}
 #way i{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--brassl);filter:drop-shadow(0 0 2px #171a21) drop-shadow(0 1px 1px #171a21)}
 #way span{font-size:11.5px;font-weight:600;background:rgba(23,26,33,.78);border-radius:999px;padding:1px 8px;white-space:nowrap}
@@ -250,12 +250,30 @@ body.cinema #dlg{background:rgba(11,13,18,.62);border-color:transparent;text-ali
 #btMsg{position:absolute;left:50%;bottom:calc(var(--sb) + 22px);transform:translateX(-50%);margin:0;width:max-content;max-width:70vw;font-size:16.5px;padding:10px 20px}#bt.choosing #btMsg{display:none}}
 
 /* title */
-#title{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(23,26,33,.42);text-align:center}
+#title{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(var(--st) + 18px) calc(var(--sr, 0px) + 20px) calc(var(--sb) + 18px) calc(var(--sl) + 20px);background:linear-gradient(rgba(23,26,33,.5),rgba(23,26,33,.34));text-align:center;overflow-y:auto;overscroll-behavior:contain}
+#title::before,#title::after{content:"";flex:1 0 0}
+#title>*{flex:none}
 #title h1{font-size:clamp(46px,11vw,88px);letter-spacing:.01em;line-height:1}
-#title .tag{font-size:16px;color:#e3e6ec;max-width:420px;line-height:1.4}
+#title .ttl{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px}
+#title .ttl h1{text-shadow:0 2px 18px rgba(23,26,33,.55)}
+#title .lede{margin:0;font-size:16px;color:#f7f8f8;max-width:min(420px,82vw);line-height:1.45;text-wrap:balance;text-shadow:0 1px 8px rgba(23,26,33,.8)}
+#title .slots.foot{max-width:min(420px,84vw);line-height:1.45;color:#f7f8f8;text-shadow:0 1px 6px rgba(23,26,33,.9)}
+#title .look{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(23,26,33,.72);color:#f7f8f8;font-size:15px}
+#title .look i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(247,248,248,.35);border-top-color:#e8b45a;animation:ttlspin .9s linear infinite}
+@keyframes ttlspin{to{transform:rotate(360deg)}}
 #title .col{display:flex;flex-direction:column;gap:9px;width:min(320px,86vw)}
 #title .btn{font-size:16px;padding:12px 18px}
 #title .slots{font-size:13px;color:#cfd4dc}
+#title .btn .slots{color:#e9ecf1}#title .btn.pri .slots{color:#fff}
+#title .form{width:min(420px,90vw);text-align:left}#title .form .muted,#title .form>.slots{color:#f7f8f8;text-shadow:0 1px 6px rgba(23,26,33,.9)}
+#title .form b{text-shadow:0 1px 6px rgba(23,26,33,.8)}#title .form .btn b{text-shadow:none}
+@media (orientation:landscape) and (max-height:520px){
+#title.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);column-gap:28px;row-gap:12px;overflow:hidden;padding-left:calc(var(--sl) + 32px);padding-right:calc(var(--sr, 0px) + 32px)}
+#title.main::before,#title.main::after{display:none}
+#title.main .ttl{grid-column:1;grid-row:1;align-self:end;margin:0}#title.main .ttl h1{font-size:clamp(36px,8vw,72px)}#title.main .btn{padding:9px 16px}#title.main .foot{grid-column:1;grid-row:2;justify-self:center}
+#title.main .col{grid-column:2;grid-row:1/3;width:min(380px,100%);justify-self:center;min-height:0;max-height:100%;overflow-y:auto;align-self:center;overscroll-behavior:contain}
+#title h2{margin:0}#title .form{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(720px,100%)}#title .form .wide{grid-column:1/3}
+}
 #fade{position:fixed;inset:0;background:#0b0d12;z-index:60;pointer-events:none;opacity:0;transition:opacity .45s}
 #fade.on{opacity:1}
 #boot{position:fixed;inset:0;z-index:70;background:var(--ink);display:grid;place-items:center;text-align:center;padding:24px}
@@ -323,7 +341,7 @@ body.cinema #dlg{background:rgba(11,13,18,.62);border-color:transparent;text-ali
   <div id="party"></div>
   <div id="tr"><button id="menuBtn" aria-label="Open journal"><i></i></button><button id="quest" aria-label="Open the journey log"><b id="questT"></b><span id="questD"></span></button></div>
   <div id="way" class="hide"><i></i><span></span></div>
-  <div id="aimTag" class="tag hide"></div>
+  <div id="aimTag" class="kinlabel hide"></div>
   <div id="toasts"></div>
   <div id="belt"><button id="selItem"></button><button id="bRide" class="hide">Ride</button><button id="bField" class="hide"></button></div>
   <div id="picker" class="hide"></div>
@@ -5552,7 +5570,7 @@ function tween(dur, fn) { dur /= (window.__FAST || 1); return new Promise(res =>
 function updateTweens(dt) { for (const tw of TWEENS) { tw.t += dt * 1000; const k = Math.min(1, tw.t / tw.dur); tw.fn(k); if (k >= 1) { tw.done = true; tw.res(); } } for (let i = TWEENS.length - 1; i >= 0; i--) if (TWEENS[i].done) TWEENS.splice(i, 1); }
 
 function newState(o) {
-  Object.assign(G, { seed: o.seed, slot: o.slot, rules: { rand: !!o.rand, last: !!o.last }, rand: !!o.rand, ngp: o.ngp || 0, story: 0, hours: 8.5, coin: 300, inv: {}, alm: o.alm || {}, flags: {}, camps: {}, req: {}, region: 'reach', bond: {}, seenMap: {}, pin: null, party: [], box: o.box || [], sel: 'sigil', rankClaimed: 0, picked: {},
+  Object.assign(G, { jid: Math.random().toString(36).slice(2, 10), seed: o.seed, slot: o.slot, rules: { rand: !!o.rand, last: !!o.last }, rand: !!o.rand, ngp: o.ngp || 0, story: 0, hours: 8.5, coin: 300, inv: {}, alm: o.alm || {}, flags: {}, camps: {}, req: {}, region: 'reach', bond: {}, seenMap: {}, pin: null, party: [], box: o.box || [], sel: 'sigil', rankClaimed: 0, picked: {},
     stats: { caught: 0, wins: 0, alphas: 0, echoes: 0, gleam: 0, depth: (o.stats && o.stats.depth) || 0, steps: 0 }, surge: null, ended: false });
   if (o.ngp) G.inv.lorefruit = o.ngp; resetSeen();
   P.hp = P.maxHp = 6;
@@ -5560,25 +5578,54 @@ function newState(o) {
 function ringFor(seed, rand) { if (!rand) return RING; const r = makeRng(seed + 5); return ['meadow', ...r.shuffle(RING.slice(1))]; }
 function serialize() {
   const day = Math.floor(G.hours / 24), picked = {}; for (const k in G.picked) if (G.picked[k] > day - 3) picked[k] = G.picked[k];
-  return { v: 1, t: Date.now(), seed: G.seed, rules: G.rules, ngp: G.ngp, story: G.story, hours: G.hours, coin: G.coin, inv: G.inv, alm: G.alm, flags: G.flags, camps: G.camps, req: G.req, stats: G.stats, sel: G.sel, party: G.party, box: G.box, pos: ARENA.on && AR.home ? [AR.home.x, AR.home.z, AR.home.yaw] : CINE.away ? [CINE.away.x, CINE.away.z, CINE.away.yaw] : [P.x, P.z, P.yaw], ws: RS, // a save made on a stage, or in the middle of a scene, wakes up where you were before it
+  return { v: 1, t: Date.now(), jid: G.jid, seed: G.seed, rules: G.rules, ngp: G.ngp, story: G.story, hours: G.hours, coin: G.coin, inv: G.inv, alm: G.alm, flags: G.flags, camps: G.camps, req: G.req, stats: G.stats, sel: G.sel, party: G.party, box: G.box, pos: ARENA.on && AR.home ? [AR.home.x, AR.home.z, AR.home.yaw] : CINE.away ? [CINE.away.x, CINE.away.z, CINE.away.yaw] : [P.x, P.z, P.yaw], ws: RS, // a save made on a stage, or in the middle of a scene, wakes up where you were before it
     hp: P.hp, picked, region: G.region || 'reach', bond: G.bond || {}, seenMap: (G.seenMap = Object.assign({}, G.seenMap, packSeen())), pin: G.pin || null, opt: G.opt, rankClaimed: G.rankClaimed, uid: UID, surge: G.surge, ended: G.ended,
     info: { lead: G.party[0] ? kinName(G.party[0]) + ' Lv ' + G.party[0].lv : '', bound: G.stats.caught, rank: RANKS[rankOf(totalResearch(G.alm))].n } };
 }
 // Account storage, when the page is opened inside Claude; otherwise saves live in this browser only.
-const CLOUD = { db: null, id: null, pending: null, timer: null };
-(async () => { try { const use = window.claude && window.claude.use; if (!use) return; const [db, user] = await Promise.all([use('db'), use('user')]); if (!db || !user) return; CLOUD.id = await user.id(); CLOUD.db = db; Bus.emit('cloud'); } catch (e) { /* offline or not signed in: local saves still work */ } })();
-function cloudPush(slot, data) { if (!CLOUD.db) return; CLOUD.pending = { slot, data }; if (CLOUD.timer) return; CLOUD.timer = setTimeout(async () => { CLOUD.timer = null; const p = CLOUD.pending; CLOUD.pending = null; try { await CLOUD.db.doc('data/users/' + CLOUD.id + '/slot' + p.slot).set({ json: JSON.stringify(p.data), t: p.data.t }); } catch (e) { /* try again at the next save */ } }, 4000); }
-async function cloudPull(slot) { if (!CLOUD.db) return null; try { const s = await CLOUD.db.doc('data/users/' + CLOUD.id + '/slot' + slot).get(); if (!s.exists) return null; return JSON.parse(s.data().json); } catch (e) { return null; } }
+// A journey already in the account is never written over by a different one: whichever is being played moves to a free slot.
+const CLOUD = { db: null, id: null, pending: null, timer: null, busy: false, state: 'none', clear: {}, replace: {}, fail: false, held: false, run: 0 };
+const cloudDoc = k => CLOUD.db.doc('data/users/' + CLOUD.id + '/slot' + k);
+async function cloudGet(k) { const s = await cloudDoc(k).get(); return s.exists ? JSON.parse(s.data().json) : null; }
+const sameRun = (a, b) => (a.jid || '') === (b.jid || '') && a.seed === b.seed && ((a.flags || {}).starter || '') === ((b.flags || {}).starter || '');
+const follows = (n, o) => sameRun(n, o) && n.hours >= o.hours - 0.02; // the same journey, at least as far along
+async function cloudStart() {
+  const use = window.claude && window.claude.use; if (!use || CLOUD.state === 'asking') return; const run = ++CLOUD.run, was = CLOUD.state; CLOUD.state = 'asking'; Bus.emit('cloudstate');
+  const late = setTimeout(() => { if (CLOUD.state === 'asking' && CLOUD.run === run) { CLOUD.state = 'off'; Bus.emit('cloudstate'); } }, 15000);
+  try { const [db, user] = await Promise.all([use('db'), use('user')]); if (!db || !user) throw new Error('no account here'); CLOUD.id = await user.id(); CLOUD.db = db; for (const k of [1, 2, 3]) { const c = await cloudGet(k); if (c) await cloudMeet(k, c); } CLOUD.state = 'ok'; CLOUD.fail = false; }
+  catch (e) { CLOUD.state = 'off'; }
+  clearTimeout(late); if (CLOUD.state !== was || CLOUD.state === 'ok') Bus.emit('cloudstate');
+}
+async function cloudMeet(k, c) { // an account journey and whatever this device holds in the same slot
+  const l = localGet(k), playing = !G.mode.title && G.slot === k; if (!l) { if (!playing) localPut(k, c); return; }
+  if (follows(c, l)) { if (c.t > l.t && !playing) localPut(k, c); } else if (!follows(l, c)) await cloudAside(k, l, c);
+}
+async function cloudAside(k, mine, c) { // two different journeys want one slot: the account's keeps it and this one takes a free one
+  for (const f of [1, 2, 3]) { if (f === k || localGet(f) || await cloudGet(f)) continue; localPut(f, mine); localPut(k, c); if (CLOUD.pending && CLOUD.pending.slot === k) CLOUD.pending.slot = f; if (!G.mode.title && G.slot === k) { G.slot = f; toast(`Your account already had another journey in slot ${k}, so this one is now in slot ${f}. Both are safe.`, true); } return f; }
+  return 0;
+}
+function cloudPush(slot, data) { if (CLOUD.state === 'none') return; CLOUD.pending = { slot, data }; if (!CLOUD.timer) CLOUD.timer = setTimeout(cloudSend, 4000); }
+async function cloudSend() {
+  CLOUD.timer = null; if (CLOUD.busy) { CLOUD.timer = setTimeout(cloudSend, 2000); return; } const p = CLOUD.pending; if (!p) return; if (CLOUD.state !== 'ok') { CLOUD.fail = true; cloudStart(); return; } CLOUD.pending = null; CLOUD.busy = true;
+  try { let k = p.slot; if (!CLOUD.clear[k]) { const c = await cloudGet(k), r = CLOUD.replace[k]; if (c && !follows(p.data, c) && !(r && sameRun(r, c))) k = await cloudAside(k, p.data, c); }
+    CLOUD.held = !k; if (k) { await cloudDoc(k).set({ json: JSON.stringify(p.data), t: p.data.t }); CLOUD.clear[k] = true; delete CLOUD.replace[k]; } CLOUD.fail = false;
+  } catch (e) { CLOUD.fail = true; /* tried again at the next save */ } finally { CLOUD.busy = false; }
+}
+function slotReplaced(k) { const was = localGet(k); if (was) CLOUD.replace[k] = { jid: was.jid, seed: was.seed, flags: { starter: (was.flags || {}).starter } }; } // you chose to write over this one
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { CLOUD.clear = {}; if (CLOUD.state === 'off') cloudStart(); } }); // it may have been played elsewhere meanwhile
+addEventListener('online', () => { if (CLOUD.state === 'off') cloudStart(); });
 // Some viewers (a file opened straight from a chat or a downloads list) refuse storage. There a journey is held for the sitting only, and the game says so.
 const MEM = {}, STORE_OK = (() => { try { localStorage.setItem(SAVE_KEY + '.probe', '1'); localStorage.removeItem(SAVE_KEY + '.probe'); return true; } catch (e) { return false; } })();
 function localGet(slot) { try { const s = localStorage.getItem(SAVE_KEY + slot); if (s) return JSON.parse(s); } catch (e) { /* fall through to this sitting's copy */ } return MEM[slot] || null; }
 function localPut(slot, data) { try { localStorage.setItem(SAVE_KEY + slot, JSON.stringify(data)); return true; } catch (e) { MEM[slot] = data; return false; } }
+let _keptStore = false;
+function keepStore() { if (_keptStore) return; _keptStore = true; try { if (matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* not offered here */ } } // asks the phone not to clear an installed game's saves when it tidies up
 function saveGame(loud) {
   if (G.mode.title || !G.party.length || G.mode.battle) return; const data = serialize();
-  const kept = localPut(G.slot, data); cloudPush(G.slot, data); const msg = CLOUD.db ? (kept ? 'Saved to this device and your account.' : 'Saved to your account.') : kept ? 'Saved on this device.' : 'This viewer cannot keep journeys. Copy a save code from System before you close it.'; if (loud) toast(msg); return msg;
+  const kept = localPut(G.slot, data); cloudPush(G.slot, data); keepStore(); const here = kept ? 'Saved on this device.' : ''; const msg = CLOUD.state === 'ok' && !CLOUD.fail ? (CLOUD.held ? here + ' All three slots in your account hold other journeys, so this one is not there.' : kept ? 'Saved to this device and your account.' : 'Saved to your account.') : CLOUD.state !== 'none' && kept ? 'Saved on this device. Your account has not answered yet, and will be tried again.' : kept ? here : 'This viewer cannot keep journeys. Copy a save code from System before you close it.'; if (loud) toast(msg); return msg;
 }
 function loadState(d, slot) {
-  Object.assign(G, { seed: d.seed, slot, rules: d.rules || {}, rand: !!(d.rules && d.rules.rand), ngp: d.ngp || 0, story: d.story, hours: d.hours, coin: d.coin, inv: d.inv, alm: d.alm, flags: d.flags, camps: d.camps, req: d.req || {}, stats: d.stats, sel: d.sel, party: d.party, box: d.box, picked: d.picked || {}, rankClaimed: d.rankClaimed || 0, surge: d.surge || null, ended: !!d.ended, region: REGIONS[d.region] ? d.region : 'reach', bond: d.bond || {}, seenMap: d.seenMap || {}, pin: d.pin || null }); resetSeen();
+  Object.assign(G, { jid: d.jid, seed: d.seed, slot, rules: d.rules || {}, rand: !!(d.rules && d.rules.rand), ngp: d.ngp || 0, story: d.story, hours: d.hours, coin: d.coin, inv: d.inv, alm: d.alm, flags: d.flags, camps: d.camps, req: d.req || {}, stats: d.stats, sel: d.sel, party: d.party, box: d.box, picked: d.picked || {}, rankClaimed: d.rankClaimed || 0, surge: d.surge || null, ended: !!d.ended, region: REGIONS[d.region] ? d.region : 'reach', bond: d.bond || {}, seenMap: d.seenMap || {}, pin: d.pin || null }); resetSeen();
   if (G.story >= 1 && !G.flags.pro) { G.flags.pro = 4; G.flags.chart = 1; } // journeys begun before the opening was written carry straight on
   Object.assign(G.opt, d.opt || {}); UID = Math.max(UID, d.uid || 1); P.hp = d.hp || 6; P.maxHp = 6; { const f = RS / (d.ws || 1); P.x = d.pos[0] * f; P.z = d.pos[1] * f; P.yaw = d.pos[2]; if (f !== 1 && G.pin) { G.pin.x *= f; G.pin.z *= f; } } // a journey saved when the lands were smaller is carried out to the same place on the larger ground;
 }
@@ -7831,7 +7878,7 @@ async function unpackSave(code) {
   const d = JSON.parse(new TextDecoder().decode(u8)); if (!d || d.v !== 1 || !Array.isArray(d.party) || !d.party.length || !d.seed) throw new Error('not a journey'); return d;
 }
 function saveMoveHtml() {
-  return `<div class="card"><b>This journey on another phone</b><p class="muted" style="margin:2px 0 8px">${CLOUD.db ? 'Opened inside Claude, your journeys are kept with your account as well as on this device, so they are waiting on any phone you sign in on.' : STORE_OK ? 'This copy keeps its journeys on this device only.' : 'This viewer cannot keep journeys after you close it.'} A save code carries a journey anywhere, and makes a spare.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button class="mbtn" data-sv="copy">Copy save code</button><button class="mbtn alt" data-sv="file">Save as a file</button><button class="mbtn alt" data-sv="load">Load a save code</button></div>${SV.msg ? `<p style="margin-top:8px"><b>${esc(SV.msg)}</b></p>` : ''}${SV.show ? `<textarea id="svBox" readonly rows="4" style="width:100%;margin-top:6px;border-radius:10px;padding:8px;font:11px monospace;box-sizing:border-box">${esc(SV.code)}</textarea>` : ''}</div>`;
+  return `<div class="card"><b>This journey on another phone</b><p class="muted" style="margin:2px 0 8px">${CLOUD.state === 'ok' ? 'Opened inside Claude, your journeys are kept with your account as well as on this device, so they are waiting on any phone you sign in on.' : STORE_OK ? 'This copy keeps its journeys on this device only.' : 'This viewer cannot keep journeys after you close it.'} A save code carries a journey anywhere, and makes a spare.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button class="mbtn" data-sv="copy">Copy save code</button><button class="mbtn alt" data-sv="file">Save as a file</button><button class="mbtn alt" data-sv="load">Load a save code</button></div>${SV.msg ? `<p style="margin-top:8px"><b>${esc(SV.msg)}</b></p>` : ''}${SV.show ? `<textarea id="svBox" readonly rows="4" style="width:100%;margin-top:6px;border-radius:10px;padding:8px;font:11px monospace;box-sizing:border-box">${esc(SV.code)}</textarea>` : ''}</div>`;
 }
 async function saveTool(what) {
   if (what === 'load') { saveGame(); SV.msg = ''; SV.show = false; closeMenu(); TITLE.view = 'code'; TITLE.msg = ''; TITLE.code = ''; Bus.emit('toTitle'); return; }
@@ -7846,10 +7893,10 @@ async function saveTool(what) {
     } else try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([SV.code], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); SV.msg = 'Sent to your downloads as ' + name + '. If nothing arrived, use Copy save code instead.'; } catch (e) { SV.msg = 'This browser would not make a file. Use Copy save code instead.'; }
     rerender(); }
 }
-function titleCodeHtml(saves) { const k = TITLE.opts.slot; return `<h2 style="font-size:30px">Load a save code</h2><div class="col" style="width:min(420px,92vw);text-align:left"><div class="slots">Paste a code copied from System on another phone, or choose a journey file.</div><textarea id="tCode" rows="4" placeholder="CW2..." style="width:100%;border-radius:10px;padding:8px;font:11px monospace;box-sizing:border-box">${esc(TITLE.code || '')}</textarea><div><b>Into slot</b><br><span class="seg" style="background:rgba(247,248,248,.15);margin-top:4px">${[1, 2, 3].map(i => `<button data-slot="${i}" class="${k === i ? 'on' : ''}" style="${k === i ? 'background:#A8741A' : ''}">${i}${saves[i - 1] ? ' (in use)' : ''}</button>`).join('')}</span></div><div class="slots">${esc(TITLE.msg || (saves[k - 1] ? 'Slot ' + k + ' holds ' + slotInfo(saves[k - 1]) + '. Loading a code here replaces it.' : 'Slot ' + k + ' is empty.'))}</div><button class="btn pri" data-codego="1">Load it</button><button class="btn" data-codefile="1">Choose a journey file</button><button class="btn" data-back="1">Back</button></div>`; }
+function titleCodeHtml(saves) { const k = TITLE.opts.slot; return `<h2 style="font-size:30px">Load a save code</h2><div class="col form"><div class="slots wide">Paste a code copied from System on another phone, or choose a journey file.</div><textarea id="tCode" class="wide" rows="3" placeholder="CW2..." style="width:100%;border-radius:10px;padding:8px;font:11px monospace;box-sizing:border-box">${esc(TITLE.code || '')}</textarea><div><b>Into slot</b><br><span class="seg" style="background:rgba(247,248,248,.15);margin-top:4px">${[1, 2, 3].map(i => `<button data-slot="${i}" class="${k === i ? 'on' : ''}" style="${k === i ? 'background:#A8741A' : ''}">${i}${saves[i - 1] ? ' (in use)' : ''}</button>`).join('')}</span></div><div class="slots">${esc(TITLE.msg || (saves[k - 1] ? 'Slot ' + k + ' holds ' + slotInfo(saves[k - 1]) + '. Loading a code here replaces it.' : 'Slot ' + k + ' is empty.'))}</div><button class="btn pri wide" data-codego="1">Load it</button><button class="btn" data-codefile="1">Choose a journey file</button><button class="btn" data-back="1">Back</button></div>`; }
 async function titleCodeGo() {
   const txt = ($('tCode') || {}).value || ''; TITLE.code = txt; let d; try { d = await unpackSave(txt); } catch (e) { TITLE.msg = 'That is not a whole Cairnwild save code. Copy all of it and try again.'; renderTitle(); return; }
-  d.t = Date.now(); localPut(TITLE.opts.slot, d);
+  d.t = Date.now(); slotReplaced(TITLE.opts.slot); localPut(TITLE.opts.slot, d);
   cloudPush(TITLE.opts.slot, d); TITLE.code = ''; TITLE.msg = ''; TITLE.view = 'main'; renderTitle(); Bus.emit('sfx', 'level');
 }
 function titleCodeFile() { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.txt,text/plain'; inp.onchange = async () => { const f = inp.files && inp.files[0]; if (!f) return; TITLE.code = (await f.text()).trim(); TITLE.msg = ''; renderTitle(); }; inp.click(); }
@@ -7877,7 +7924,7 @@ async function wroughtYields(bt, w) {
 let _aimKey = '';
 function aimTag(w, look) {
   const el = $('aimTag'); if (!el) return; const key = w ? w.c.uid + look + (w.unaware ? 1 : 0) : ''; if (key === _aimKey) return; _aimKey = key; el.classList.toggle('hide', !w); if (!w) return;
-  el.className = 'tag ' + look; el.innerHTML = `<b>${esc(KIN[w.c.sp].n)}</b> · level ${w.c.lv}${w.c.alpha ? ' · giant' : ''}<small>${look === 'fight' ? 'Too strong to bind from here. Send a kin and fight it.' : look === 'hard' ? 'Stronger than your kin. Hard to bind.' : w.unaware ? 'Has not seen you. A good moment.' : 'Watching you.'}</small>`;
+  el.className = 'kinlabel ' + look; el.innerHTML = `<b>${esc(KIN[w.c.sp].n)}</b> · level ${w.c.lv}${w.c.alpha ? ' · giant' : ''}<small>${look === 'fight' ? 'Too strong to bind from here. Send a kin and fight it.' : look === 'hard' ? 'Stronger than your kin. Hard to bind.' : w.unaware ? 'Has not seen you. A good moment.' : 'Watching you.'}</small>`;
 }
 // ---------- a word on walking into a new land, and a plain warning when it is beyond you ----------
 let _landNow = '', _landT = 0;
@@ -8020,15 +8067,16 @@ function showTitle() {
   G.mode = { title: true }; $('hud').classList.add('hide'); $('bt').classList.add('hide'); $('menu').classList.add('hide'); $('dlg').classList.add('hide'); CAM.cine = null; AU.mode = 'title'; AU.battle = false; renderTitle(); $('title').classList.remove('hide');
 }
 function renderTitle() {
-  const saves = [1, 2, 3].map(localGet), el = $('title'), done = saves.some(s => s && s.flags && s.flags.finale);
+  const saves = [1, 2, 3].map(localGet), el = $('title'); el.classList.toggle('main', TITLE.view === 'main'); const done = saves.some(s => s && s.flags && s.flags.finale);
   if (TITLE.view === 'main') {
     const has = saves.map((s, i) => s && !s.ended ? i + 1 : 0).filter(Boolean).sort((a, b) => saves[b - 1].t - saves[a - 1].t);
-    el.innerHTML = `<h1>Cairnwild</h1><div class="tag">Seven cairns have fallen silent. Walk the Reach, befriend its kin, and find out why.</div><div class="col">${has.map((k, i) => `<button class="btn ${i === 0 ? 'pri' : ''}" data-load="${k}">${i === 0 ? 'Continue' : 'Journey ' + k}<div class="slots">${esc(slotInfo(saves[k - 1]))}</div></button>`).join('')}<button class="btn ${has.length ? '' : 'pri'}" data-new="1">New journey</button><button class="btn" data-code="1">Load a save code</button>${UPD.ready ? '<button class="btn pri" data-update="1">Update to the new version</button>' : ''}</div><div class="slots">${CLOUD.db ? 'Saves are kept on this device and in your account.' : STORE_OK ? 'Saves are kept on this device.' : 'This viewer cannot keep journeys after you close it. Carry them with a save code: Copy save code under System, and Load a save code here.'}</div>`;
+    const asking = CLOUD.state === 'asking', where = CLOUD.state === 'ok' ? 'Saves are kept on this device and in your account.' : asking ? '' : CLOUD.state === 'off' ? 'Your account could not be reached, so only journeys saved on this device are listed.' : STORE_OK ? 'Saves are kept on this device.' : 'This viewer cannot keep journeys after you close it. Carry them with a save code: Copy save code under System, and Load a save code here.';
+    el.innerHTML = `<div class="ttl"><h1>Cairnwild</h1><p class="lede">Seven cairns have fallen silent. Walk the Reach, befriend its kin, and find out why.</p></div><div class="col">${UPD.ready ? '<button class="btn pri" data-update="1">Update to the new version</button>' : ''}${asking ? '<div class="look"><i></i>Looking for your journeys</div>' : ''}${has.map((k, i) => `<button class="btn ${i === 0 ? 'pri' : ''}" data-load="${k}">${i === 0 ? 'Continue' : 'Journey ' + k}<div class="slots">${esc(slotInfo(saves[k - 1]))}</div></button>`).join('')}<button class="btn ${has.length || asking ? '' : 'pri'}" data-new="1">New journey</button><button class="btn" data-code="1">Load a save code</button>${CLOUD.state === 'off' ? '<button class="btn" data-again="1">Look for my journeys again</button>' : ''}</div><div class="slots foot">${where}${!has.length && !asking && STORE_OK ? ' Played somewhere else? Open the game there, choose System, then Copy save code, and load it here.' : ''}</div>`;
   } else if (TITLE.view === 'code') { el.innerHTML = titleCodeHtml(saves);
   } else {
     const o = TITLE.opts;
-    el.innerHTML = `<h2 style="font-size:30px">New journey</h2><div class="col" style="width:min(380px,90vw);text-align:left">
-    <div><b>Save slot</b>${[1, 2, 3].every(k => saves[k - 1]) ? '<br><span class="muted">All three slots hold a journey. The one you choose here will be replaced.</span>' : ''}<br><span class="seg" style="background:rgba(247,248,248,.15);margin-top:4px">${[1, 2, 3].map(k => `<button data-slot="${k}" class="${o.slot === k ? 'on' : ''}" style="${o.slot === k ? 'background:#A8741A' : ''}">${k}${saves[k - 1] ? ' (in use)' : ''}</button>`).join('')}</span></div>
+    el.innerHTML = `<h2 style="font-size:30px">New journey</h2><div class="col form">
+    <div class="wide"><b>Save slot</b>${[1, 2, 3].every(k => saves[k - 1]) ? '<br><span class="muted">All three slots hold a journey. The one you choose here will be replaced.</span>' : ''}<br><span class="seg" style="background:rgba(247,248,248,.15);margin-top:4px">${[1, 2, 3].map(k => `<button data-slot="${k}" class="${o.slot === k ? 'on' : ''}" style="${o.slot === k ? 'background:#A8741A' : ''}">${k}${saves[k - 1] ? ' (in use)' : ''}</button>`).join('')}</span></div>
     <button class="btn" data-tog="rand" style="text-align:left">${o.rand ? '◆' : '◇'} Shuffled Reach<div class="slots">A new land: biomes rearranged, different kin in every habitat, a surprise trio to choose from.</div></button>
     <button class="btn" data-tog="last" style="text-align:left">${o.last ? '◆' : '◇'} Last Light<div class="slots">A kin that falls in battle is gone for good. For a tense second journey.</div></button>
     ${done ? `<button class="btn" data-tog="ngp" style="text-align:left">${o.ngp ? '◆' : '◇'} Carry my Almanac forward<div class="slots">Keeps your research and pasture. Wild kin and keepers are stronger.</div></button>` : ''}
@@ -8038,26 +8086,26 @@ function renderTitle() {
 $('title').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset; Bus.emit('gesture'); Bus.emit('sfx', 'click');
   if (d.update) { updApply(); return; }
-  if (d.new) { TITLE.view = 'new'; const saves = [1, 2, 3].map(localGet); TITLE.opts.slot = [1, 2, 3].find(k => !saves[k - 1]) || 1; renderTitle(); }
+  if (d.again) { cloudStart(); return; }
+  if (d.new) { TITLE.view = 'new'; TITLE.chose = false; const saves = [1, 2, 3].map(localGet); TITLE.opts.slot = [1, 2, 3].find(k => !saves[k - 1]) || 1; renderTitle(); }
   else if (d.back) { TITLE.view = 'main'; TITLE.msg = ''; renderTitle(); }
   else if (d.code) { const saves = [1, 2, 3].map(localGet); TITLE.view = 'code'; TITLE.msg = ''; TITLE.code = ''; TITLE.opts.slot = [1, 2, 3].find(k => !saves[k - 1]) || 1; renderTitle(); }
   else if (d.codego) { await titleCodeGo(); }
   else if (d.codefile) { titleCodeFile(); }
-  else if (d.slot) { const b = $('tCode'); if (b) TITLE.code = b.value; TITLE.msg = ''; TITLE.opts.slot = +d.slot; renderTitle(); }
+  else if (d.slot) { TITLE.chose = true; const b = $('tCode'); if (b) TITLE.code = b.value; TITLE.msg = ''; TITLE.opts.slot = +d.slot; renderTitle(); }
   else if (d.tog) { TITLE.opts[d.tog] = !TITLE.opts[d.tog]; renderTitle(); }
   else if (d.load) { const s = localGet(+d.load); if (s) startGame(() => loadState(s, +d.load), false); }
-  else if (d.go) { const o = TITLE.opts, prev = [1, 2, 3].map(localGet).filter(s => s && s.flags && s.flags.finale).sort((a, b) => b.t - a.t)[0]; const carry = o.ngp && prev;
+  else if (d.go) { slotReplaced(TITLE.opts.slot); const o = TITLE.opts, prev = [1, 2, 3].map(localGet).filter(s => s && s.flags && s.flags.finale).sort((a, b) => b.t - a.t)[0]; const carry = o.ngp && prev;
     const seed = o.rand || carry ? (Date.now() % 2147480000) + 7 : 20261225;
     startGame(() => newState({ seed, slot: o.slot, rand: o.rand, last: o.last, ngp: carry ? (prev.ngp || 0) + 1 : 0, alm: carry ? prev.alm : null, box: carry ? prev.box.concat(prev.party).filter(c => c.gleam) : null, stats: carry ? prev.stats : null }), true); TITLE.view = 'main'; }
 });
 async function startGame(prepare, fresh) {
-  await loadShow(fresh ? 'A new journey' : 'Picking up the journey'); $('title').classList.add('hide'); prepare(); G.mode = {}; _rankShown = -1; $('loadT').textContent = REGIONS[fresh ? 'reach' : G.region || 'reach'].n; await loadRun(enterWorldSteps(fresh)); P.busy = !!fresh; syncStory(); $('hud').classList.remove('hide'); refreshHud(); await loadHide(); if (!STORE_OK && !CLOUD.db) toast('This viewer cannot keep journeys. Copy a save code from System before you close it.', true);
+  await loadShow(fresh ? 'A new journey' : 'Picking up the journey'); $('title').classList.add('hide'); prepare(); G.mode = {}; _rankShown = -1; $('loadT').textContent = REGIONS[fresh ? 'reach' : G.region || 'reach'].n; await loadRun(enterWorldSteps(fresh)); P.busy = !!fresh; syncStory(); $('hud').classList.remove('hide'); refreshHud(); await loadHide(); if (!STORE_OK && CLOUD.state !== 'ok') toast('This viewer cannot keep journeys. Copy a save code from System before you close it.', true);
   if (fresh) { await sleep(300); await coldOpen(); P.busy = false; toast('Move with the left thumb. Drag the right side to look around.'); }
 }
 Bus.on('toTitle', async view => { liveClear(); $('fade').classList.add('on'); await sleep(450); clearActors(); if (P.model) { scene.remove(P.model.group); P.model = null; } TITLE.view = view === 'new' ? 'new' : 'main'; if (view === 'new') { const free = [1, 2, 3].find(k => !localGet(k)); TITLE.opts.slot = free || TITLE.opts.slot; TITLE.full = !free; } showTitle(); $('fade').classList.remove('on'); });
-Bus.on('cloud', async () => { // bring down any newer saves from the account, then refresh the title list
-  for (const k of [1, 2, 3]) { const c = await cloudPull(k), l = localGet(k); if (c && (!l || c.t > l.t)) localPut(k, c); }
-  if (G.mode.title) renderTitle();
+Bus.on('cloudstate', () => { // the account has answered, or has not: show what is there
+  if (!G.mode.title || TITLE.view === 'code') return; if (TITLE.view === 'new' && !TITLE.chose) TITLE.opts.slot = [1, 2, 3].find(k => !localGet(k)) || TITLE.opts.slot; renderTitle();
 });
 
 function frame(dt) {
@@ -8107,8 +8155,8 @@ function boot(hot) {
     const back = !(hot && hot.save) && !window.__TEST_NORESUME ? liveSlot() : 0; // the phone dropped the game while it was hidden: carry straight on
     if (hot && hot.save) { startGame(() => loadState(hot.save, hot.save.slot || 1), false); } else if (back) { const s = localGet(back); startGame(() => loadState(s, back), false).then(() => toast('Picked up where you left off.')); } else showTitle();
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => (G.mode.title || !G.party.length) ? {} : { save: Object.assign(serialize(), { slot: G.slot }) });
-    liveInit(); updInit();
-    window.__cw = { AU, sceneryStock, rideKin, hushAudio, musicTick, enterWorld, ARENAS, AR, arenaFoe, arenaOn, arenaOff, arenaBout, arenaLeave, arenaFly, fireworks, BUI, GROUND, ARENA, groundNear, hardAt, freeRect, pickView, kinSpan, SCN, drawScenery, layChunk, updateChunks, placeBattler, battleCam, fxClear, FXM, MOVE_FX, lampsLit, kindleLamp, DEEPLAMPS, planBase, PLAN_BASE, SHAPES, battleOrbit, insideBuilt, clearSpot, loadShow, loadHide, updLook, menuNote, autoSolid, solidAt, roomOf, standClear, indoorFit, BV, hallSolved, hallShow, INDOOR, HALL, HALLDYN, hallLocal, indoorAt, hallTick, collide, addBox, blockAt, colDepth, questLeads, HALLS, HALL_TRIALS, hallUse, hallOf, cairnOf, hallState, hallOpen, hallNodes, hallAt, hallWhere, cairnsAwake, talkCairn, lampSeq, beamPath, spawnHalls, questNow, sagaQuest, talkTo, UPD, updCheck, updReady, liveSlot, liveMark, liveClear, LIFE, CINE, coldOpen, theChoosing, giantScene, cairnWakes, stageOn, stageOff, landCard, marenGuide, innTalk, bindChance, overmatch, SPAWN, xpTotal, xpYield, xpShare, landLevel, KEEPERS, updateChunks, BIOMES, biomeAt, STORE_OK, wroughtMet, standable, nearestInteract, packSave, unpackSave, serialize, saveGame, localGet, TITLE, renderTitle, INPUT, FINDS, buildFinds, digUp, openCache, drumSpin, KEEPERS_OF, CATCH, FOSSILS, readyList, atRest, aspKnown, dexNotes, spawnExtras, throwThing, ringLv, aspectMult, Battle, courtTeam, COURT, ringTeam, maxHp, KIN_LIST, bindChance, makeRng, hashStr, ITEMS, pathDist, TALES, taleAt, taleTalk, taleSpot, taleQuest, spawnTales, growTo, pickSpecies, FARWARDS, farQuest, TOWN_FOLK, FAR_TALK, mountPace, G, P, W, ACT, CAM, WX, INPUT, KIN, frame, runBattle, spawnWild, makeKin, saveGame, startGame, newState, Bus, heightAt, biomeAt, throwThing, overworldBind, openMenu, closeMenu, give, healAll, addKin, renderer, TWEENS, ICONS, removeWild, revealKin, MODELS, questNow, questTarget, questLeads, folkWaiting, enterRegion, openChart, closeChart, CHART, REGIONS, HAUNTS, FOLK, FIELD, KNACKS, kinKnacks, GLEAN, COURT, sagaQuest, courtWon, vaneWon, useItemOn, SHARD, moveFx, MOVES, BV, camera, courtTeam, lookNow, setLook, spawnPeople, keepersBeaten, wayTarget, PAGES, WARDENS, SEEN, syncStory };
+    cloudStart(); liveInit(); updInit();
+    window.__cw = { CLOUD, localPut, AU, sceneryStock, rideKin, hushAudio, musicTick, enterWorld, ARENAS, AR, arenaFoe, arenaOn, arenaOff, arenaBout, arenaLeave, arenaFly, fireworks, BUI, GROUND, ARENA, groundNear, hardAt, freeRect, pickView, kinSpan, SCN, drawScenery, layChunk, updateChunks, placeBattler, battleCam, fxClear, FXM, MOVE_FX, lampsLit, kindleLamp, DEEPLAMPS, planBase, PLAN_BASE, SHAPES, battleOrbit, insideBuilt, clearSpot, loadShow, loadHide, updLook, menuNote, autoSolid, solidAt, roomOf, standClear, indoorFit, BV, hallSolved, hallShow, INDOOR, HALL, HALLDYN, hallLocal, indoorAt, hallTick, collide, addBox, blockAt, colDepth, questLeads, HALLS, HALL_TRIALS, hallUse, hallOf, cairnOf, hallState, hallOpen, hallNodes, hallAt, hallWhere, cairnsAwake, talkCairn, lampSeq, beamPath, spawnHalls, questNow, sagaQuest, talkTo, UPD, updCheck, updReady, liveSlot, liveMark, liveClear, LIFE, CINE, coldOpen, theChoosing, giantScene, cairnWakes, stageOn, stageOff, landCard, marenGuide, innTalk, bindChance, overmatch, SPAWN, xpTotal, xpYield, xpShare, landLevel, KEEPERS, updateChunks, BIOMES, biomeAt, STORE_OK, wroughtMet, standable, nearestInteract, packSave, unpackSave, serialize, saveGame, localGet, TITLE, renderTitle, INPUT, FINDS, buildFinds, digUp, openCache, drumSpin, KEEPERS_OF, CATCH, FOSSILS, readyList, atRest, aspKnown, dexNotes, spawnExtras, throwThing, ringLv, aspectMult, Battle, courtTeam, COURT, ringTeam, maxHp, KIN_LIST, bindChance, makeRng, hashStr, ITEMS, pathDist, TALES, taleAt, taleTalk, taleSpot, taleQuest, spawnTales, growTo, pickSpecies, FARWARDS, farQuest, TOWN_FOLK, FAR_TALK, mountPace, G, P, W, ACT, CAM, WX, INPUT, KIN, frame, runBattle, spawnWild, makeKin, saveGame, startGame, newState, Bus, heightAt, biomeAt, throwThing, overworldBind, openMenu, closeMenu, give, healAll, addKin, renderer, TWEENS, ICONS, removeWild, revealKin, MODELS, questNow, questTarget, questLeads, folkWaiting, enterRegion, openChart, closeChart, CHART, REGIONS, HAUNTS, FOLK, FIELD, KNACKS, kinKnacks, GLEAN, COURT, sagaQuest, courtWon, vaneWon, useItemOn, SHARD, moveFx, MOVES, BV, camera, courtTeam, lookNow, setLook, spawnPeople, keepersBeaten, wayTarget, PAGES, WARDENS, SEEN, syncStory };
     if (!window.__TEST) requestAnimationFrame(loop);
   } catch (e) { $('bootMsg').textContent = 'Cairnwild could not start: ' + e.message; console.error(e); }
 }
