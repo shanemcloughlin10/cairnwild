@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<script>window.CW_APP = 1; window.CW_STAMP = "d2a749952d";</script>
+<script>window.CW_APP = 1; window.CW_STAMP = "297911f7ce";</script>
 
 <meta name="claude:search" content="Cairnwild is an original 3D open-world creature-collecting adventure game played in the browser, built for phones. You roam a wild frontier, sneak through tall grass, throw sigil stones to bind creatures called kin, fight turn-based battles, craft gear, fill a field almanac and wake seven cairns. Stylised 3D look with soft lighting and glow, day and night, weather, mounts, over 200 creatures and replay modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,7 +153,7 @@ body.cinema #bars i{height:11vh}
 body.upd #toasts{margin-top:36px}
 body.cinema #dlg{background:rgba(11,13,18,.62);border-color:transparent;text-align:center;bottom:calc(var(--sb) + 1.6vh)}body.cinema #dlgOpts{justify-content:center}body.cinema #toasts{display:none}
 #cineTitle{position:fixed;left:0;right:0;top:30%;text-align:center;z-index:26;pointer-events:none;opacity:0;transition:opacity .9s;font-family:var(--display);color:#f7f8f8;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6);padding:0 6vw}
-#cineTitle.on{opacity:1}#cineTitle b{display:block;font-size:clamp(30px,6.4vw,58px);letter-spacing:.05em;font-weight:600}#cineTitle span{display:block;margin-top:4px;font-family:var(--ui);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#ffe9a0}
+#cineTitle.kin{top:15%}#cineTitle.kin span{display:inline-block;margin-top:8px;padding:4px 16px;border-radius:999px;color:#fff;font-size:15px;letter-spacing:.14em;text-shadow:none}#cineTitle.on{opacity:1}#cineTitle b{display:block;font-size:clamp(30px,6.4vw,58px);letter-spacing:.05em;font-weight:600}#cineTitle span{display:block;margin-top:4px;font-family:var(--ui);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#ffe9a0}
 #cineSkip{position:fixed;right:calc(var(--sr) + 12px);top:calc(var(--st) + 8px);z-index:40;background:rgba(23,26,33,.7);color:#d8dce4;border:1px solid rgba(247,248,248,.25);border-radius:999px;padding:6px 14px;font-size:13px}
 #dlgWho{font-family:var(--display);font-size:17px;color:var(--brassl);margin-bottom:3px}
 #dlgText{font-size:16px;line-height:1.45;min-height:46px;user-select:none}
@@ -176,7 +176,7 @@ body.cinema #dlg{background:rgba(11,13,18,.62);border-color:transparent;text-ali
 #page h2{font-size:22px;margin-bottom:8px}
 #page h3{font-size:17px;margin:14px 0 6px}
 #page p{margin:4px 0 8px;line-height:1.5;color:#2a2f3a}
-.muted{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-size:13px}.pill i{font-style:normal;opacity:.85;margin-left:5px;font-weight:400}
 .row{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--hair)}
 .row:last-child{border-bottom:0}
 .row .grow{flex:1;min-width:0}
@@ -430,20 +430,21 @@ const Bus = { h: {}, on(e, f) { (this.h[e] ||= []).push(f); }, emit(e, ...a) { (
 
 // ===== CAIRNWILD : game data (aspects, moves, traits, kin, items, recipes, story) =====
 const ASPECTS = {
-  Fang:  { c: '#b9a38a', strong: ['Frost', 'Dawn'],  weak: ['Stone', 'Gloom'] },
-  Ember: { c: '#e8673a', strong: ['Bloom', 'Frost'], weak: ['Tide', 'Stone', 'Ember', 'Wyrm'] },
-  Tide:  { c: '#3d8fd6', strong: ['Ember', 'Stone'], weak: ['Bloom', 'Tide', 'Frost', 'Wyrm'] },
-  Bloom: { c: '#5fae4e', strong: ['Tide', 'Stone'],  weak: ['Ember', 'Bloom', 'Gale', 'Wyrm'] },
-  Gale:  { c: '#8fd0c4', strong: ['Bloom', 'Fang'],  weak: ['Stone', 'Storm'] },
-  Stone: { c: '#9a8f7c', strong: ['Ember', 'Storm'], weak: ['Tide', 'Bloom'] },
-  Storm: { c: '#e9c53a', strong: ['Tide', 'Gale'],   weak: ['Stone', 'Bloom', 'Storm', 'Wyrm'] },
-  Frost: { c: '#a9dcf0', strong: ['Gale', 'Bloom', 'Wyrm'],  weak: ['Ember', 'Tide', 'Frost'] },
-  Gloom: { c: '#7a5aa8', strong: ['Fang', 'Dawn'],   weak: ['Gloom', 'Ember'] },
-  Dawn:  { c: '#f4d98a', strong: ['Gloom', 'Storm', 'Wyrm'], weak: ['Dawn', 'Bloom'] },
-  Wyrm:  { c: '#7d63d6', strong: ['Wyrm'], weak: ['Stone', 'Dawn'] },
+  Fang:  { w: "beast", c: '#b9a38a', strong: ['Frost', 'Dawn', 'Gloom'],  weak: ['Stone'] },
+  Ember: { w: "fire", c: '#e8673a', strong: ['Bloom', 'Frost'], weak: ['Tide', 'Stone', 'Ember', 'Wyrm'] },
+  Tide:  { w: "water", c: '#3d8fd6', strong: ['Ember', 'Stone'], weak: ['Bloom', 'Tide', 'Frost', 'Wyrm'] },
+  Bloom: { w: "grass", c: '#5fae4e', strong: ['Tide', 'Stone'],  weak: ['Ember', 'Bloom', 'Gale', 'Wyrm'] },
+  Gale:  { w: "wind", c: '#8fd0c4', strong: ['Bloom', 'Fang'],  weak: ['Stone', 'Storm'] },
+  Stone: { w: "rock", c: '#9a8f7c', strong: ['Ember', 'Storm'], weak: ['Tide', 'Bloom'] },
+  Storm: { w: "lightning", c: '#e9c53a', strong: ['Tide', 'Gale'],   weak: ['Stone', 'Storm', 'Wyrm'] },
+  Frost: { w: "ice", c: '#a9dcf0', strong: ['Gale', 'Bloom', 'Wyrm'],  weak: ['Ember', 'Tide', 'Frost'] },
+  Gloom: { w: "shadow", c: '#7a5aa8', strong: ['Fang', 'Dawn'],   weak: ['Gloom', 'Ember'] },
+  Dawn:  { w: "light", c: '#f4d98a', strong: ['Gloom', 'Storm', 'Wyrm'], weak: ['Dawn', 'Bloom'] },
+  Wyrm:  { w: "dragon", c: '#7d63d6', strong: ['Wyrm'], weak: ['Stone', 'Dawn'] },
 };
 const ASPECT_LIST = Object.keys(ASPECTS);
 function aspectMult(att, defAspects) { let m = 1; for (const d of defAspects) { if (ASPECTS[att].strong.includes(d)) m *= 2; else if (ASPECTS[att].weak.includes(d)) m *= 0.5; } return m; }
+const moveMult = (mv, defAspects) => mv.plain ? 1 : aspectMult(mv.a, defAspects); // the bite that everything is born with favours nobody
 
 const STATS = ['hp', 'atk', 'def', 'mag', 'res', 'spd'];
 const STAT_NAMES = { hp: 'Vigour', atk: 'Might', def: 'Guard', mag: 'Focus', res: 'Ward', spd: 'Pace' };
@@ -452,7 +453,7 @@ const STAT_NAMES = { hp: 'Vigour', atk: 'Might', def: 'Guard', mag: 'Focus', res
 // fx: st=[status, chance], foe/self = stat stage changes (with optional ch), heal, drain, recoil, crit, hexed.
 const M = (n, a, k, p, o = {}) => ({ n, a, k, p, acc: 100, t: 1, ...o });
 const MOVES = {
-  nip: M('Nip', 'Fang', 'S', 35, { t: 0.9 }),
+  nip: M('Nip', 'Fang', 'S', 35, { t: 0.9, plain: 1, d: 'Every kin can do it, and it hurts every kin the same.' }),
   ram: M('Shoulder Ram', 'Fang', 'S', 50),
   pounce: M('Pounce', 'Fang', 'S', 45, { t: 0.6, d: 'So quick the user is ready again almost at once.' }),
   rake: M('Raking Claws', 'Fang', 'S', 65, { crit: 2 }),
@@ -542,6 +543,7 @@ const MOVES = {
   glint: M('Glint', 'Dawn', 'C', 40, { foe: { acc: -1 }, ch: 0.2 }),
   daybreak: M('Daybreak Strike', 'Dawn', 'S', 65),
   auroraveil: M('Aurora Veil', 'Dawn', 'C', 70, { foe: { mag: -1 }, ch: 0.3 }),
+  sunfall: M('Sunfall', 'Dawn', 'S', 95, { t: 1.25 }),
   sunlance: M('Sunlance', 'Dawn', 'C', 85),
   zenith: M('Zenith', 'Dawn', 'C', 120, { acc: 85, t: 1.5 }),
   halo: M('Halo', 'Dawn', 'U', 0, { self: { res: 1 }, heal: 0.25, t: 0.9 }),
@@ -561,7 +563,7 @@ const TIERS = {
   Storm: ['staticsnap', 'arcbite', 'chainspark', 'surgetackle', 'skyfork', 'overcharge', 'numbpulse'],
   Frost: ['rimebreath', 'hoarbite', 'sleetlance', 'glaciercrash', 'whiteout', 'snowcloak', 'coldsnap'],
   Gloom: ['shadeflick', 'ambush', 'hollowhex', 'nightclaw', 'eclipse', 'dreadgaze', 'wane'],
-  Dawn: ['glint', 'daybreak', 'auroraveil', 'daybreak', 'sunlance', 'halo', 'chorus', 'zenith'],
+  Dawn: ['glint', 'daybreak', 'auroraveil', 'sunfall', 'sunlance', 'halo', 'chorus', 'zenith'],
 };
 
 const STATUS = {
@@ -618,7 +620,7 @@ KIN.cindlet.hab = ['ember', 'crag']; KIN.cindlet.odds = 0.28; // the three Lodge
 K('wadeling', 'Wadeling', ['Tide'], [46, 40, 44, 56, 50, 44], { plan: 'bird', sz: 0.6, c: ['#6fb3d9', '#f3f7fa', '#f2a03d', '#bfe9ff'], pat: 'belly', legs: 1.5, neck: 1.2, beak: 'long', tail: 'stub', crest: 'tuft', wings: 'small' }, { ev: { to: 'marshank', lv: 16 }, tr: ['cornered', 'rainborn'], cr: 30, beh: 'docile', d: 'It stands on one leg in the shallows and pretends very hard to be a reed.' });
 K('marshank', 'Marshank', ['Tide'], [62, 52, 58, 78, 70, 65], stage('wadeling', { sz: 1.05, legs: 1.8, neck: 1.5, crest: 'plume', wings: 'bird' }), { ev: { to: 'tidestrider', lv: 34 }, tr: ['cornered', 'rainborn'], cr: 20, ride: 'swim', d: 'It walks so lightly that ponds hold it up. A rider only gets damp boots.' });
 K('tidestrider', 'Tidestrider', ['Tide', 'Gale'], [80, 64, 74, 106, 92, 94], stage('wadeling', { sz: 1.6, legs: 2.0, neck: 1.7, crest: 'plume', wings: 'bird', tail: 'fan', c: ['#3f86c2', '#f3f7fa', '#f2a03d', '#9fe6ff'] }), { tr: ['cornered', 'rainborn'], cr: 10, ride: 'swim', d: 'Its stride leaves rings on the water that keep spreading long after it has gone.' });
-K('bramblet', 'Bramblet', ['Bloom'], [50, 54, 52, 36, 44, 44], { plan: 'quad', sz: 0.55, c: ['#7a5a3c', '#c9a57a', '#4f9a43', '#b6e36a'], pat: 'belly', face: 'tusks', ears: 'leaf', tail: 'stub', back: 'bramble', legs: 0.6, body: [1.15, 1.15, 1.05], head: 1.15 }, { ev: { to: 'thornusk', lv: 16 }, tr: ['cornered', 'thornback'], cr: 30, beh: 'docile', d: 'Seeds stick in its bristles and sprout. It does not seem to mind the garden.' });
+K('bramblet', 'Bramblet', ['Bloom'], [50, 54, 52, 36, 44, 44], { plan: 'quad', sz: 0.55, c: ['#5d7f3c', '#dfe6b0', '#3f8a38', '#b6e36a'], pat: 'belly', face: 'tusks', ears: 'leaf', tail: 'stub', back: 'bramble', legs: 0.6, body: [1.15, 1.15, 1.05], head: 1.15 }, { ev: { to: 'thornusk', lv: 16 }, tr: ['cornered', 'thornback'], cr: 30, beh: 'docile', d: 'Seeds stick in its bristles and sprout. It does not seem to mind the garden.' });
 K('thornusk', 'Thornusk', ['Bloom'], [70, 78, 74, 46, 60, 57], stage('bramblet', { sz: 0.95, back: 'bramble', extras: ['mane'] }), { ev: { to: 'briarboar', lv: 34 }, tr: ['cornered', 'thornback'], cr: 20, d: 'It ploughs up old roots with its tusks and replants what it likes.' });
 K('briarboar', 'Briarboar', ['Bloom', 'Fang'], [96, 108, 98, 56, 78, 74], stage('bramblet', { sz: 1.5, back: 'flowers', extras: ['mane'], c: ['#5e4530', '#c9a57a', '#3f8a3a', '#ff8fb0'] }), { tr: ['cornered', 'thornback'], cr: 10, ride: 'gallop', d: 'A walking hedgerow. Small birds nest on its back and it lets them.' });
 
@@ -1214,6 +1216,72 @@ K('kirune', 'Kirune', ['Dawn', 'Storm'], [100, 96, 92, 128, 112, 126], { plan: '
 K('stormroc', 'Stormroc', ['Gale', 'Storm'], [120, 126, 96, 110, 92, 116], { plan: 'bird', sz: 3.2, c: ['#4a4038', '#d8cdb4', '#f2c12b', '#fff59a'], pat: 'belly', legs: 0.9, beak: 'hook', tail: 'fan', crest: 'plume', wings: 'bird', fly: 1, glowWings: 1, fierce: 1, extras: ['aura2', 'motes'] }, { haunt: 'rocsperch', rar: 4, cr: 5, beh: 'territorial', ride: 'glide', soar: 1, tr: ['stormcaller', 'keeneye'], d: 'Its shadow crosses the Tors a full breath before it does. Herders say it carried off a Tuskmoor once, and brought it back.' });
 K('aurorath', 'Aurorath', ['Wyrm', 'Dawn', 'Gale'], [132, 126, 116, 138, 120, 104], { plan: 'drake', sz: 3.7, c: ['#d8d2c0', '#fffaf0', '#c8a03a', '#ffe9a0'], pat: 'belly', neck: 1.5, head: 1.0, dh: 1.3, frill: 1, dw: 2, wingS: 1.25, spines: 1.3, glowSpines: 1, tailTip: 'blade', glowEyes: 1, extras: ['halo', 'aura', 'aura2', 'flow', 'motes'] }, { cr: 3, beh: 'docile', legend: 1, ride: 'glide', soar: 1, tr: ['dawnblessed', 'stalwart'], xl: [[1, 'oldfury']], sig: 'oldfury', d: 'The Elder Wyrm. It was here before the First Kin sang, and it has one question for everyone who climbs to it.' });
 KIN.kirune.hLv = 74; KIN.stormroc.hLv = 82;
+// ===== Evening out the aspects: fire, storm, ice, beast and dragon kin for the lands that had few or none =====
+// Each family changes body as it grows, and each is at home somewhere its aspect used to be missing.
+const EVENFAM = (hab, a, c, w, lv, stages, o = {}) => FAM({ c, pat: 'belly', ...stages[0][3] }, w, lv.map(l => ({ lv: l })), { hab, cr: 55, beh: 'wary', ...o }, stages.map(([id, n, as, over, d, ex], i) => [id, n, as || a, i ? over : null, d, ex]));
+EVENFAM(['meadow', 'strand', 'wood'], ['Ember', 'Gale'], ['#c8623a', '#ffe8c8', '#7a2f22', '#ffc04d'], [44, 46, 40, 56, 44, 66], [14, 32], [
+  ['wickwren', 'Wickwren', null, { plan: 'bird', sz: 0.38, legs: 0.7, beak: 'short', tail: 'stub', crest: 'none', horns: 'flame', glowHorns: 1, wings: 'bird', fly: 1 }, 'The feather on its head burns like a candle wick and never gets any shorter. Shepherds read by them.'],
+  ['candelark', 'Candelark', null, { plan: 'gull', sz: 0.8, crest: 'plume', horns: 'none', glowHorns: 0, tail: 'fan', c: ['#a8452c', '#ffe0b0', '#5a2420', '#ffb53a'], glowWings: 1 }, 'It sings only after dark, and lights itself first so that you can see who is singing.', { ride: 'glide', rideLv: 26 }],
+  ['girandole', 'Girandole', null, { plan: 'peafowl', sz: 1.35, crest: 'plume', tail: 'plume', c: ['#6a2230', '#ffd9a0', '#e2702a', '#ffe08a'], glowWings: 0, extras: ['motes'] }, 'Forty small flames stand along its tail. It opens the whole fan at dusk, and a village can do its mending by it.']], { cr: 60, beh: 'skittish', tr: ['emberfur', 'keeneye'] });
+EVENFAM(['wood', 'tidewood', 'meadow'], ['Ember', 'Fang'], ['#8a4a2a', '#f0cfa0', '#4a2a1c', '#ff9a3c'], [55, 66, 46, 48, 44, 72], [22], [
+  ['kindlecone', 'Kindlecone', ['Ember'], { plan: 'squirrel', sz: 0.42, legs: 0.6, tail: 'bush', back: 'flame', ears: 'point', head: 1.2 }, 'It buries pine cones that are already alight. The ones it forgets come up as very cross little trees.'],
+  ['resinarten', 'Resinarten', null, { plan: 'weasel', sz: 1.15, body: [0.8, 1.05, 1.0], legs: 1.05, tail: 'flame', back: 'flame', ears: 'round', face: 'fangs', c: ['#5a2c1c', '#f0b878', '#2c1a16', '#ff7a2c'], pat: 'mask', fierce: 1 }, 'Its coat is thick with resin and it knows exactly what that means. It runs the high branches like a lit fuse.', { ride: 'gallop' }]], { cr: 60, tr: ['emberfur', 'swiftstart'] });
+EVENFAM(['mire', 'dusk'], ['Ember', 'Wyrm'], ['#7a3a26', '#ffb060', '#3a2420', '#ff8a3c'], [70, 66, 62, 66, 52, 38], [26], [
+  ['peatoad', 'Peatoad', ['Ember'], { plan: 'frog', sz: 0.55, eyes: 1.2, glowBelly: 1, back: 'flame' }, 'It swallowed a peat fire one dry summer and has been warm ever since. Damp socks may be left on it overnight.'],
+  ['fumaroc', 'Fumaroc', null, { plan: 'croc', sz: 1.7, back: 'flame', legs: 0.8, tail: 'none', c: ['#33262a', '#c87848', '#1f1a1e', '#ff6a2a'], pat: 'bands', glowEyes: 1, glowBelly: 1, fierce: 1, heavy: 1 }, 'Steam over still water means one of two things. The other one is a hot spring.', { ride: 'swim' }]], { cr: 50, beh: 'territorial', tr: ['emberfur', 'thickhide'] });
+EVENFAM(['frost'], ['Frost', 'Ember'], ['#dfe6ee', '#ffa860', '#8a5a4a', '#ff9a4a'], [84, 74, 72, 50, 60, 40], [32], [
+  ['hearthcub', 'Hearthcub', null, { plan: 'bear', sz: 0.6, ears: 'round', tail: 'stub', legs: 0.75, glowBelly: 1, head: 1.2 }, 'Snow outside, embers inside. Lost climbers are found asleep against them, perfectly well and rather embarrassed.'],
+  ['kilnyeti', 'Kilnyeti', null, { plan: 'ape', sz: 1.9, arms: 1.35, horns: 'ram', back: 'snow', heavy: 1, glowBelly: 1, glowEyes: 1, c: ['#c8d4e2', '#ff9a50', '#6a3a30', '#ff7a2c'], extras: ['mane', 'brow'], fierce: 1 }, 'There is a fire in its chest that it banks every evening. The passes stay open because it sits in them.', { ride: 'gallop' }]], { cr: 45, beh: 'docile', tr: ['frostveil', 'emberfur'] });
+EVENFAM(['hollow', 'dusk', 'crag'], ['Dawn', 'Ember'], ['#e8d8b8', '#fff6e0', '#b8862a', '#ffb53a'], [55, 40, 60, 84, 82, 54], [36], [
+  ['votivette', 'Votivette', null, { plan: 'lamp', sz: 0.48, pat: 'none', hover: 1.0, glowBody: 1 }, 'Somebody lit it for somebody else, a long time ago. It is still keeping the promise.'],
+  ['censerath', 'Censerath', null, { plan: 'mask', sz: 1.35, pat: 'none', hover: 1.5, horns: 'crown', glowHorns: 1, glowEyes: 1, c: ['#c89a3a', '#fff0c8', '#7a2a1e', '#ff8a3c'], extras: ['ring', 'motes'] }, 'Smoke pours from it in slow rings, and each ring is a name. It has not repeated one yet.']], { cr: 45, beh: 'docile', tr: ['dawnblessed', 'emberfur'] });
+EVENFAM(['ember', 'strand', 'tidewood', 'crag'], ['Dawn', 'Ember'], ['#d8a03c', '#fff0c0', '#8a4a1e', '#ffe07a'], [82, 80, 74, 50, 62, 52], [34], [
+  ['solcalf', 'Solcalf', ['Dawn'], { plan: 'hoof', sz: 0.65, horns: 'nub', body: [1, 1.3, 1.2], legs: 0.7, neck: 0.5, snout: 0.75, tail: 'tuft' }, 'It stands in the first patch of sun every morning and will walk through a wall to get there.'],
+  ['heliox', 'Heliox', null, { plan: 'cerat', sz: 2.0, horns: 'crescent', glowHorns: 1, body: [1.1, 1.3, 1.2], legs: 0.95, tail: 'tuft', c: ['#a8641e', '#ffe6a0', '#5a2a14', '#ffd24a'], pat: 'grad', heavy: 1, extras: ['brow', 'motes'] }, 'The disc between its horns is hot enough to bake on. Farmers set their clocks by the shadow it does not cast.', { ride: 'gallop' }]], { cr: 50, beh: 'docile', tr: ['dawnblessed', 'stalwart'] });
+EVENFAM(['wood', 'meadow', 'frost'], ['Storm', 'Gale'], ['#4a5a78', '#f4f0d8', '#f2c12b', '#fff08a'], [46, 48, 42, 70, 52, 76], [20], [
+  ['crackadee', 'Crackadee', null, { plan: 'bird', sz: 0.36, legs: 0.7, beak: 'short', tail: 'fan', crest: 'horns', wings: 'bird', fly: 1 }, 'Rub its head and your hair stands up. Rub it twice and so does everybody else\'s.'],
+  ['strobowl', 'Strobowl', null, { plan: 'owl', sz: 1.1, wingS: 1.25, crest: 'horns', horns: 'spike', glowHorns: 1, glowEyes: 1, tail: 'fan', c: ['#2a3454', '#e8e4c8', '#f2d24b', '#fff59a'], pat: 'stripes', extras: ['motes'] }, 'It blinks, and for that instant the whole wood is lit up white. What it was looking for has already seen it too.', { ride: 'glide' }]], { cr: 60, beh: 'skittish', tr: ['staticcoat', 'keeneye'] });
+EVENFAM(['frost', 'crag', 'hollow'], ['Frost', 'Storm'], ['#9ab4cc', '#f0f8ff', '#4a5a88', '#fff08a'], [78, 78, 78, 60, 56, 50], [33], [
+  ['graupelet', 'Graupelet', ['Frost'], { plan: 'lizard', sz: 0.6, horns: 'nub', body: [1, 1.25, 1.15], legs: 1.0, snout: 0.8, back: 'snow', tail: 'stub' }, 'It headbutts snowdrifts for practice. The snowdrifts are winning, for now.'],
+  ['blizzerat', 'Blizzerat', null, { plan: 'stego', sz: 1.9, horns: 'tall', glowHorns: 1, back: 'ice', glowBack: 1, legs: 0.95, tailTip: 'club', c: ['#4a6488', '#dff0ff', '#2a3458', '#ffe95a'], pat: 'saddle', glowEyes: 1, heavy: 1, fierce: 1 }, 'Lightning runs along the ice on its back and stays there. A herd of them on the move is called a front.', { ride: 'gallop' }]], { cr: 45, beh: 'territorial', tr: ['frostveil', 'staticcoat'] });
+EVENFAM(['dusk', 'steppe', 'ember'], ['Storm', 'Fang'], ['#b8924a', '#f0e0b0', '#4a3a2a', '#ffe95a'], [66, 88, 58, 48, 50, 88], [38], [
+  ['gigglevolt', 'Gigglevolt', null, { plan: 'canine', sz: 0.62, ears: 'round', tail: 'tuft', back: 'ridge', legs: 0.95, pat: 'spots' }, 'It laughs when it is happy, when it is frightened, and about a second before it bites you.'],
+  ['cackleberus', 'Cackleberus', null, { plan: 'cerberus', sz: 1.55, ears: 'round', tail: 'tuft', back: 'spikes', glowBack: 1, glowEyes: 1, legs: 1.05, c: ['#5a4426', '#e8d08a', '#2a2018', '#fff06a'], pat: 'stripes', fierce: 1, extras: ['mane'] }, 'Three heads, one joke. The thunder is the punchline.', { ride: 'gallop' }]], { cr: 45, beh: 'aggro', tr: ['staticcoat', 'momentum'] });
+EVENFAM(['strand', 'tidewood', 'mire'], ['Storm', 'Fang'], ['#d8784a', '#ffe6c8', '#3a7a8a', '#9ff0ff'], [56, 90, 74, 48, 52, 72], [25], [
+  ['popshrimp', 'Popshrimp', ['Storm'], { plan: 'isopod', sz: 0.42, glowEyes: 1, pat: 'stripes' }, 'It snaps one claw and there is a small bang and a smell of matches. It looks as surprised as you are.'],
+  ['bombardyl', 'Bombardyl', null, { plan: 'mantis', sz: 1.3, claws: 1, horns: 'spike', glowHorns: 1, glowTail: 1, c: ['#2a7a8a', '#ffd08a', '#d8482a', '#8af6ff'], pat: 'bands', wings: 'none', heavy: 1, fierce: 1 }, 'Its punch boils the water it goes through. Harbour masters pay it, in fish, to stay away from the piles.']], { cr: 50, beh: 'aggro', tr: ['staticcoat', 'cornered'] });
+EVENFAM(['mire', 'wood', 'hollow', 'tidewood'], ['Frost', 'Wyrm'], ['#a8d0e0', '#f4fcff', '#5a88b0', '#d8f8ff'], [64, 50, 58, 80, 72, 60], [28], [
+  ['rimenewt', 'Rimenewt', ['Frost'], { plan: 'olm', sz: 0.5, glowGills: 1 }, 'Where it sleeps, the pond keeps one round window of ice all summer.'],
+  ['glacianaga', 'Glacianaga', null, { plan: 'longwyrm', sz: 1.55, horns: 'crystal', glowHorns: 1, back: 'ice', crest: 'plume', c: ['#4a88b8', '#eafaff', '#2a4a88', '#b8f4ff'], pat: 'bands', glowEyes: 1, extras: ['shards'] }, 'A river that froze in the middle of turning round to look at you.', { ride: 'swim' }]], { cr: 45, beh: 'docile', tr: ['frostveil', 'regrow'] });
+EVENFAM(['meadow', 'dusk', 'wood'], ['Frost', 'Fang'], ['#c8dcec', '#ffffff', '#4a6a90', '#bfeaff'], [58, 78, 82, 44, 58, 50], [24], [
+  ['sleetle', 'Sleetle', ['Frost'], { plan: 'bug', sz: 0.4, legs: 0.7, extras: ['antennae'], back: 'snow' }, 'It comes out on cold mornings and rolls the frost off the grass into a ball. Nobody has seen what it does with the ball.'],
+  ['rimehorn', 'Rimehorn', null, { plan: 'beetle', sz: 1.15, horns: 'great', glowHorns: 1, back: 'ice', legs: 1.1, c: ['#3a5a88', '#d8f0ff', '#22345a', '#a8f0ff'], pat: 'none', heavy: 1, extras: [], fierce: 1 }, 'It settles arguments by lifting the other party over its head and putting them down somewhere colder.', { ride: 'gallop' }]], { cr: 60, beh: 'wary', tr: ['frostveil', 'thickhide'] });
+EVENFAM(['strand', 'frost', 'tidewood'], ['Frost', 'Fang'], ['#b0c4d0', '#f6fbff', '#5a7088', '#d0f4ff'], [96, 80, 78, 42, 64, 34], [30], [
+  ['bergpup', 'Bergpup', ['Frost'], { plan: 'seal', sz: 0.6, eyes: 1.25 }, 'It drifted south asleep on a piece of ice and has not yet noticed that the ice is gone.'],
+  ['tuskberg', 'Tuskberg', null, { plan: 'tusker', sz: 2.0, back: 'ice', glowBack: 1, legs: 0.7, body: [1.2, 1.35, 1.2], c: ['#7a98b0', '#eef8ff', '#3a5068', '#c8f4ff'], heavy: 1, fierce: 1, extras: ['whiskers', 'brow'] }, 'Ships have been told to give way to it. The ones that did are still ships.', { ride: 'gallop' }]], { cr: 50, beh: 'docile', tr: ['frostveil', 'looming'] });
+EVENFAM(['tidewood', 'strand', 'crag', 'elder'], ['Fang', 'Wyrm'], ['#3a6a5a', '#f0d8a8', '#d8703a', '#ffd06a'], [66, 90, 62, 44, 54, 88], [29], [
+  ['stompet', 'Stompet', ['Fang'], { plan: 'bird', sz: 0.62, legs: 1.3, neck: 0.8, beak: 'hook', wings: 'small', tail: 'stub', crest: 'comb' }, 'It stamps when it wants its dinner, when it has had its dinner, and when you are having yours.'],
+  ['cassowyrm', 'Cassowyrm', null, { plan: 'strider', sz: 1.7, legs: 1.5, neck: 1.2, horns: 'great', crest: 'none', tail: 'plume', back: 'plates', c: ['#1f3a3a', '#e8c078', '#c84a2a', '#ffb53a'], pat: 'bands', glowEyes: 1, heavy: 1, fierce: 1 }, 'Everyone agrees that dragons are gone from the Tanglewater. Everyone also agrees to walk round this one.', { ride: 'gallop' }]], { cr: 45, beh: 'territorial', tr: ['momentum', 'cornered'] });
+EVENFAM(['crag', 'steppe', 'strand'], ['Wyrm', 'Gale'], ['#b86a5a', '#f8e0c0', '#4a6a9a', '#ffd98a'], [54, 74, 50, 68, 52, 92], [31], [
+  ['kitelet', 'Kitelet', null, { plan: 'bat', sz: 0.5, ears: 'point', tail: 'spade', wingS: 1.15, fly: 1 }, 'It has worked out gliding. It has not worked out stopping.'],
+  ['kitewyrm', 'Kitewyrm', null, { plan: 'ptero', sz: 1.75, crest: 'plume', horns: 'curve', wingS: 1.3, glowWings: 1, c: ['#7a2f3a', '#f8d8a8', '#2a4a7a', '#ffc85a'], pat: 'bands', fierce: 1, extras: ['ribbons'] }, 'It hangs over one hill all day without moving a wing, and children tie imaginary strings to it.', { ride: 'glide' }]], { cr: 40, beh: 'wary', tr: ['lightfoot', 'keeneye'] });
+EVENFAM(['tors', 'crag', 'hollow'], ['Storm', 'Wyrm'], ['#4a4a7a', '#d8d0f0', '#f2d24b', '#fff59a'], [68, 82, 66, 84, 62, 72], [27, 45], [
+  ['skinklet', 'Skinklet', ['Storm'], { plan: 'lizard', sz: 0.55, legs: 0.9, tail: 'twin', back: 'ridge' }, 'It basks on lightning-struck rocks, and complains when they cool down.'],
+  ['arcskink', 'Arcskink', null, { plan: 'raptor', sz: 1.2, back: 'sail', glowBack: 1, horns: 'spike', tail: 'none', legs: 1.0, c: ['#34346a', '#c8c0f0', '#e8b82a', '#fff27a'], pat: 'stripes', face: 'fangs' }, 'It raises its sail before a storm and does not lower it until it is full.', { ride: 'gallop' }],
+  ['fulminoth', 'Fulminoth', null, { plan: 'saur', sz: 2.6, back: 'spikes', glowBack: 1, horns: 'tall', glowHorns: 1, glowEyes: 1, neck: 1.2, c: ['#1f1f48', '#a8a0e8', '#d8a020', '#fff59a'], pat: 'stars', heavy: 1, fierce: 1, extras: ['motes', 'aura'] }, 'Clouds follow it about like calves. When it lies down to sleep, the weather for forty miles goes quiet.']], { cr: 40, beh: 'territorial', tr: ['staticcoat', 'stormcaller'] });
+// Kin whose looks and habits belonged to another aspect than the one they had been given, most of them crowded under Gloom, Stone, Bloom and Tide.
+const TRUER = { reedrake: 0, fendrake: ['Tide', 'Wyrm'], pyrewyrm: ['Ember', 'Wyrm'], thornwyrm: ['Bloom', 'Wyrm'], reefwyrm: ['Tide', 'Wyrm'], abyssolm: ['Tide', 'Wyrm'], russkit: ['Bloom', 'Ember'], autumnyx: ['Bloom', 'Ember'], jackolume: ['Bloom', 'Ember'], selenhare: ['Dawn', 'Frost'], cavernfin: ['Tide', 'Fang'],
+  cordyant: ['Bloom', 'Fang'], cordyqueen: ['Bloom', 'Fang'], trufflet: ['Fang', 'Bloom'], trufflusk: ['Fang', 'Bloom'], plinket: ['Stone', 'Fang'], vaultback: ['Stone', 'Fang'], glacyak: ['Frost', 'Fang'], stinglet: ['Stone', 'Ember'], scorpike: ['Stone', 'Ember'], pitspinner: ['Gloom', 'Fang'], chasmweaver: ['Gloom', 'Fang'], riddlecub: ['Dawn', 'Fang'], enigmarch: ['Dawn', 'Fang'],
+  spinelet: ['Tide', 'Storm'], stellaspine: ['Tide', 'Storm'], hyphalet: ['Bloom', 'Fang'], mycomantis: ['Bloom', 'Fang'], bogmire: ['Tide', 'Fang'], mirkwhelp: ['Frost', 'Fang'], caverngrim: ['Frost', 'Fang'], beaklet: ['Gale', 'Frost'], cliffpuff: ['Gale', 'Frost'], capybask: ['Tide', 'Ember'] };
+for (const id in TRUER) if (TRUER[id] && KIN[id]) KIN[id].a = TRUER[id];
+Object.assign(KIN.russkit, { d: 'It pounces on falling leaves and looks betrayed when they do not run. Some of them scorch where it lands.' }); Object.assign(KIN.autumnyx, { d: 'Leaves turn red as it passes and are still warm when you pick them up. By the time you notice the colour, it has gone.' });
+Object.assign(KIN.selenhare, { d: 'Its footprints freeze, and glow until morning. Lost travellers follow them home.' }); Object.assign(KIN.capybask, { d: 'It finds the hot springs and sits in them. If there is no hot spring, it sits in the water until there is.' });
+// More kin have a second home where their aspect was scarce.
+const ROAM = { embant: ['wood', 'mire', 'dusk'], dunelet: ['strand', 'crag'], slaglet: ['crag', 'hollow'], smokelet: ['mire', 'frost', 'fungal'], prickpear: ['crag', 'strand'], pepperpod: ['tidewood'], sparklet: ['wood', 'dusk', 'strand'], joltail: ['mire', 'fungal'], skreel: ['frost', 'hollow', 'strand'], lodelet: ['frost', 'hollow'], ermlet: ['wood', 'dusk', 'crag'], snowpip: ['strand', 'meadow'], snowlump: ['hollow'], rimekit: ['dusk'], icicling: ['mire'],
+  brocklet: ['mire', 'frost', 'cavern'], tawnkit: ['ember', 'dusk', 'hollow'], mottlepup: ['mire', 'strand', 'tidewood', 'ember'], flocklet: ['strand', 'ember', 'frost'], leverine: ['dusk'], scythlet: ['tidewood'], duskpup: ['frost', 'hollow'], lunabun: ['meadow', 'mire', 'strand'], wispling: ['mire', 'crag', 'tidewood'], glintling: ['ember', 'wood'], fawnlight: ['crag', 'tidewood', 'frost'], greywhelp: ['hollow', 'dusk', 'mire'], mosscub: ['frost', 'crag', 'tidewood'], dotlet: ['ember'], twiglin: ['frost', 'hollow'],
+  pebblit: ['meadow', 'wood', 'tidewood', 'strand'], whistlet: ['wood', 'mire'], delvin: ['tidewood'], pipwit: ['tidewood', 'steppe'], acornip: ['mire', 'tidewood'], silkit: ['strand', 'tidewood'], mogget: ['meadow', 'strand', 'ember'], cairnling: ['frost'], russkit: ['dusk', 'tidewood'], gourdlet: ['wood'], slipkit: ['wood', 'dusk'], dewsnail: ['dusk', 'frost'] };
+for (const id in ROAM) if (KIN[id]) for (const b of ROAM[id]) if (!KIN[id].hab.includes(b)) KIN[id].hab.push(b);
+
 // Grown kin walk wild on the Farshore: every fully grown form has a place there, and the shard-grown ones turn up now and then. Kin marked deep live under the ground and nowhere else.
 { const evolved = new Set(Object.keys(KIN).filter(id => KIN[id].ev).map(id => KIN[id].ev.to)), has = (k, l) => k.a.some(x => l.includes(x));
   for (const id of Object.keys(KIN)) { const k = KIN[id]; if (k.legend || k.haunt || k.unshaped || k.ev || k.evs || k.deep || !(evolved.has(id) || k.formOf)) continue; const add = b => { if (!k.hab.includes(b)) k.hab.push(b); };
@@ -1332,7 +1400,7 @@ const STAGE_FRAMES = {
   lurelet: { plan: 'fish', tail: 'fan', horns: 'uni', glowHorns: 1, eyes: 1.2 }, lumenback: { plan: 'saur', back: 'plates' }, sporecloud: { plan: 'genie' }, cordyant: { plan: 'bug', back: 'shrooms' }, trufflusk: { plan: 'boar' }, skimwing: { plan: 'bat', wingS: 1.1 },
   lampward: { plan: 'hoof', legs: 0.95, horns: 'nub' }, riddlecub: { plan: 'cat', ears: 'big', head: 1.2 }, cairnlord: { plan: 'golem', pillar: 1 }, glimmaid: { plan: 'plant', form: 'flower' }, scuttlet: { plan: 'trilo' }, gulchmaw: { plan: 'serpent', seg: 7, head: 1.3 }, voltbell: { plan: 'floater', back: 'dome', tent: 6 }, prismoth: { plan: 'bug', wings: 'leaf', legs: 0.7 }, pearlspire: { plan: 'blob', back: 'spiral' },
   twiglin: { plan: 'biped', ears: 'leaf', horns: 'nub', legs: 0.7, tail: 'none', back: undefined }, boughkin: { plan: 'hoof', ears: 'leaf', horns: 'antler', back: 'leaves', legs: 1.05 }, oakenward: { plan: 'tree', body: [1.05, 1.3, 1.2], horns: 'antler' }, bulwarkon: { plan: 'stego', back: 'spikes', tailTip: 'club', body: [1, 1.25, 0.85], legs: 0.85 }, saguarrow: { plan: 'centaur' }, glyphguard: { plan: 'sphinx' }, plinket: { plan: 'weasel', back: 'plates', snout: 1.35, body: [0.75, 1.3, 1.25], legs: 0.9 }, platelet: { plan: 'lizard', back: 'plates', legs: 1.3, body: [0.8, 1.2, 1.2] },
-  mossbear: { plan: 'bear', back: 'leaves', horns: 'antler', body: [1.05, 1.2, 1.2], legs: 1.15, head: 0.95 }, eldergrove: { plan: 'ape', heavy: 1, back: 'flowers', horns: 'antler' }, mangrover: { plan: 'tree' }, quartzling: { plan: 'urchin' }, thornusk: { plan: 'boar', legs: 1.05, body: [1, 1.1, 1.1] }, bramblet: { plan: 'boar', legs: 0.8, body: [0.72, 1.0, 1.0], head: 1.15 }, stormtalon: { plan: 'eagle', wingS: 0.95 }, tempestral: { plan: 'eagle', wingS: 1.25, body: [1.1, 1.25, 1.2], legs: 1.2 }, gullet: { plan: 'bird', beak: 'hook', legs: 0.8, wings: 'bird', head: 1.15 },
+  mossbear: { plan: 'bear', back: 'shrooms', horns: 'great', body: [0.92, 1.55, 1.35], legs: 1.55, neck: 1.35, head: 0.8, snout: 1.3, heavy: 1, extras: ['mane', 'brow'], c: ['#33452c', '#8a9a68', '#a8d05a'] }, eldergrove: { plan: 'ape', heavy: 1, back: 'flowers', horns: 'antler' }, mangrover: { plan: 'tree' }, quartzling: { plan: 'urchin' }, thornusk: { plan: 'boar', legs: 1.05, body: [1, 1.1, 1.1] }, bramblet: { plan: 'boar', legs: 0.8, body: [0.72, 1.0, 1.0], head: 1.15 }, stormtalon: { plan: 'eagle', wingS: 0.95 }, tempestral: { plan: 'eagle', wingS: 1.25, body: [1.1, 1.25, 1.2], legs: 1.2 }, gullet: { plan: 'bird', beak: 'hook', legs: 0.8, wings: 'bird', head: 1.15 },
   fulgekko: { plan: 'raptor', back: 'sail', horns: 'spike', glowHorns: 1 }, noctule: { plan: 'imp', grownWings: 1 }, sonarch: { plan: 'bat', ears: 'big', head: 1.3, wingS: 1.7, horns: 'crown' }, clampion: { plan: 'crab', legs: 1.3, claws: 1, heavy: 1 }, mycape: { plan: 'ape', heavy: 1, back: 'shrooms', horns: 'antler', body: [1.05, 1.3, 1.25] }, capybask: { plan: 'bear', body: [1.05, 1.15, 1.15], legs: 0.9, head: 0.8, snout: 0.85, back: 'leaves' },
   autumnyx: { plan: 'canine', ears: 'big', legs: 1.0, snout: 1.15, tails: 5 }, umbrowl: { plan: 'owl', wingS: 1.4 }, tempestern: { plan: 'gull', wingS: 1.45, heavy: 1 }, gravepaladin: { plan: 'knight', heavy: 1 }, caverngrim: { plan: 'canine', heavy: 1, legs: 1.15, back: 'ice', body: [1.05, 1.15, 1.15] }, briarboar: { plan: 'boar', legs: 1.25, body: [1.1, 1.3, 1.35], heavy: 1 }, bogmire: { plan: 'frog', body: [1, 1.3, 1.2], back: 'spikes', heavy: 1 },
 };
@@ -1645,14 +1713,14 @@ function buildLearnset(sp) {
   const F = TIERS.Fang, out = [], add = (lv, id) => { if (id && !out.some(x => x[1] === id)) out.push([lv, id]); };
   add(1, T1[0]); add(1, a1 === 'Fang' ? 'ram' : 'nip');
   add(5, fast ? 'pounce' : bulky ? 'brace' : 'unnerve');
-  add(9, mid(T1));
+  add(9, a1 === 'Fang' ? 'rake' : mid(T1)); // a beast's shoulder ram is already in it at birth
   add(13, T2 ? T2[0] : T1[5]);
   add(17, T2 ? T1[5] : T1[6]);
   add(21, midAlt(T1));
-  add(25, T2 ? mid(T2) : (phys ? 'rake' : 'rally'));
+  add(25, T2 ? mid(T2) : a1 === 'Fang' ? 'maul' : (phys ? 'rake' : 'rally'));
   add(30, big(T1));
   add(35, T2 ? T2[5] : 'secondwind');
-  add(40, T2 ? big(T2) : 'maul');
+  add(40, T2 ? big(T2) : a1 === 'Fang' ? 'thrash' : 'maul');
   add(46, bigAlt(T1));
   add(52, T1[7] || (T2 && T2[7]) || (phys ? 'thrash' : 'secondwind'));
   return out;
@@ -1766,6 +1834,18 @@ function evolvedFor(spId, lv, r) { // wild kin above their growth level sometime
 }
 const SPAWN = {}; // biome -> [kin ids that live there]
 for (const b in BIOMES) SPAWN[b] = KIN_LIST.filter(id => KIN[id].hab.includes(b));
+// How often each kin of a land is met. Rarity sets it first; then the crowded aspects of that land are thinned and the scarce ones helped,
+// so that the land's own aspect is still the commonest and none of the others is a stranger.
+const SPAWN_K = {}; // biome -> { kin id: multiplier }
+const homely = id => { const k = KIN[id]; return planBase(k.m.plan) === 'bird' || (planBase(k.m.plan) === 'quad' && k.m.sz <= 0.62 && !k.a.includes('Storm')) ? 2.6 : k.rar >= 3 ? 1 : k.stage === 1 && k.a[0] === 'Bloom' ? 2.4 : 0.4; }; // birds, small beasts and green things are the everyday kin of the first land
+const drawOdds = (id, b) => (KIN[id].odds ?? [1, 1, 0.5, 0.12, 0.03][KIN[id].rar] ?? 1) * (KIN[id].stage === 1 ? 1 : 0.35) * (b === 'meadow' ? homely(id) : 1);
+const LAND_SECOND = { meadow: 'Fang', wood: 'Bloom', mire: 'Bloom', crag: 'Gale', frost: 'Gale', ember: 'Stone', dusk: 'Gale', hollow: 'Stone', strand: 'Gale', tidewood: 'Tide', cavern: 'Gloom', fungal: 'Bloom', steppe: 'Fang', elder: 'Gloom', tors: 'Stone' };
+for (const b in BIOMES) { const K1 = SPAWN_K[b] = {}, own = BIOMES[b].asp, two = LAND_SECOND[b];
+  for (const wet of [false, true]) { const pool = SPAWN[b].filter(id => !!KIN[id].water === wet && !KIN[id].legend && !KIN[id].haunt && KIN[id].rar <= 2); if (wet || pool.length < 6) { for (const id of pool) K1[id] = 1; continue; } for (const id of pool) K1[id] = 1;
+    const total = () => pool.reduce((s, id) => s + drawOdds(id, b) * K1[id], 0), t0 = total();
+    for (let n = 0; n < 24; n++) { const t = total(), sh = {}; for (const id of pool) for (const a of KIN[id].a) sh[a] = (sh[a] || 0) + drawOdds(id, b) * K1[id] / t;
+      for (const id of pool) { let f = 1; for (const a of KIN[id].a) f *= clamp((a === own ? 0.4 : a === two ? 0.24 : a === 'Wyrm' ? 0.05 : 0.115) / sh[a], 0.5, 2); K1[id] = clamp(K1[id] * Math.pow(f, 0.5 / KIN[id].a.length), 0.25, 3.6); } }
+    const k = t0 / total(); for (const id of pool) K1[id] *= k; } }
 
 // fossils are carried like any other find; a bonewright wakes them
 for (const id in FOSSILS) ITEMS[id] = { n: FOSSILS[id][0], k: 'fossil', price: 0, d: 'Old bone turned to stone. A bonewright could wake what it remembers.' };
@@ -1859,7 +1939,7 @@ class Battle {
     if (att.mom === mv.id && A.trait === 'momentum') pow *= 1 + 0.1 * Math.min(3, att.momN);
     let d = ((2 * A.lv / 5 + 2) * pow * atk / dfn) / 50 + 2;
     if (spA.a.includes(mv.a)) d *= 1.25;
-    const eff = aspectMult(mv.a, spD.a); d *= eff;
+    const eff = moveMult(mv, spD.a); d *= eff;
     d *= fieldMult(mv.a, this.env);
     if (A.trait === 'cornered' && spA.a.includes(mv.a) && A.hp <= maxHp(A) / 3) d *= 1.3;
     if (A.trait === 'sunfed' && this.env.weather === 'clear' && this.env.tod === 'day') d *= 1.2;
@@ -1984,7 +2064,7 @@ class Battle {
   sendIn(idx) { this.needSwitch = false; this.enter('A', idx); return this.flush(); }
   aiPickSwitch() {
     const team = this.teams.B, foe = this.act.A.c; let best = -1, bs = -1;
-    team.forEach((c, i) => { if (c.hp <= 0) return; let s = 1; for (const m of c.moves) { const mv = MOVES[m]; if (mv.p) s = Math.max(s, aspectMult(mv.a, KIN[foe.sp].a) * (KIN[c.sp].a.includes(mv.a) ? 1.25 : 1)); } s += this.rng() * 0.3; if (s > bs) { bs = s; best = i; } });
+    team.forEach((c, i) => { if (c.hp <= 0) return; let s = 1; for (const m of c.moves) { const mv = MOVES[m]; if (mv.p) s = Math.max(s, moveMult(mv, KIN[foe.sp].a) * (KIN[c.sp].a.includes(mv.a) ? 1.25 : 1)); } s += this.rng() * 0.3; if (s > bs) { bs = s; best = i; } });
     return best;
   }
   // Foe decision making: weigh damage, finishing blows, and sensible use of utility moves and styles.
@@ -4533,8 +4613,8 @@ function pickSpecies(site, hour) {
     if (k.time !== 'any' && k.time !== tod) return false; if (k.weather && k.weather !== wx) return false; return true; });
   if (G.rand) { const all = KIN_LIST.filter(id => !KIN[id].legend && !KIN[id].haunt && !!KIN[id].water === !!site.water); const rr = makeRng(site.seed + G.seed); pool = [0, 1, 2, 3].map(() => rr.pick(all)).filter(id => (KIN[id].minLv || 0) <= site.lv + 4); }
   if (!pool.length) return null;
-  const nearHome = W.region === 'reach' && site.b === 'meadow' && site.lv <= 8, homely = id => { const k = KIN[id]; return planBase(k.m.plan) === 'bird' || (planBase(k.m.plan) === 'quad' && k.m.sz <= 0.62 && !k.a.includes('Storm')) ? 3.2 : k.rar >= 3 ? 1 : 0.4; };
-  return r.weighted(pool, id => (KIN[id].odds ?? [1, 1, 0.5, 0.12, 0.03][KIN[id].rar] ?? 1) * (KIN[id].stage === 1 ? 1 : site.high ? 0.8 : 0.35) * (site.high && KIN[id].rar >= 3 ? 3 : 1) * (nearHome ? homely(id) : 1)); // common kin are everywhere, rare ones a few times in a hundred
+  const nearHome = W.region === 'reach' && site.b === 'meadow' && site.lv <= 8;
+  return r.weighted(pool, id => (KIN[id].odds ?? [1, 1, 0.5, 0.12, 0.03][KIN[id].rar] ?? 1) * (KIN[id].stage === 1 ? 1 : site.high ? 0.8 : 0.35) * ((SPAWN_K[site.b] || {})[id] ?? 1) * (site.high && KIN[id].rar >= 3 ? 3 : 1) * (nearHome ? homely(id) : 1)); // common kin are everywhere, rare ones a few times in a hundred
 }
 // The fabled kin and the First Kin stand in a shaft of light you can see from across a valley, and the first sight of each is given a moment.
 let _beamTex;
@@ -4808,7 +4888,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms / (window.__FAST || 1)));
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const pill = a => `<span class="pill" style="background:${shade(ASPECTS[a].c, 0.72)}">${a}</span>`;
+const pill = a => `<span class="pill" style="background:${shade(ASPECTS[a].c, 0.72)}">${a}<i>${ASPECTS[a].w}</i></span>`;
 const hpClass = f => f > 0.5 ? '' : f > 0.2 ? 'mid' : 'low';
 
 // ---------- kin portraits, rendered once from the 3D models ----------
@@ -5073,7 +5153,7 @@ function renderBattle(bt, canAct) {
   $('btBot').style.visibility = show ? 'visible' : 'hidden'; $('bt').classList.toggle('choosing', !!show); if (!show && $('btMoves').childElementCount && BUI.bt === bt) return; BUI.bt = bt; // the first time, the panel is filled in even while hidden, so the camera knows how much of the screen it will take
   const v = me.verve + 0; // verve shown already includes this turn's gain once the turn begins
   $('btStyle').innerHTML = [['swift', 'Swift', 1], ['normal', 'Steady', 0], ['heavy', 'Heavy', 2]].map(([k, n, cost]) => `<button data-style="${k}" class="${BUI.style === k ? 'on' : ''}" ${v + 1 < cost || (k === 'heavy' && c.st === 'dread') ? 'disabled' : ''}>${n}${cost ? ' · ' + cost + ' verve' : ''}</button>`).join('');
-  $('btMoves').innerHTML = c.moves.map(m => { const mv = MOVES[m], eff = mv.p ? aspectMult(mv.a, KIN[foe.c.sp].a) : 1, known = (G.alm[foe.c.sp] || {}).caught || (G.alm[foe.c.sp] || {}).beaten; const mast = isMastered(c, m), sty = BUI.style !== 'normal' && !mast;
+  $('btMoves').innerHTML = c.moves.map(m => { const mv = MOVES[m], eff = mv.p ? moveMult(mv, KIN[foe.c.sp].a) : 1, known = (G.alm[foe.c.sp] || {}).caught || (G.alm[foe.c.sp] || {}).beaten; const mast = isMastered(c, m), sty = BUI.style !== 'normal' && !mast;
     const hint = !mv.p ? 'utility' : !known ? (mv.k === 'S' ? 'strike' : 'channel') + ' · ' + mv.p : eff > 1 ? 'bites deep · ' + mv.p : eff < 1 ? 'glances off · ' + mv.p : (mv.k === 'S' ? 'strike' : 'channel') + ' · ' + mv.p;
     return `<button data-move="${m}" style="border-left-color:${ASPECTS[mv.a].c}">${mv.n}${sty ? ' <span style="font-weight:400;font-size:11px;color:#cfd4dc">(Steady only)</span>' : ''}<small>${mv.a} · ${hint}${mv.t >= 1.15 ? ' · slow' : mv.t <= 0.9 ? ' · quick' : ''}${mast ? '' : ' · ' + (c.uses[m] || 0) + '/5'}</small></button>`; }).join('');
   $('btActs').innerHTML = `<button data-act="switch">Kin</button><button data-act="pack">Pack</button>${bt.kind === 'wild' ? '<button data-act="bind">Bind</button><button data-act="flee">Leave</button>' : ''}`;
@@ -5564,7 +5644,9 @@ function fireworks(sec) { let t = 0; const S = AR.S, f = dt => { t -= dt; if (t 
 // ===== CAIRNWILD : game state, saving, people, interactions, binding =====
 const G = { mode: { title: true }, opt: { quality: 2, sound: true, music: true, autoCam: true }, rules: {}, alm: {}, flags: {}, inv: {}, party: [], box: [], stats: {}, camps: {}, req: {}, hours: 8, story: 0, seed: 1, slot: 1 };
 const SAVE_KEY = 'cairnwild.v1.slot';
-const STARTERS = ['cindlet', 'wadeling', 'bramblet'];
+const STARTERS = ['cindlet', 'wadeling', 'bramblet'], FIRST_ASPECTS = ['Ember', 'Tide', 'Bloom'], BESTS = { Ember: 'Tide', Tide: 'Bloom', Bloom: 'Ember' }; // whatever the journey, the choice is fire, water or grass
+function starterList() { if (!G.rand) return STARTERS; const r = makeRng(G.seed + 3); return FIRST_ASPECTS.map(a => r.pick(KIN_LIST.filter(id => { const k = KIN[id]; return k.a[0] === a && k.stage === 1 && k.ev && k.ev.lv && k.rar <= 2 && !k.water && !k.legend && !k.haunt && !k.deep && !k.unshaped && !STARTERS.includes(id); }))); }
+const plainAsp = id => KIN[id].a.map(a => ASPECTS[a].w).join(' and '), rivalPick = (list, id) => list.find(q => KIN[q].a[0] === BESTS[KIN[id].a[0]]) || list.find(q => q !== id);
 const TWEENS = [];
 function tween(dur, fn) { dur /= (window.__FAST || 1); return new Promise(res => { TWEENS.push({ t: 0, dur, fn, res }); }); }
 function updateTweens(dt) { for (const tw of TWEENS) { tw.t += dt * 1000; const k = Math.min(1, tw.t / tw.dur); tw.fn(k); if (k >= 1) { tw.done = true; tw.res(); } } for (let i = TWEENS.length - 1; i >= 0; i--) if (TWEENS[i].done) TWEENS.splice(i, 1); }
@@ -5739,11 +5821,6 @@ async function talkTo0(n) {
   if (FOLK[n.id] && await fireside(n.id, n.name)) return;
   return talkTownsfolk(n);
 }
-async function chooseStarter() {
-  const list = G.rand ? makeRng(G.seed + 3).shuffle(KIN_LIST.filter(id => KIN[id].stage === 1 && KIN[id].ev && !KIN[id].rare && !KIN[id].water)).slice(0, 3) : STARTERS;
-  for (;;) { const k = await ask('Lodge-keeper Maren', 'Three young kin came to the Lodge this spring. One of them has been watching you since you walked in. Which?', list.map(id => KIN[id].n));
-    const sp = KIN[list[k]]; const ok = await ask('Lodge-keeper Maren', `${sp.n}, of the ${sp.a.join(' and ')} aspect. ${sp.d} Shall this one walk with you?`, ['Yes, ' + sp.n, 'Let me look again']); if (ok === 0) return list[k]; }
-}
 async function talkMaren(n) {
   if (G.story === 0) { if (!G.flags.pro) { await say(n.name, 'You will be the one Tansy has been watching the road for. Go and say hello to her at the gate first. She has something for you.'); return; } if (G.flags.pro >= 3) { await say(n.name, 'Orla, at the forge. Stones first. Then the gate.'); return; } return marenWelcome(n); }
   if (await fireside('maren', n.name)) return;
@@ -5806,7 +5883,7 @@ async function talkWanderer(n) {
 }
 async function talkRival(n) {
   const st = n.rival; await say(RIVAL.n, RIVAL.lines[st]);
-  const beats = { cindlet: 'wadeling', wadeling: 'bramblet', bramblet: 'cindlet' }, mine = beats[G.flags.starter] || 'leverine'; const lv = [12, 26, 38, 50][st] + (G.ngp || 0) * 6;
+  const beats = { cindlet: 'wadeling', wadeling: 'bramblet', bramblet: 'cindlet' }, mine = G.flags.rivalKin || beats[G.flags.starter] || 'leverine'; const lv = [12, 26, 38, 50][st] + (G.ngp || 0) * 6;
   const grown = (id, l) => { let x = id; for (let i = 0; i < 2; i++) { const e = KIN[x].ev; if (e && e.lv && l >= e.lv) x = e.to; else if (e && !e.lv && l >= 30) x = e.to; } return x; };
   const extra = [['pipwit'], ['pipwit', 'nibbin', 'tadlop'], ['pipwit', 'nibbin', 'tadlop', 'joltail'], ['pipwit', 'nibbin', 'tadlop', 'joltail', 'rimekit']][st];
   const team = [...extra.map(id => [grown(id, lv - 2), lv - 2]), [grown(mine, lv), lv]];
@@ -5968,7 +6045,7 @@ function cineTick(dt) { if (CINE.track && !CAM.cine) CINE.track = null; // the s
 }
 const cineWait = sec => CINE.skip ? Promise.resolve() : sleep(sec * 1000);
 async function cineSay(who, ...lines) { for (const l of lines) { if (CINE.skip) break; await showLine(who, l); } endTalk(); }
-async function cineTitle(big, small, sec = 3) { const el = $('cineTitle'); el.innerHTML = `<b>${esc(big)}</b>${small ? `<span>${esc(small)}</span>` : ''}`; el.classList.add('on'); await (CINE.on ? cineWait(sec) : sleep(sec * 1000)); el.classList.remove('on'); }
+async function cineTitle(big, small, sec = 3, asp = '') { const el = $('cineTitle'); el.classList.toggle('kin', !!asp); el.innerHTML = `<b>${esc(big)}</b>${small ? `<span${asp ? ` style="background:${shade(ASPECTS[asp].c, 0.72)}"` : ''}>${esc(small)}</span>` : ''}`; el.classList.add('on'); await (CINE.on ? cineWait(sec) : sleep(sec * 1000)); el.classList.remove('on'); }
 // actors
 function cineActor(o) { const m = o.kin ? buildKinModel(o.kin, { alpha: o.alpha }) : buildHuman(o.look, o.opts || {}); const a = { ...o, model: m, yaw: o.face ?? 0, y: gy(o.x, o.z) }; m.group.position.set(a.x, a.y, a.z); m.group.rotation.y = a.yaw; scene.add(m.group); CINE.actors.push(a); return a; }
 function cineDrop(a) { freeModel(a.model); const i = CINE.actors.indexOf(a); if (i >= 0) CINE.actors.splice(i, 1); }
@@ -6026,24 +6103,23 @@ async function coldOpen() {
   G.flags.cs_open = 1; cineOff();
 }
 // 2. The Choosing: three young kin on the green, a rival who has waited three years, and one of the three that has been watching you.
-const starterList = () => G.rand ? makeRng(G.seed + 3).shuffle(KIN_LIST.filter(id => KIN[id].stage === 1 && KIN[id].ev && !KIN[id].rare && !KIN[id].water)).slice(0, 3) : STARTERS;
 async function theChoosing(n) {
   const list = starterList(), dx0 = P.x - n.x, dz0 = P.z - n.z, d0 = Math.max(0.6, Math.hypot(dx0, dz0)), dx = dx0 / d0, dz = dz0 / d0, sx = -dz, sz = dx, mx = (P.x + n.x) / 2, mz = (P.z + n.z) / 2;
   let side = 1; if (solidAt(mx + sx * 5, mz + sz * 5, 2) && !solidAt(mx - sx * 5, mz - sz * 5, 2)) side = -1; const ox = sx * side, oz = sz * side, rx = mx + ox * 5, rz = mz + oz * 5, faceIn = Math.atan2(-ox, -oz);
   cineOn(); const kin = list.map((id, k) => cineActor({ kin: id, x: rx + dx * (k - 1) * 2.1, z: rz + dz * (k - 1) * 2.1, face: faceIn }));
   const ivo = cineActor({ look: [RIVAL.look[0], RIVAL.look[1], RIVAL.look[2], '#c8843a'], opts: { scarf: '#f2d24b', pack: 1 }, x: rx + ox * 2.2 + dx * 2.6, z: rz + oz * 2.2 + dz * 2.6, face: faceIn }), by = gy(rx, rz);
   P.yaw = Math.atan2(ox, oz); if (P.model) P.model.group.rotation.y = P.yaw;
-  const wide = () => [V3(mx - ox * 2.9, by + 2.5, mz - oz * 2.9), V3(rx, by + 0.45, rz)]; // over the shoulders of the two of you, the three kin between
+  const wide = () => camera.aspect < 1 ? [V3(mx - ox * 1.2, by + 3.5, mz - oz * 1.2), V3(rx, by - 0.5, rz)] : [V3(mx - ox * 2.9, by + 2.5, mz - oz * 2.9), V3(rx, by + 0.45, rz)]; // over the shoulders of the two of you, the three kin between
   cineCut(V3(mx - ox * 14, by + 9, mz - oz * 14), V3(rx, by + 0.6, rz)); cineGlide(...wide(), 7);
   await cineSay('', 'The Choosing was to be at first light. You wake to full sun through the shutters and somebody hammering on the door.'); await cineSay('Tansy', 'UP! Maren has had the three of them out on the green since dawn, and Ivo has been standing over them for an hour!'); await cineSay('', 'You pull your boots on the wrong feet and run.');
   cineCut(V3(ivo.x - ox * 3.0 - dx * 1.2, by + 1.75, ivo.z - oz * 3.0 - dz * 1.2), V3(ivo.x, by + 1.5, ivo.z)); cineFace(ivo, P.x, P.z);
   await cineSay(RIVAL.n, 'That is them? They slept through it! Maren, they have been here one night!'); await cineSay(n.name, 'This is Ivo. I have raised him since Duskmoor emptied. He has opinions.'); await cineSay(RIVAL.n, 'I have waited three years for a kin. Three.'); await cineSay(n.name, 'And you will have one. After our guest. Even a late one.');
-  for (let k = 0; k < kin.length; k++) { if (CINE.skip) break; const a = kin[k], sp = KIN[a.kin], hh = a.model.h || 0.9; cineCut(V3(a.x - ox * (2.4 + hh) + dx * 0.9, by + hh * 0.7 + 0.3, a.z - oz * (2.4 + hh) + dz * 0.9), V3(a.x, by + hh * 0.5, a.z)); Bus.emit('sfx', 'cry', a.kin); buzz(20); await cineTitle(sp.n, sp.a.join(' and '), 1.9); }
+  for (let k = 0; k < kin.length; k++) { if (CINE.skip) break; const a = kin[k], sp = KIN[a.kin], hh = a.model.h || 0.9; cineCut(V3(a.x - ox * (1.5 + hh * 1.5) + dx * 0.6, by + hh * 0.8 + 0.3, a.z - oz * (1.5 + hh * 1.5) + dz * 0.6), V3(a.x, by + hh * 0.62, a.z)); Bus.emit('sfx', 'cry', a.kin); buzz(20); await cineTitle(sp.n, plainAsp(a.kin), 2.4, sp.a[0]); }
   cineCut(...wide()); let pick;
-  for (;;) { const k = await ask(n.name, 'Three young kin came to the Lodge this spring. One of them has been watching you since you walked in. Which?', list.map(id => KIN[id].n)); const a = kin[k], sp = KIN[list[k]], hh = a.model.h || 0.9;
-    cineGlide(V3(a.x - ox * (2.6 + hh), by + hh * 0.7 + 0.4, a.z - oz * (2.6 + hh)), V3(a.x, by + hh * 0.5, a.z), 1.2); Bus.emit('sfx', 'cry', list[k]);
-    const ok = await ask(n.name, `${sp.n}, of the ${sp.a.join(' and ')} aspect. ${sp.d} Shall this one walk with you?`, ['Yes, ' + sp.n, 'Let me look again']); if (ok === 0) { pick = k; break; } cineGlide(...wide(), 1); }
-  const id = list[pick], mine = kin[pick], beats = { cindlet: 'wadeling', wadeling: 'bramblet', bramblet: 'cindlet' }, hisId = list.includes(beats[id]) ? beats[id] : list[(pick + 1) % list.length], his = kin[list.indexOf(hisId)];
+  for (;;) { const k = await ask(n.name, 'Three young kin came to the Lodge this spring. One of them has been watching you since you walked in. Which?', list.map(id => `${KIN[id].n} (${plainAsp(id)})`)); const a = kin[k], sp = KIN[list[k]], hh = a.model.h || 0.9;
+    cineGlide(V3(a.x - ox * (1.7 + hh * 1.5), by + hh * 0.8 + 0.4, a.z - oz * (1.7 + hh * 1.5)), V3(a.x, by + hh * 0.3, a.z), 1.2); Bus.emit('sfx', 'cry', list[k]);
+    const ok = await ask(n.name, `${sp.n}, a ${plainAsp(list[k])} kin, of the ${sp.a.join(' and ')} aspect. ${sp.d} Shall this one walk with you?`, ['Yes, ' + sp.n, 'Let me look again']); if (ok === 0) { pick = k; break; } cineGlide(...wide(), 1); }
+  const id = list[pick], mine = kin[pick], hisId = rivalPick(list, id), his = kin[list.indexOf(hisId)]; G.flags.rivalKin = hisId;
   cineGlide(V3(P.x - ox * 4.4 + dx * 1.5, by + 1.5, P.z - oz * 4.4 + dz * 1.5), V3(P.x + ox * 0.8, by + 0.7, P.z + oz * 0.8), 2.2); await cineWalk(mine, P.x + ox * 1.25, P.z + oz * 1.25, 3); cineFace(mine, P.x, P.z); Bus.emit('sfx', 'cry', id); Bus.emit('sfx', 'level'); buzz([30, 50, 30, 50, 90]);
   await cineSay('', `${KIN[id].n} looks up at you, and decides.`);
   cineGlide(V3(ivo.x - ox * 3.4, by + 1.6, ivo.z - oz * 3.4), V3(ivo.x, by + 1.0, ivo.z), 1.6); cineWalk(his, ivo.x - ox * 1.1, ivo.z - oz * 1.1, 2.6);
@@ -7107,6 +7183,7 @@ const MOVE_FX = {
   glint: async F => { fxBeam(F.M, F.T, 0.05, 200, '#fff2b8', { grow: 0.3 }); await sleep(120); flash('#fff2b8', 0.14, 90); await fxStar(F.T, F.R * 1.1, 300, '#fff2b8'); },
   daybreak: async F => { await F.go(F.near, 0, 170); fxSlashArc(F.T, F.R * 1.5, Math.PI / 2, 300, '#ffe07a', { sweep: 2.4 }); await F.go(F.near, 0, 220, { hop: 0.9 }); fxRays(F.T, 7, F.R * 1.8, 320, '#fff2b8'); F.hit(10, '#fff2b8'); F.foe(0, 0, 0.5, 260); F.home(280); },
   auroraveil: async F => { Bus.emit('sfx', 'channel'); const cols = ['#9af0c8', '#a8d8ff', '#f4d98a', '#f2a8d8', '#b8a8ff'], ms = cols.map(c => fxMesh('beam', c, { op: 0.5 })), gap = F.R * 0.45 + 0.3; await tween(1000, t => { ms.forEach((m, i) => { const s = (i - 2) * gap + Math.sin(t * TAU + i * 1.3) * gap * 0.6, p = F.pt(F.G, Math.cos(t * TAU + i) * 0.3, s); fxPut(m, p); m.scale.set(0.2 + 0.08 * Math.sin(t * 20 + i), (F.H + 2.6 + (i % 2) * 0.8) * Math.min(1, t * 3), 0.2); m.material.opacity = 0.5 * Math.sin(Math.min(1, t * 1.02) * Math.PI) ** 0.5; }); }); ms.forEach(fxDone); F.hit(8, '#f2a8d8'); },
+  sunfall: async F => { const sky = F.pt(F.G, 0, 0, 12); fxPool(F.G, F.R + 1.4, 700, '#ffe07a', { op: 0.45 }); await F.go(F.near, 0, 220, { hop: 2.4 }); fxBeam(sky, F.G, F.R * 0.7, 420, '#ffe07a', { grow: 0.2, op: 0.6 }); flash('#fff2b8', 0.28, 140); CAM.shake = 0.26; fxShock(F.G, 0.3, F.R + 2.6, 420, '#ffe07a'); fxRays(F.T, 9, F.R * 2.2, 380, '#fff2b8'); F.hit(14, '#fff2b8'); F.foe(0, 0, 0.6, 320); await sleep(160); F.home(300); },
   sunlance: async F => { Bus.emit('sfx', 'channel'); const a = F.pt(F.U, -0.2, 0, F.h * 0.6 + 0.6); fxStar(a, 0.7, 380, '#fff2b8'); await sleep(260); await fxLob(a, F.T, 0, 200, 'shard', [0.22, 1.5, 0.22], '#ffe07a', { aim: 1, ease: 1 }); fxBeam(a, F.T, 0.09, 260, '#fff2b8', { grow: 0.01 }); flash('#fff2b8', 0.2, 110); fxShock(F.T, 0.2, F.R + 1.4, 320, '#ffe07a', { lift: 0 }); fxBurst(F.T, F.R, 260, '#fff2b8'); F.hit(12, '#fff2b8'); CAM.shake = 0.16; await sleep(120); },
   zenith: async F => { await F.gather('#ffe07a'); const sky = F.pt(F.G, 0, 0, 16); fxPool(F.G, F.R + 2.4, 1500, '#ffe07a', { op: 0.5 }); fxShock(F.G, F.R + 3, 0.5, 520, '#fff2b8'); await sleep(420); flash('#fff6d8', 0.5, 240); CAM.shake = 0.42; fxBeam(sky, F.G, F.R * 1.3, 1000, '#ffe07a', { grow: 0.12, op: 0.55 }); fxBeam(sky, F.G, F.R * 0.6, 1000, '#ffffff', { grow: 0.12 }); F.foe(0, 0, 0, 800, { shiver: 0.12 }); for (let k = 0; k < 3; k++) { fxShock(F.G, 0.4, F.R + 2.5 + k, 460, '#fff2b8'); await sleep(230); } fxRays(F.T, 10, F.R * 2.6, 420, '#fff2b8'); await sleep(280); },
   halo: async F => { Bus.emit('sfx', 'heal'); fxRise(F.pt(F.S, 0, 0, F.h + 0.15), F.r * 0.6 + 0.25, 1.5, 640, '#fff2b8', { n: 1, down: 1, op: 1 }); await sleep(420); fxBurst(F.U, F.h * 0.5 + 0.3, 420, '#fff2b8', { op: 0.25 }); F.sparks(F.U, 10, '#fff2b8', 1.4); await sleep(320); },
@@ -7790,7 +7867,7 @@ const KEEPERS_OF = [
   { a: 'Wyrm', town: 'high', n: 'Wyrmfriend Tolliver', kin: 'greywhelp', open: 'Everyone wants a dragon until they have fed one. Wyrm kin are proud, slow to trust and never once wrong, in their own opinion.', friend: 'She is small, and grey, and has not chosen her shard. When she does, I shall be the second to know.' },
 ];
 const aspList = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0] || 'nothing';
-function aspTeach(a) { const A = ASPECTS[a], fears = ASPECT_LIST.filter(x => ASPECTS[x].strong.includes(a)), shrugs = ASPECT_LIST.filter(x => ASPECTS[x].weak.includes(a)); return `Remember this. ${a} strikes hard at ${aspList(A.strong)}, and is wasted on ${aspList(A.weak)}. What a ${a} kin fears is ${aspList(fears)}.${shrugs.length ? ' It shrugs off ' + aspList(shrugs) + '.' : ''}`; }
+function aspTeach(a) { const A = ASPECTS[a], fears = ASPECT_LIST.filter(x => ASPECTS[x].strong.includes(a)), shrugs = ASPECT_LIST.filter(x => ASPECTS[x].weak.includes(a)); return `Remember this. ${a} is ${A.w}. It strikes hard at ${aspList(A.strong)}, and is wasted on ${aspList(A.weak)}. What a ${a} kin fears is ${aspList(fears)}.${shrugs.length ? ' It shrugs off ' + aspList(shrugs) + '.' : ''}`; }
 const aspKnown = a => !!G.flags['asp_' + a] || KIN_LIST.filter(id => G.alm[id] && G.alm[id].caught && KIN[id].a.includes(a)).length >= 4;
 async function keeperOfTalk(n) {
   const K = n.keeperOf, a = K.a;
@@ -7823,7 +7900,7 @@ function dexNotes(id, known) {
   if (k.fossil) out.push('Woken from a ' + ITEMS[k.fossil].n + ' by a bonewright.'); if (k.formOf) out.push('Grown from ' + KIN[k.formOf].n + ' with a shard.'); if (id === 'luckit') out.push('Won from the drums in a city.');
   return out.join(' ');
 }
-function aspChart() { const n = ASPECT_LIST.filter(aspKnown).length; return `<details class="knacks"><summary>Aspects (${n} of ${ASPECT_LIST.length} learned)</summary>${ASPECT_LIST.map(a => { const A = ASPECTS[a], ok = aspKnown(a), fears = ASPECT_LIST.filter(x => ASPECTS[x].strong.includes(a)); return `<div class="kn ${ok ? 'has' : ''}"><b style="color:${A.c}">${a}</b><span>${ok ? `Strong against ${aspList(A.strong)}. Weak against ${aspList(A.weak)}. Fears ${aspList(fears)}.` : 'Not yet learned. Find the person who lives by it, or bind four kin that carry it.'}</span></div>`; }).join('')}</details>`; }
+function aspChart() { const n = ASPECT_LIST.filter(aspKnown).length; return `<details class="knacks"><summary>Aspects (${n} of ${ASPECT_LIST.length} learned)</summary>${ASPECT_LIST.map(a => { const A = ASPECTS[a], ok = aspKnown(a), fears = ASPECT_LIST.filter(x => ASPECTS[x].strong.includes(a)); return `<div class="kn ${ok ? 'has' : ''}"><b style="color:${A.c}">${a} (${A.w})</b><span>${ok ? `Strong against ${aspList(A.strong)}. Weak against ${aspList(A.weak)}. Fears ${aspList(fears)}.` : 'Not yet learned. Find the person who lives by it, or bind four kin that carry it.'}</span></div>`; }).join('')}</details>`; }
 
 // ---------- ten ways to send a sigil stone ----------
 const CATCH = [
